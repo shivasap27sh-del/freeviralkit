@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import HashtagGeneratorClient from '@/components/tools/HashtagGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -174,17 +174,15 @@ export default function ShortsHashtagLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Hashtag Generator for Shorts </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Find the perfect trending hashtags to get your Shorts on the shelf, boost impressions, and go viral. AI-powered, always free.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="shorts" />
-            <HashtagGeneratorClient niche="shorts" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Hashtag Generator for"
+          highlight="Shorts"
+          description="Find the right trending hashtags to get your Shorts on the shelf, boost impressions, and expand reach. Built for short-form discovery, always free."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="shorts" />
+          <HashtagGeneratorClient niche="shorts" />
         </section>
         {/* Huge SEO Content Expansion */}
         <section className="mt-16 mb-16 space-y-12">
@@ -275,7 +273,7 @@ export default function ShortsHashtagLandingPage() {
             <ul className="space-y-2 text-slate-700 dark:text-slate-300">
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
                   {example}
                 </li>
               ))}
@@ -305,15 +303,15 @@ export default function ShortsHashtagLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Describe your Short</strong> - enter the topic, niche, or trend your video covers.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates optimized hashtag sets</strong> - mixing trending, niche, and shelf-boosting hashtags.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Copy and paste</strong> - add them to your Shorts title or description in YouTube Studio.</span>
             </li>
           </ol>
@@ -348,23 +346,23 @@ export default function ShortsHashtagLandingPage() {
           <div className="space-y-3">
             <Link
               href="/youtube-shorts-idea-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎬 YouTube Shorts Idea Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Shorts Idea Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Get viral-worthy Shorts ideas tailored to your niche in seconds.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">#️⃣ YouTube Hashtag Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate optimized hashtags for all YouTube video formats - long-form and Shorts.</p>
             </Link>
             <Link
               href="/youtube-tags-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🏷️ YouTube Tags Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Tags Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Boost discoverability with AI-generated tags for any YouTube video.</p>
             </Link>
           </div>
@@ -377,19 +375,19 @@ export default function ShortsHashtagLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/youtube-shorts-viral-secrets"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Shorts</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Shorts</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 YouTube Shorts Viral Secrets: What Actually Works in 2026
               </h3>
             </Link>
             <Link
               href="/blog/youtube-hashtag-strategy"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Hashtags</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Hashtags</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 YouTube Hashtag Strategy: The Complete Guide
               </h3>
             </Link>

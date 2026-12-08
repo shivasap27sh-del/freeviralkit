@@ -47,8 +47,8 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
           onClick={() => setActiveTab('titles')}
           className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 active:scale-[0.96] transition-all duration-75 cursor-pointer ${
             activeTab === 'titles'
-              ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-800/60'
+              ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
           }`}
         >
           <Wand2 className="w-4 h-4" /> Titles ({result.titles?.length || 0})
@@ -57,8 +57,8 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
           onClick={() => setActiveTab('description')}
           className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 active:scale-[0.96] transition-all duration-75 cursor-pointer ${
             activeTab === 'description'
-              ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-800/60'
+              ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
           }`}
         >
           <FileText className="w-4 h-4" /> SEO Description
@@ -67,8 +67,8 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
           onClick={() => setActiveTab('tags')}
           className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 active:scale-[0.96] transition-all duration-75 cursor-pointer ${
             activeTab === 'tags'
-              ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-800/60'
+              ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
           }`}
         >
           <Tag className="w-4 h-4" /> Search Tags ({result.tags?.length || 0})
@@ -77,8 +77,8 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
           onClick={() => setActiveTab('hashtags')}
           className={`px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 active:scale-[0.96] transition-all duration-75 cursor-pointer ${
             activeTab === 'hashtags'
-              ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-800/60'
+              ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
           }`}
         >
           <Hash className="w-4 h-4" /> Hashtags ({result.hashtags?.length || 0})
@@ -110,8 +110,8 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
                   key={idx}
                   className={`p-4 rounded-xl border transition-all duration-150 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
                     selectedTitleIdx === idx
-                      ? 'bg-white dark:bg-slate-900 border-purple-500/60 ring-1 ring-purple-500/30 shadow-lg'
-                      : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-purple-300 dark:hover:border-slate-700'
+                      ? 'bg-white dark:bg-slate-900 border-red-500/60 ring-1 ring-red-500/30 shadow-lg'
+                      : 'bg-white/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-red-500/30 dark:hover:border-slate-700'
                   }`}
                   onClick={() => setSelectedTitleIdx(idx)}
                 >
@@ -122,9 +122,9 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
                       <span className="text-slate-400 dark:text-slate-500">•</span>
                       <span className="text-slate-500 dark:text-slate-400">
                         {t.length >= 50 && t.length <= 70
-                          ? '✓ Ideal YouTube Search Length'
+                          ? 'Ideal YouTube Search Length'
                           : t.length > 70
-                          ? '⚠️ Truncates on mobile feed'
+                          ? 'Truncates on mobile feed'
                           : 'Short keyword title'}
                       </span>
                     </div>
@@ -142,7 +142,7 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
                   >
                     {isCopied ? (
                       <>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Copied!
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Copied
                       </>
                     ) : (
                       <>
@@ -164,11 +164,11 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">SEO Video Description</h3>
             <button
               onClick={() => copyText(result.description!, 'desc')}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-purple-600/20"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-red-600/20"
             >
               {copiedStates['desc'] ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> Description Copied!
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> Description Copied
                 </>
               ) : (
                 <>
@@ -190,11 +190,11 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">YouTube Studio Search Tags</h3>
             <button
               onClick={() => copyText(result.tags!.join(', '), 'all_tags')}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-purple-600/20"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-red-600/20"
             >
               {copiedStates['all_tags'] ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> All Tags Copied!
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> All Tags Copied
                 </>
               ) : (
                 <>
@@ -213,7 +213,7 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-75 cursor-pointer active:scale-[0.94] flex items-center gap-1.5 ${
                     copiedStates[key]
                       ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-semibold'
-                      : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-purple-500'
+                      : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-red-500'
                   }`}
                 >
                   {tg}
@@ -236,11 +236,11 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Trending Hashtags</h3>
             <button
               onClick={() => copyText(result.hashtags!.join(' '), 'all_hashtags')}
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-purple-600/20"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white flex items-center gap-1.5 cursor-pointer active:scale-[0.96] transition-all duration-75 ease-out shadow-md shadow-red-600/20"
             >
               {copiedStates['all_hashtags'] ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> All Hashtags Copied!
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300" /> All Hashtags Copied
                 </>
               ) : (
                 <>
@@ -259,14 +259,14 @@ export function RealTimeResultTabs({ result, onRegenerate, isGenerating }: RealT
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-75 cursor-pointer active:scale-[0.94] flex items-center gap-1.5 ${
                     copiedStates[key]
                       ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-800/40 text-purple-700 dark:text-purple-300 hover:border-purple-500'
+                      : 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-900/40 text-red-700 dark:text-red-300 hover:border-red-500'
                   }`}
                 >
                   {ht}
                   {copiedStates[key] ? (
                     <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   ) : (
-                    <Copy className="w-3 h-3 text-purple-500 dark:text-purple-400" />
+                    <Copy className="w-3 h-3 text-red-500 dark:text-red-400" />
                   )}
                 </button>
               );

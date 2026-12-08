@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import HashtagGeneratorClient from '@/components/tools/HashtagGeneratorClient';
-import { Hash } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
@@ -134,17 +134,13 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-pink-400 bg-pink-400/10 border border-pink-400/20 mb-6 uppercase tracking-wider">
-            <Hash className="w-4 h-4" /> AI Hashtag Generator
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Hashtag Generator - Trending Hashtags Instantly </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Generate trending YouTube hashtags instantly with our free AI hashtag generator. Enter your video topic and get 15+ niche-specific hashtags ranked by traffic potential - completely free, no account required.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Hashtag Generator"
+          description="Generate ranked hashtags and surface the top 3 above-the-title tags calibrated for search and Shorts discovery."
+          kicker="Top-3 Title Placement Engine"
+        />
 
         <HashtagGeneratorClient initialTopic={topic} />
 
@@ -204,17 +200,17 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
             </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-pink-400">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h2 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               The Ultimate Hashtag Best Practices Checklist
             </h2>
             <ul className="space-y-4 text-slate-600 dark:text-slate-400 text-lg">
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Target exactly <strong className="text-slate-900 dark:text-white">8 to 15 hashtags</strong> per upload. This provides enough algorithmic signals without triggering spam filters.</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Stack your 3 absolute most critical hashtags at the very top of your list. These are the ones that will be visually displayed above your title.</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Always use CamelCase formatting for multi-word phrases (e.g., #HowToCook instead of #howtocook) to improve accessibility and human readability.</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Strategically mix high-volume broad hashtags with low-competition niche tags to create a diversified traffic portfolio.</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Never, under any circumstances, use wildly irrelevant trending hashtags just to get views. YouTube&apos;s algorithm will detect this bounce rate and severely penalize the video&apos;s reach.</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Periodically audit and update the hashtags on your older, underperforming videos to align with current search trends.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Target exactly <strong className="text-slate-900 dark:text-white">8 to 15 hashtags</strong> per upload. This provides enough algorithmic signals without triggering spam filters.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Stack your 3 absolute most critical hashtags at the very top of your list. These are the ones that will be visually displayed above your title.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Always use CamelCase formatting for multi-word phrases (e.g., #HowToCook instead of #howtocook) to improve accessibility and human readability.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Strategically mix high-volume broad hashtags with low-competition niche tags to create a diversified traffic portfolio.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Never, under any circumstances, use wildly irrelevant trending hashtags just to get views. YouTube&apos;s algorithm will detect this bounce rate and severely penalize the video&apos;s reach.</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Periodically audit and update the hashtags on your older, underperforming videos to align with current search trends.</span></li>
             </ul>
           </div>
 
@@ -260,9 +256,9 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
             <div className="grid sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/youtube-hashtag-strategy"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   YouTube Hashtag Strategy Guide
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -271,9 +267,9 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
               </Link>
               <Link
                 href="/blog/do-youtube-hashtags-actually-help"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   Do YouTube Hashtags Actually Help?
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -282,9 +278,9 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
               </Link>
               <Link
                 href="/blog/youtube-shorts-seo"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   YouTube Shorts SEO Guide
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -293,10 +289,10 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
               </Link>
               <Link
                 href="/youtube-tags-generator"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
-                  YouTube Tags Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Tags Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Generate SEO-optimized tags to complement your hashtag strategy.
@@ -318,7 +314,7 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-pink-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
                     {item.answer}
@@ -329,16 +325,16 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
           </div>
 
           {/* Related Tools CTA */}
-          <div className="glass-card rounded-2xl p-6 text-center">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">Want the complete SEO package? Get titles + descriptions + hashtags + tags all at once.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 font-semibold">
-                Try Full SEO Optimizer →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 dark:border-white/[0.08]">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm">Want the complete SEO package? Generate titles, descriptions, hashtags, and tags together.</p>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">
+                Full SEO Optimizer
               </Link>
-              <Link href="/youtube-title-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-pink-400/40 transition-colors">
+              <Link href="/youtube-title-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
                 Title Generator
               </Link>
-              <Link href="/youtube-description-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-pink-400/40 transition-colors">
+              <Link href="/youtube-description-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
                 Description Generator
               </Link>
             </div>

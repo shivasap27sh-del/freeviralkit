@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ABTestGeneratorClient from '@/components/tools/ABTestGeneratorClient';
 import RelatedTools from '@/components/RelatedTools';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
   twitter: {
@@ -154,59 +155,53 @@ export default function ABTestGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-5xl relative z-10 min-h-screen">
-        {/* Hero Section */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-purple-400 bg-purple-500/10 border border-purple-500/20 mb-4 uppercase tracking-widest font-mono">
-            ⚡ YouTube Studio Test &amp; Compare Suite
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight leading-tight">
-            YouTube 3-Way <span className="text-gradient">A/B Test Pack Generator</span>
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-base md:text-xl max-w-3xl mx-auto leading-relaxed">
-            Generate 3 strategically distinct packaging combinations (Title + 3-Word Thumbnail Text + Visual Blueprint) formatted specifically for YouTube Studio&apos;s native A/B testing engine.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube 3-Way"
+          highlight="A/B Test Pack"
+          description="Generate 3 contrasting Title + Thumbnail packaging variants built for YouTube Studio Test & Compare."
+          kicker="Studio Test & Compare Suite"
+        />
 
         {/* Interactive Workspace Component */}
         <ABTestGeneratorClient />
 
         {/* Deep Dive Strategy: The 3 A/B Testing Archetypes */}
-        <section className="mt-20 mb-16">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="font-display text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
+        <section className="mt-16 mb-14 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+          <div className="max-w-2xl mb-8 space-y-2">
+            <h2 className="font-display text-2xl md:text-3xl font-black text-slate-950 dark:text-white">
               The 3 Strategic Packaging Angles Every Video Needs
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-slate-600 dark:text-zinc-400">
               Why YouTube Studio’s algorithm rewards testing completely different psychological triggers rather than minor cosmetic tweaks.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {strategies.map((st, idx) => (
               <div
                 key={idx}
-                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
+                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/[0.08] flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold text-sm mb-3">
+                  <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 font-mono font-bold text-sm mb-3">
                     {st.letter}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+                  <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white mb-2">
                     {st.name}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
                     {st.focus}
                   </p>
                 </div>
 
-                <div className="space-y-2 pt-3 border-t border-slate-200/60 dark:border-slate-800/80 text-[11px] font-mono">
-                  <div className="p-2 rounded-lg bg-slate-900/60 text-slate-300">
-                    <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">Title Formula:</span>
+                <div className="space-y-2 pt-3 border-t border-slate-200/80 dark:border-white/[0.06] text-xs font-mono">
+                  <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200">
+                    <span className="text-slate-500 dark:text-zinc-400 block text-[10px]">Title Formula:</span>
                     {st.formula}
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-900/60 text-amber-300">
-                    <span className="text-slate-500 dark:text-slate-400 block text-[9px] uppercase">Thumbnail Strategy:</span>
+                  <div className="p-2.5 rounded-lg bg-slate-900 dark:bg-zinc-950 text-amber-300">
+                    <span className="text-zinc-400 block text-[10px]">Thumbnail Strategy:</span>
                     {st.thumbnailIdea}
                   </div>
                 </div>
@@ -216,20 +211,20 @@ export default function ABTestGeneratorPage() {
         </section>
 
         {/* 4 Golden Rules for YouTube A/B Testing */}
-        <section className="mb-16">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+        <section className="mb-14 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+          <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-6">
             The 4 Golden Rules of YouTube A/B Testing in 2026
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {rules.map((r, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5"
+                className="bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-5"
               >
-                <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-2">
+                <h3 className="font-display text-base font-semibold text-slate-950 dark:text-white mb-2">
                   {r.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                   {r.description}
                 </p>
               </div>
@@ -238,20 +233,17 @@ export default function ABTestGeneratorPage() {
         </section>
 
         {/* FAQ Section */}
-        <section className="mb-16">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+        <section className="mb-14 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+          <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-6">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-4">
+          <div className="border-t border-slate-200 dark:border-white/[0.08] divide-y divide-slate-200 dark:divide-white/[0.08]">
             {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800"
-              >
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white mb-2">
+              <div key={idx} className="py-5 space-y-1.5">
+                <h3 className="font-display text-base font-bold text-slate-950 dark:text-white">
                   {faq.question}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-[65ch]">
                   {faq.answer}
                 </p>
               </div>
@@ -263,18 +255,20 @@ export default function ABTestGeneratorPage() {
         <RelatedTools currentToolPath="/youtube-ab-test-generator" />
 
         {/* Bottom CTA */}
-        <section className="text-center bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-purple-500/10 border border-purple-500/20 rounded-3xl p-8 mt-12">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">
-            Need Full Video Descriptions &amp; Tags Too?
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-lg mx-auto">
-            Get your titles, descriptions with timestamps, 4-tier tags, and hashtags all in one click on our homepage.
-          </p>
+        <section className="bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] rounded-2xl p-8 mt-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-xl">
+            <h2 className="font-display text-2xl font-bold text-white">
+              Need Full Video Descriptions &amp; Tags Too?
+            </h2>
+            <p className="text-sm text-zinc-300">
+              Generate titles, timestamped descriptions, 500-character tags, and hashtags in one pass.
+            </p>
+          </div>
           <Link
             href="/"
-            className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white shadow-lg shadow-purple-500/20"
+            className="btn-primary inline-flex items-center justify-center px-6 py-3 min-h-[44px] rounded-xl text-sm font-semibold shrink-0"
           >
-            Go to Full YouTube Suite 🚀
+            Go to Full YouTube Suite
           </Link>
         </section>
       </main>

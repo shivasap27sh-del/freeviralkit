@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ScriptGeneratorPageClient from '@/components/tools/ScriptGeneratorPageClient';
-import { FileText } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import Image from 'next/image';
 import RelatedTools from '@/components/RelatedTools';
@@ -114,17 +114,14 @@ export default function ScriptGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-400 bg-purple-400/10 border border-purple-400/20 mb-6 uppercase tracking-wider">
-            <FileText className="w-4 h-4" /> AI Script Outline Writer
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Video Script Outline Generator </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Generate structured, high-retention script outlines for your videos. Complete with hook lines, B-roll recommendations, and loops.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Script Generator"
+          description="Turn raw video concepts into structured storyboards with segment cues, spoken talking points, mid-roll CTAs, and outro loops."
+          kicker="Retention Storyboard Engine"
+        />
+
         <ScriptGeneratorPageClient />
         {/* SEO Content */}
         <section className="mt-16 space-y-12">
@@ -141,7 +138,7 @@ export default function ScriptGeneratorPage() {
                 Writing a script - or at the very least, a highly detailed bullet-point outline - solves this structural problem before you even hit record. It forces you to organize your thoughts logically, aggressively trim the fat, and consciously design specific moments that continually re-engage the viewer&apos;s attention. By using a <strong className="text-slate-900 dark:text-white">free YouTube script generator</strong>, you completely bypass the intimidating paralysis of the blank page. Instead, you instantly receive a proven, high-retention framework mathematically tailored to your specific video topic.
               </p>
               <p>
-                Our AI doesn&apos;t just spit out generic blocks of text like ChatGPT might if you gave it a lazy prompt. It meticulously builds a structural skeleton designed specifically for the modern YouTube format. It includes psychological hooks designed to minimize viewer drop-off in the first 30 seconds, visual B-roll cues to keep the edit dynamic, precise pacing recommendations, and strategic transition points that carry the viewer effortlessly from one segment to the next.
+                Our AI doesn&apos;t just spit out generic blocks of text like ChatGPT might if you gave it a lazy prompt. It builds a structural skeleton designed specifically for the modern YouTube format. It includes psychological hooks designed to minimize viewer drop-off in the first 30 seconds, visual B-roll cues to keep the edit dynamic, precise pacing recommendations, and strategic transition points that carry the viewer smoothly from one segment to the next.
               </p>
             </div>
           </div>
@@ -194,17 +191,17 @@ export default function ScriptGeneratorPage() {
             </div>
           </div>
           {/* Checklist */}
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-purple-400">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h3 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               The Pre-Filming Script Audit Checklist
             </h3>
             <p className="text-slate-600 dark:text-slate-400 mb-6 text-lg">Never hit the record button until your script passes every single one of these checks:</p>
             <ul className="space-y-4 text-slate-600 dark:text-slate-400 text-lg">
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Does the hook actively deliver on the exact promise made by the title/thumbnail within the first 10 seconds?</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Are there explicit B-roll cues or visual change notes planned at least every 15-20 seconds to prevent visual fatigue?</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Is the primary Call-To-Action (CTA) strategically placed immediately after a moment of high value, rather than at the very beginning?</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Does the script intentionally avoid wrapping up, and instead end abruptly with a compelling pitch to click another specific video (The Outro Loop)?</span></li>
-              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Have you read the entire outline out loud while standing up to ensure the phrasing sounds natural and not like written prose?</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Does the hook actively deliver on the exact promise made by the title/thumbnail within the first 10 seconds?</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Are there explicit B-roll cues or visual change notes planned at least every 15-20 seconds to prevent visual fatigue?</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Is the primary Call-To-Action (CTA) strategically placed immediately after a moment of high value, rather than at the very beginning?</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Does the script intentionally avoid wrapping up, and instead end abruptly with a compelling pitch to click another specific video (The Outro Loop)?</span></li>
+              <li className="flex items-start gap-3"><span className="mt-2 w-2 h-2 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Have you read the entire outline out loud while standing up to ensure the phrasing sounds natural and not like written prose?</span></li>
             </ul>
           </div>
           {/* Related Blog Posts */}
@@ -215,9 +212,9 @@ export default function ScriptGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/youtube-script-outline-formula"
-                className="glass-card rounded-xl p-6 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-6 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-2 text-lg">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-2 text-lg">
                   The Viral YouTube Script Outline Formula
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400">
@@ -226,9 +223,9 @@ export default function ScriptGeneratorPage() {
               </Link>
               <Link
                 href="/blog/increase-youtube-audience-retention"
-                className="glass-card rounded-xl p-6 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-6 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-2 text-lg">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-2 text-lg">
                   How to Increase YouTube Audience Retention
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400">
@@ -237,10 +234,10 @@ export default function ScriptGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-hook-generator"
-                className="glass-card rounded-xl p-6 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-6 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-2 text-lg">
-                  YouTube Hook Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-2 text-lg">
+                  YouTube Hook Generator
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400">
                   Need a stronger opening? Generate high-retention 15-second hooks.
@@ -248,10 +245,10 @@ export default function ScriptGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-chapter-generator"
-                className="glass-card rounded-xl p-6 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-6 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-2 text-lg">
-                  YouTube Chapter Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-2 text-lg">
+                  YouTube Chapter Generator
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400">
                   Convert your script outline segments into YouTube timestamps.
@@ -272,7 +269,7 @@ export default function ScriptGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-5 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4 text-lg">
                     {item.question}
-                    <span className="text-purple-400 text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed text-lg border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
                     {item.answer}
@@ -282,18 +279,18 @@ export default function ScriptGeneratorPage() {
             </div>
           </div>
           {/* Bottom CTA */}
-          <div className="glass-card rounded-3xl p-10 text-center mt-12 bg-gradient-to-br from-purple-500/10 via-pink-500/5 to-transparent border border-purple-500/20 shadow-2xl">
-            <h3 className="font-display text-2xl md:text-3xl font-bold mb-4 text-slate-900 dark:text-white">
-              Your script is ready. Now maximize your reach.
-            </h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-8 text-lg max-w-2xl mx-auto">
-              A perfect script won&apos;t get views if nobody clicks on it. Make sure your video is fully optimized for YouTube search with our all-in-one suite of SEO tools.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/" className="inline-flex items-center gap-3 btn-primary rounded-xl px-8 py-4 font-bold text-lg shadow-lg shadow-purple-500/25 transition-transform hover:scale-105">
-                Try Full SEO Optimizer →
-              </Link>
+          <div className="rounded-2xl p-8 md:p-10 mt-12 bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h3 className="font-display text-2xl font-bold text-white">
+                Your script is ready. Package it for search.
+              </h3>
+              <p className="text-zinc-300 text-sm sm:text-base">
+                Pair your script outline with calibrated titles, descriptions, hashtags, and 500-character tags.
+              </p>
             </div>
+            <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 min-h-[44px] font-bold text-sm shrink-0">
+              Full SEO Optimizer
+            </Link>
           </div>
         </section>
       </main>

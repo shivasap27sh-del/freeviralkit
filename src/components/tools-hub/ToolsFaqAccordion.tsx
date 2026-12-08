@@ -2,24 +2,23 @@ import { toolsFaqs } from '@/data/toolsCatalog';
 
 export function ToolsFaqAccordion() {
   return (
-    <section className="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
-        <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">
-          Everything you need to know about our free YouTube creator toolkit.
+    <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+      <div className="lg:col-span-4 space-y-1.5">
+        <h2 className="font-display text-2xl font-black text-slate-950 dark:text-white tracking-tight">
+          Toolkit Questions
+        </h2>
+        <p className="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed">
+          How our generators handle Studio limits, quotas, and niche formats.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="lg:col-span-8 border-t border-slate-200 dark:border-white/[0.08] divide-y divide-slate-200 dark:divide-white/[0.08]">
         {toolsFaqs.map((faq, index) => (
-          <div
-            key={index}
-            className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/80"
-          >
-            <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">
+          <div key={index} className="py-5 space-y-1.5">
+            <h3 className="font-display font-bold text-slate-950 dark:text-white text-base">
               {faq.question}
             </h3>
-            <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed max-w-[65ch]">
               {faq.answer}
             </p>
           </div>

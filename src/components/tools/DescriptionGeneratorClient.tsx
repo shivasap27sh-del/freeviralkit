@@ -15,6 +15,8 @@ import {
   Check,
   AlertTriangle,
   Edit3,
+  X,
+  Zap,
 } from 'lucide-react';
 import ErrorBanner from '@/components/ErrorBanner';
 import { useToast } from '@/components/ToastProvider';
@@ -54,7 +56,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
     try {
       await navigator.clipboard.writeText(text);
       setCopiedStates((p) => ({ ...p, [key]: true }));
-      showToast('Copied description to clipboard!', 'success');
+      showToast('Copied description to clipboard', 'success');
       setTimeout(() => setCopiedStates((p) => ({ ...p, [key]: false })), 2000);
     } catch (err) {
       console.error('Failed to copy', err);
@@ -126,76 +128,203 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
     return ['How To Bake Cake', 'iPhone 16 Review', 'Learn Piano Free', 'Paris Travel Guide'];
   };
 
+  const [previewMode, setPreviewMode] = useState<'snippet' | 'watch_page'>('watch_page');
+  const [showFullWatchDesc, setShowFullWatchDesc] = useState(false);
+
+  const TRENDING_CHIPS = [
+    'AI Agents in 2026',
+    'Minecraft 100 Days Hardcore',
+    '10-Minute High-Protein Meals',
+    '24 Hours in Tokyo Solo',
+    'Dividend Portfolio at 25',
+    'Fix YouTube Studio Retention',
+  ];
+
   return (
-    <>
-      <div className="glass-card rounded-2xl p-6 md:p-8 mb-8">
-        <div className="relative mb-4">
-          <input type="text" value={topic} onChange={e => setTopic(e.target.value)}
-            placeholder={niche ? `Enter your ${niche} video topic or title...` : "Enter your video topic or title (e.g. how to bake a chocolate cake, iphone 16 review...)"}
-            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-4 text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-lg"
-            onKeyDown={e => e.key === 'Enter' && handleGenerate()} />
+    <div className="w-full space-y-6">
+      {/* Main Generator Input Card */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleGenerate();
+        }}
+        className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121216]/90 shadow-2xl backdrop-blur-xl space-y-5 relative overflow-hidden"
+      >
+        <div className="flex items-center justify-between">
+          <label className="text-sm font-bold text-slate-800 dark:text-slate-200">
+            Enter your video topic or title
+          </label>
+          <span className="text-xs font-mono font-medium text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-md border border-slate-200 dark:border-zinc-700/60 hidden sm:inline-flex">
+            5,000 Char Studio Max • Timestamps &amp; CTAs
+          </span>
         </div>
 
-        {/* Clickable Examples */}
-        <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Examples:</span>
-          {getExamples().map(ex => (
+        <div className="relative flex items-center">
+          <input
+            type="text"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            placeholder={
+              niche
+                ? `Enter your ${niche} video topic or title...`
+                : 'e.g., 24 Hours in Tokyo on a Budget, 10-Minute High-Protein Meals, Minecraft 100 Days Survival...'
+            }
+            className="w-full pl-5 pr-12 py-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#09090b] text-slate-900 dark:text-slate-100 placeholder:text-slate-500 text-base md:text-lg focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500/60 dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] outline-none transition-all font-sans"
+          />
+          {topic.trim() && (
             <button
-              key={ex}
-              onClick={() => {
-                setTopic(ex);
-                handleGenerate(ex);
-              }}
-              className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer"
+              type="button"
+              onClick={() => setTopic('')}
+              className="absolute right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-200/60 dark:bg-zinc-800 transition-colors cursor-pointer"
+              title="Clear input"
             >
-              {ex}
+              <X className="w-3.5 h-3.5" />
             </button>
-          ))}
+          )}
         </div>
 
-        <button onClick={() => handleGenerate()} disabled={!topic.trim() || isGenerating}
-          className="w-full btn-primary rounded-xl py-4 font-semibold text-lg flex items-center justify-center gap-2 cursor-pointer">
-          {isGenerating ? <><Loader2 className="w-5 h-5 animate-spin" /> Generating Description...</> : <><Sparkles className="w-5 h-5" /> Generate Description</>}
-        </button>
-      </div>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-slate-600 dark:text-slate-400 mr-1 font-mono">Trending:</span>
+            {TRENDING_CHIPS.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => {
+                  setTopic(chip);
+                  handleGenerate(chip);
+                }}
+                className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-[#18181f] hover:border-zinc-500 hover:text-red-600 dark:hover:text-red-400 dark:hover:bg-zinc-800 border border-slate-200/60 dark:border-white/[0.06] transition-all font-medium cursor-pointer active:scale-[0.96] flex items-center gap-1"
+              >
+                <span>{chip}</span>
+              </button>
+            ))}
+          </div>
 
-      <ErrorBanner error={error} onClear={() => setError(null)} />
+          <button
+            type="submit"
+            disabled={isGenerating || !topic.trim()}
+            className="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm md:text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isGenerating ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" /> Generating Description...
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4" /> Generate Description
+              </>
+            )}
+          </button>
+        </div>
+      </form>
 
+      {/* Error Alert */}
+      {error && <ErrorBanner error={error} onClear={() => setError(null)} />}
+
+      {/* Results Workspace */}
       <AnimatePresence>
         {description && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 mb-8">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <h2 className="font-display text-xl font-semibold">📝 Your Description</h2>
-                <button onClick={() => handleGenerate(undefined, true)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
+                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <AlignLeft className="w-5 h-5 text-red-600 dark:text-red-400" />
+                  <span>Studio Description Package</span>
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => handleGenerate(undefined, true)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-300 transition-colors cursor-pointer active:scale-[0.96]"
+                >
                   <RotateCcw className="w-3.5 h-3.5" /> Regenerate
                 </button>
               </div>
-              <button onClick={() => copy(stripMarkdown(description), 'desc')} aria-label="Copy description" className="copy-btn cursor-pointer">
-                {copiedStates['desc'] ? <><CheckCircle2 className="w-4 h-4 text-green-400" /> Copied!</> : <><Copy className="w-4 h-4 text-slate-600 dark:text-slate-400" /> Copy Description</>}
+
+              <button
+                type="button"
+                onClick={() => copy(stripMarkdown(description), 'desc')}
+                aria-label="Copy description"
+                className="copy-btn cursor-pointer px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 bg-red-600/10 text-red-600 dark:text-red-400 border border-red-600/30 hover:bg-red-600/20 transition-all active:scale-[0.96]"
+              >
+                {copiedStates['desc'] ? (
+                  <>
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Copied to Clipboard
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4" /> Copy Description
+                  </>
+                )}
               </button>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Description Output */}
+              {/* Left Column: Description Output & Editor */}
               <div className="lg:col-span-7 space-y-4">
                 <CharacterLimitGauge
                   current={description.length}
                   max={5000}
                   recommendedMax={4500}
-                  label="Description Length"
+                  label="Studio Description Length"
                   warningNote="First 150-200 chars appear before 'Show more' fold"
                 />
 
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col group hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm">
-                  <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 mb-3 font-mono border-b dark:border-slate-800 pb-2">
+                {/* Mobile vs Desktop Cutoff Ruler */}
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0b0b0e] border border-slate-200/80 dark:border-white/[0.06] text-xs font-mono space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-zinc-400">
+                    <span className="font-bold uppercase tracking-wider text-slate-800 dark:text-zinc-300">
+                      YouTube Studio Fold Cutoff Ruler
+                    </span>
+                    <span className="text-slate-500 dark:text-zinc-500">5,000 Studio Cap</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
+                    <div
+                      className={`p-2 rounded-xl border transition-all ${
+                        description.length <= 150
+                          ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-bold shadow-xs'
+                          : 'bg-slate-100 dark:bg-zinc-900/80 border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400'
+                      }`}
+                    >
+                      <span className="block font-semibold">0-150 chars</span>
+                      <span>Mobile Fold</span>
+                    </div>
+                    <div
+                      className={`p-2 rounded-xl border transition-all ${
+                        description.length > 150 && description.length <= 200
+                          ? 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-400 font-bold shadow-xs'
+                          : 'bg-slate-100 dark:bg-zinc-900/80 border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400'
+                      }`}
+                    >
+                      <span className="block font-semibold">151-200 chars</span>
+                      <span>Desktop Fold</span>
+                    </div>
+                    <div
+                      className={`p-2 rounded-xl border transition-all ${
+                        description.length > 200 && description.length <= 5000
+                          ? 'bg-red-600/10 border-red-600/30 text-red-700 dark:text-red-400 font-bold shadow-xs'
+                          : description.length > 5000
+                          ? 'bg-rose-500/20 border-rose-500/40 text-rose-600 dark:text-rose-400 font-bold shadow-xs'
+                          : 'bg-slate-100 dark:bg-zinc-900/80 border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400'
+                      }`}
+                    >
+                      <span className="block font-semibold">
+                        {description.length > 5000 ? 'Exceeds 5,000' : '201-5,000 chars'}
+                      </span>
+                      <span>{description.length > 5000 ? 'Hard Cutoff' : 'Full Body'}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="glass-card rounded-2xl p-5 flex flex-col group border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121216]/90 shadow-xl">
+                  <div className="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400 mb-3 font-mono border-b dark:border-zinc-800 pb-2.5">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setIsEditing(false)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                           !isEditing
-                            ? 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30'
+                            ? 'bg-red-600/10 text-red-600 dark:text-red-400 border border-red-600/30 shadow-xs'
                             : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
                         }`}
                       >
@@ -204,65 +333,172 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
                       <button
                         type="button"
                         onClick={() => setIsEditing(true)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer ${
                           isEditing
-                            ? 'bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30'
+                            ? 'bg-red-600/10 text-red-600 dark:text-red-400 border border-red-600/30 shadow-xs'
                             : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
                         }`}
                       >
                         <Edit3 className="w-3 h-3" /> Edit In-Place
                       </button>
                     </div>
-                    <span>{description.split(/\s+/).filter(Boolean).length} words • {description.length} chars</span>
+                    <span className="font-mono text-slate-500 dark:text-zinc-400">
+                      {description.split(/\s+/).filter(Boolean).length} words • {description.length} chars
+                    </span>
                   </div>
 
                   {isEditing ? (
                     <textarea
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      rows={14}
-                      className="w-full bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 font-mono text-sm leading-relaxed focus:ring-2 focus:ring-purple-500/40 focus:border-purple-500 outline-none resize-y"
+                      rows={15}
+                      className="w-full bg-slate-50 dark:bg-[#09090b] p-4 rounded-xl border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-slate-100 font-mono text-sm leading-relaxed focus:ring-2 focus:ring-red-500/40 focus:border-red-500 outline-none resize-y"
                       placeholder="Write or edit your description..."
                     />
                   ) : (
-                    <div className="whitespace-pre-wrap text-slate-700 dark:text-slate-300 leading-relaxed text-[0.95rem]">
+                    <div className="whitespace-pre-wrap text-slate-700 dark:text-slate-200 leading-relaxed text-[0.95rem] select-text">
                       {renderFormattedText(description)}
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Sidebar with Mockup & SEO Analyzer */}
+              {/* Right Column: Live YouTube Studio Simulator & SEO Score */}
               <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-                {/* SEO Score Gauge */}
-                <div className="glass-card rounded-2xl p-6 border border-slate-200/60 dark:border-slate-800/60 shadow-lg">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Award className="w-5 h-5 text-green-400" />
-                    <h3 className="font-display font-bold text-slate-800 dark:text-slate-200">SEO & Structure Score</h3>
+                {/* Simulator Mode Switcher Card */}
+                <div className="bg-[#0f0f12] border border-white/[0.08] rounded-2xl p-5 shadow-2xl text-white space-y-4">
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <span className="font-display text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-zinc-300">
+                      <Eye className="w-3.5 h-3.5 text-red-400" />
+                      YouTube Studio Simulator
+                    </span>
+                    <div className="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/[0.05]">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewMode('watch_page')}
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-md transition-all cursor-pointer ${
+                          previewMode === 'watch_page'
+                            ? 'bg-red-600/20 text-red-300 font-bold border border-red-500/30'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        Watch Page Fold
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewMode('snippet')}
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-md transition-all cursor-pointer ${
+                          previewMode === 'snippet'
+                            ? 'bg-red-600/20 text-red-300 font-bold border border-red-500/30'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        Search Snippet
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-5 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  {previewMode === 'watch_page' ? (
+                    <div className="space-y-3">
+                      <div className="bg-[#1f1f23] rounded-xl p-3.5 text-xs text-zinc-200 border border-white/[0.04]">
+                        <div className="font-semibold text-zinc-400 text-[11px] mb-1.5 font-mono">
+                          124K views • 2 days ago • #YouTubeSEO #Creator
+                        </div>
+                        <div className="whitespace-pre-line text-zinc-200 text-xs leading-relaxed">
+                          {showFullWatchDesc
+                            ? stripMarkdown(description)
+                            : stripMarkdown(description).slice(0, 180)}
+                        </div>
+                        {stripMarkdown(description).length > 180 && (
+                          <button
+                            type="button"
+                            onClick={() => setShowFullWatchDesc(!showFullWatchDesc)}
+                            className="mt-2 text-xs font-bold text-zinc-300 hover:text-white underline cursor-pointer"
+                          >
+                            {showFullWatchDesc ? 'Show less' : '...Show more (Viewer Fold)'}
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-[11px] text-zinc-400 leading-normal">
+                        <strong>The Fold Law:</strong> Only text above &quot;...Show more&quot; is visible without scrolling or expanding. Place your primary CTA and affiliate links there.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <div className="flex gap-3 bg-[#18181b] p-3 rounded-xl border border-white/[0.04]">
+                        <div className="w-28 aspect-video bg-zinc-900 rounded-lg relative overflow-hidden flex items-center justify-center border border-zinc-800 shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                            <div className="w-0 h-0 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[7px] border-l-white ml-0.5" />
+                          </div>
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-xs font-semibold leading-snug line-clamp-1 text-blue-400">
+                            {topic ? topic : 'Optimized YouTube Video Title'}
+                          </h4>
+                          <div className="text-[10px] text-zinc-400 mt-0.5">
+                            FreeViralKit Academy • 128K views
+                          </div>
+                          <p className="text-[10px] text-zinc-300 mt-1 leading-normal line-clamp-2 italic">
+                            {stripMarkdown(description).slice(0, 140)}...
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* SEO Score Gauge */}
+                <div className="glass-card rounded-2xl p-6 border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121216]/90 shadow-xl">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Award className="w-5 h-5 text-red-600 dark:text-red-400" />
+                    <h3 className="font-display font-bold text-slate-800 dark:text-slate-200">
+                      SEO &amp; Structure Score
+                    </h3>
+                  </div>
+
+                  <div className="flex items-center gap-5 mb-5 pb-4 border-b border-slate-100 dark:border-zinc-800">
                     {/* Circle Score Gauge */}
                     <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
                       <svg className="w-full h-full transform -rotate-90">
-                        <circle cx="32" cy="32" r="28" stroke="#f1f5f9" strokeWidth="6" fill="transparent" className="dark:stroke-slate-800" />
-                        <circle cx="32" cy="32" r="28" stroke="url(#greenGrad)" strokeWidth="6" fill="transparent"
-                          strokeDasharray={175} strokeDashoffset={175 - (175 * score) / 100} strokeLinecap="round" />
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="28"
+                          stroke="#f1f5f9"
+                          strokeWidth="6"
+                          fill="transparent"
+                          className="dark:stroke-zinc-800"
+                        />
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="28"
+                          stroke="url(#crimsonGrad)"
+                          strokeWidth="6"
+                          fill="transparent"
+                          strokeDasharray={175}
+                          strokeDashoffset={175 - (175 * score) / 100}
+                          strokeLinecap="round"
+                        />
                         <defs>
-                          <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor="#22c55e" />
-                            <stop offset="100%" stopColor="#10b981" />
+                          <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stopColor="#dc2626" />
+                            <stop offset="100%" stopColor="#ef4444" />
                           </linearGradient>
                         </defs>
                       </svg>
-                      <span className="absolute font-mono text-base font-bold text-slate-800 dark:text-slate-100">{score}</span>
+                      <span className="absolute font-mono text-base font-bold text-slate-800 dark:text-slate-100 tabular-nums">
+                        {score}
+                      </span>
                     </div>
 
                     <div>
                       <div className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                        {score >= 80 ? '🔥 Expert Layout!' : score >= 65 ? '👍 Great Structure' : '⚠️ Missing Components'}
+                        {score >= 80 ? 'Strong Description Layout' : score >= 65 ? 'Solid Structure' : 'Needs More Sections'}
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Based on YouTube crawl benchmarks for descriptions.</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Tested against 2026 YouTube crawl &amp; indexing rules.
+                      </p>
                     </div>
                   </div>
 
@@ -274,11 +510,17 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
                         return (
                           <div key={key} className="flex items-start gap-2.5 text-xs">
                             {check.passed ? (
-                              <Check className="w-4 h-4 text-green-400 shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                             ) : (
-                              <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                              <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                             )}
-                            <span className={check.passed ? 'text-slate-700 dark:text-slate-300 font-medium' : 'text-slate-500 dark:text-slate-400'}>
+                            <span
+                              className={
+                                check.passed
+                                  ? 'text-slate-700 dark:text-slate-300 font-medium'
+                                  : 'text-slate-500 dark:text-slate-400'
+                              }
+                            >
                               {check.text}
                             </span>
                           </div>
@@ -287,54 +529,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
                     </div>
                   )}
                 </div>
-
-                {/* YouTube Search Result Live Mockup */}
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg text-white">
-                  <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-3 mb-4">
-                    <span className="font-semibold flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" /> Search Snippet Preview</span>
-                    <span className="bg-slate-800 px-2 py-0.5 rounded text-[10px]">Snippet</span>
-                  </div>
-
-                  <div className="space-y-3">
-                    {/* Mock Search Result Card */}
-                    <div className="flex gap-4">
-                      {/* Video Thumbnail Placeholder */}
-                      <div className="w-32 aspect-video bg-gradient-to-tr from-slate-900 to-slate-800 rounded-lg relative overflow-hidden flex items-center justify-center border border-slate-800/80 shrink-0">
-                        <div className="w-7 h-7 rounded-full bg-red-600/90 flex items-center justify-center shadow-lg">
-                          <div className="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[9px] border-l-white ml-0.5" />
-                        </div>
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        {/* Mock Title */}
-                        <h4 className="text-xs font-semibold leading-snug line-clamp-1 text-blue-400">
-                          {topic ? `How to ${topic.replace(/^(how to|learn)\s+/i, '')}` : 'Optimized YouTube Video Title'}
-                        </h4>
-
-                        {/* Channel & views row */}
-                        <div className="text-[10px] text-slate-400 mt-0.5">
-                          FreeViralKit Academy • 128K views
-                        </div>
-
-                        {/* Snippet Description */}
-                        <p className="text-[10px] text-slate-400 mt-1 leading-normal line-clamp-2 italic">
-                          {description ? `${description.slice(0, 140)}...` : 'Your generated description snippet will appear here when ranking in YouTube search feeds...'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
-            </div>
-
-            {/* Pro Tip */}
-            <div className="bg-green-500/10 border border-green-500/20 rounded-2xl p-5 mb-6">
-              <h4 className="font-display font-semibold text-green-400 mb-1 flex items-center gap-1.5">
-                💡 Pro Tip: First 2 Lines Matter Most
-              </h4>
-              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                Front-load your primary focus keyword in the first two lines of your description. These first 150 characters are shown as a preview snippet in YouTube search results, directly impacting your video CTR.
-              </p>
             </div>
 
             {/* Publishing Workflow Pipeline */}
@@ -346,6 +541,6 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </div>
   );
 }

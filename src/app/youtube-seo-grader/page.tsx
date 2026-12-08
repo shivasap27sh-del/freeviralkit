@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
 import SEOGraderClient from '@/components/tools/SEOGraderClient';
-import { Activity, CheckCircle2 } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import { CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import RelatedTools from '@/components/RelatedTools';
@@ -90,16 +91,13 @@ export default function SEOGraderPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-cyan-500 bg-cyan-500/10 border border-cyan-500/20 mb-6 uppercase tracking-wider">
-            <Activity className="w-4 h-4" /> SEO Score Grader
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 dark:text-white"> Free YouTube SEO Checker - Grade Your Video </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Paste your video's title, description, and tags to see how well it's optimized for the YouTube algorithm. Get an instant score and actionable feedback.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="SEO Grader"
+          description="Audit your title, description, and tags against YouTube ranking factors to catch truncation risks and keyword gaps before publishing."
+          kicker="Studio Metadata Auditor"
+        />
 
         <SEOGraderClient />
 
@@ -142,25 +140,25 @@ export default function SEOGraderPage() {
           </div>
 
           {/* Article Section 2 */}
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-cyan-500">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h3 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               The 3 Pillars of YouTube Metadata Optimization
             </h3>
             <div className="space-y-8">
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-cyan-500" /> 1. Title Optimization (The Hook)
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 1. Title Optimization (The Hook)
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 mb-3">
                   Your title is the most heavily weighted SEO factor. It must balance search engine keywords with emotional, click-inducing human language. Our grader checks if your title is the optimal length (under 70 characters so it doesn&apos;t get truncated on mobile devices) and if it contains strong keywords. But beyond length, a great title creates a curiosity gap. It promises the viewer a specific outcome or reveals a compelling piece of information that makes them feel they must watch the video to satisfy their curiosity.
                 </p>
                 <p className="text-slate-600 dark:text-slate-400">
-                  A common pitfall is &quot;keyword stuffing&quot; where creators cram too many search terms into the title, making it unreadable. A high-scoring title elegantly weaves the main keyword into a natural, conversational sentence. For example, instead of &quot;Dog Training Tips | How to Train a Dog | Dog Barking,&quot; a better optimized title would be &quot;How to Stop Your Dog from Barking in 5 Minutes.&quot; It includes the keyword but remains highly appealing to a human viewer.
+                  A common pitfall is &quot;keyword stuffing&quot; where creators cram too many search terms into the title, making it unreadable. A high-scoring title weaves the main keyword into a natural, conversational sentence. For example, instead of &quot;Dog Training Tips | How to Train a Dog | Dog Barking,&quot; a better optimized title would be &quot;How to Stop Your Dog from Barking in 5 Minutes.&quot; It includes the keyword while remaining appealing to a human viewer.
                 </p>
               </div>
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-cyan-500" /> 2. Description Formatting (The Context)
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 2. Description Formatting (The Context)
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 mb-3">
                   A good YouTube description does three things: it provides context to the algorithm, gives viewers extra value, and drives external traffic. The Grader ensures your primary keywords are in the crucial first 150 characters, and checks for the presence of timestamps (chapters) and external links. The first two sentences are arguably as important as your title because they appear in search results right below the thumbnail.
@@ -171,7 +169,7 @@ export default function SEOGraderPage() {
               </div>
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-cyan-500" /> 3. Tag Synergy (The Categorization)
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 3. Tag Synergy (The Categorization)
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 mb-3">
                   While tags are less important today than they were 5 years ago, they still help YouTube associate your video with broader niche categories and correct common user spelling mistakes. The Grader checks to ensure your tags match the themes established in your title and description. A disjointed tag list can confuse the algorithm, leading to lower impressions in suggested video feeds.
@@ -220,7 +218,7 @@ export default function SEOGraderPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-cyan-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
                     {item.answer}
@@ -231,16 +229,18 @@ export default function SEOGraderPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="glass-card rounded-2xl p-8 text-center mt-12 bg-gradient-to-br from-cyan-500/5 to-blue-500/5">
-            <h3 className="font-display text-xl font-bold mb-4 text-slate-900 dark:text-white">Don't want to write it yourself?</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-6">
-              If your SEO score is low and you don't know how to fix it, let our AI handle the writing for you. Generate perfect, high-scoring metadata instantly.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/youtube-title-generator" className="btn-secondary rounded-xl px-6 py-3 font-semibold transition-transform hover:scale-105">
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 border border-slate-200 dark:border-white/[0.08]">
+            <div>
+              <h3 className="font-display text-lg font-bold mb-1 text-slate-900 dark:text-white">Need higher-scoring metadata?</h3>
+              <p className="text-slate-600 dark:text-zinc-400 text-sm">
+                Generate fresh titles and keyword-aligned descriptions tuned for YouTube Studio.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/youtube-title-generator" className="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">
                 Title Generator
               </Link>
-              <Link href="/youtube-description-generator" className="btn-secondary rounded-xl px-6 py-3 font-semibold transition-transform hover:scale-105">
+              <Link href="/youtube-description-generator" className="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
                 Description Generator
               </Link>
             </div>

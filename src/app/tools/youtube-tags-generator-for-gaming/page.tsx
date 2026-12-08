@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TagsGeneratorClient from '@/components/tools/TagsGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -176,17 +176,15 @@ export default function GamingTagsLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Tags Generator for Gaming </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Generate optimized tags for FPS, RPG, mobile gaming, streaming, and every genre. Maximize discoverability with AI-powered gaming tags.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="gaming" />
-            <TagsGeneratorClient niche="gaming" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Tags Generator for"
+          highlight="Gaming"
+          description="Generate optimized tags for FPS, RPG, mobile gaming, streaming, and every genre. Maximize discoverability with targeted gaming tags."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="gaming" />
+          <TagsGeneratorClient niche="gaming" />
         </section>
         {/* Huge SEO Content Expansion */}
         <section className="mt-16 mb-16 space-y-12">
@@ -260,7 +258,7 @@ export default function GamingTagsLandingPage() {
             <ul className="space-y-2 text-slate-700 dark:text-slate-300">
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
                   <span className="text-sm font-mono bg-slate-50 dark:bg-slate-950 px-2 py-1 rounded">{example}</span>
                 </li>
               ))}
@@ -290,15 +288,15 @@ export default function GamingTagsLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Enter your gaming topic</strong> - describe your game, genre, or video type.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates optimized tags</strong> - a mix of broad, niche, and trending gaming tags tailored to your content.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Copy all tags</strong> - paste the full tag set into YouTube Studio with one click.</span>
             </li>
           </ol>
@@ -333,23 +331,23 @@ export default function GamingTagsLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎮 Title Generator for Gaming</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create click-worthy titles for gameplay walkthroughs, challenges, and reviews.</p>
             </Link>
             <Link
               href="/youtube-tags-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🏷️ YouTube Tags Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Tags Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate optimized tags for any YouTube niche - not just gaming.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">#️⃣ YouTube Hashtag Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate trending hashtags for your gaming videos to maximize reach.</p>
             </Link>
           </div>
@@ -362,19 +360,19 @@ export default function GamingTagsLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/best-youtube-tags-for-gaming"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Gaming</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Gaming</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 Best YouTube Tags for Gaming Videos in 2026
               </h3>
             </Link>
             <Link
               href="/blog/youtube-gaming-channel-growth-guide"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Growth</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Growth</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 YouTube Gaming Channel Growth Guide - From Zero to Thousands
               </h3>
             </Link>

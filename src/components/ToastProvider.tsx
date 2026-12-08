@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
                 )}
                 {toast.type === 'info' && (
-                  <Info className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <Info className="w-4 h-4 text-red-400 shrink-0" />
                 )}
                 <span>{toast.message}</span>
               </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ChannelNameGeneratorClient from '@/components/tools/ChannelNameGeneratorClient';
-import { User } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import Image from 'next/image';
 import RelatedTools from '@/components/RelatedTools';
@@ -120,17 +120,13 @@ export default function ChannelNameGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-400 bg-purple-400/10 border border-purple-400/20 mb-6 uppercase tracking-wider">
-            <User className="w-4 h-4" /> AI Channel Name Generator
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Channel Name Generator </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Generate 15 creative, memorable YouTube channel name ideas instantly. Perfectly matched to your niche, audience, and content style.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Channel Name Generator"
+          description="Generate 15+ memorable channel names grouped by Catchy, SEO, Brandable, and Shorts styles with @handle previews."
+          kicker="Brand Identity & Handle Engine"
+        />
 
         <ChannelNameGeneratorClient />
 
@@ -239,28 +235,28 @@ export default function ChannelNameGeneratorPage() {
             </h2>
             <ul className="space-y-4 text-slate-600 dark:text-slate-400">
               <li className="flex items-start gap-3">
-                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/10 text-purple-400 font-bold text-sm shrink-0">1</span>
+                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs shrink-0">1</span>
                 <div>
                   <strong className="text-slate-900 dark:text-white block">Keep it under 15 characters if possible.</strong>
                   Long names get truncated on mobile devices. If a viewer can&apos;t read your full name on a phone screen, it&apos;s too long.
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/10 text-purple-400 font-bold text-sm shrink-0">2</span>
+                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs shrink-0">2</span>
                 <div>
                   <strong className="text-slate-900 dark:text-white block">Pass the &quot;Radio Test.&quot;</strong>
                   If someone hears your channel name spoken aloud, they should know exactly how to spell it without you having to explain it. Avoid confusing homophones or deliberate misspellings.
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/10 text-purple-400 font-bold text-sm shrink-0">3</span>
+                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs shrink-0">3</span>
                 <div>
                   <strong className="text-slate-900 dark:text-white block">No numbers or underscores.</strong>
                   Names like &quot;GamingPro_99&quot; look amateurish and resemble bot accounts. If your desired name is taken, brainstorm a new one rather than tacking numbers onto the end.
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-full bg-purple-500/10 text-purple-400 font-bold text-sm shrink-0">4</span>
+                <span className="mt-1 flex items-center justify-center w-6 h-6 rounded-md bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs shrink-0">4</span>
                 <div>
                   <strong className="text-slate-900 dark:text-white block">Check social media availability.</strong>
                   Before committing, ensure the username is also available on Instagram, TikTok, and X (Twitter). Having matching handles across platforms is crucial for long-term brand building.
@@ -277,9 +273,9 @@ export default function ChannelNameGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/how-to-pick-youtube-channel-name"
-                className="glass-card rounded-xl p-5 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   How to Pick the Perfect YouTube Name
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -288,9 +284,9 @@ export default function ChannelNameGeneratorPage() {
               </Link>
               <Link
                 href="/blog/how-to-find-youtube-niche"
-                className="glass-card rounded-xl p-5 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   How to Find Your YouTube Niche
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -299,10 +295,10 @@ export default function ChannelNameGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-title-generator"
-                className="glass-card rounded-xl p-5 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-1">
-                  YouTube Title Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Title Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Now that you have a channel name, it&apos;s time to title your first video.
@@ -310,13 +306,13 @@ export default function ChannelNameGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-description-generator"
-                className="glass-card rounded-xl p-5 hover:border-purple-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-400 transition-colors mb-1">
-                  YouTube Description Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Description Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Write the perfect channel description for your new YouTube "About" page.
+                  Write the perfect channel description for your new YouTube &quot;About&quot; page.
                 </p>
               </Link>
             </div>
@@ -335,7 +331,7 @@ export default function ChannelNameGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-purple-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.answer}
@@ -346,13 +342,11 @@ export default function ChannelNameGeneratorPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="glass-card rounded-2xl p-6 text-center">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">Got your channel name? Now optimize your videos for the algorithm.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 font-semibold">
-                Try Full SEO Optimizer →
-              </Link>
-            </div>
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 dark:border-white/[0.08]">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm">Got your channel name? Package your uploads for YouTube Search.</p>
+            <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold shrink-0">
+              Full SEO Optimizer
+            </Link>
           </div>
 
           <RelatedTools currentToolPath="/youtube-channel-name-generator" />

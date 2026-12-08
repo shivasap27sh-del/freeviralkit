@@ -25,10 +25,10 @@ import {
 import ErrorBanner from '@/components/ErrorBanner';
 
 const TECH_MODES = [
-  { id: 'agents', label: '🤖 Autonomous AI Agents', prompt: 'I Built an Autonomous AI Agent in 10 Minutes (No Code)', overlay: 'AUTONOMOUS AI' },
-  { id: 'benchmark', label: '🥊 Model Benchmark Gauntlet', prompt: 'Cursor AI vs Windsurf vs Claude 3.7: The Brutal Benchmark', overlay: 'CLAUDE VS CURSOR' },
-  { id: 'solodev', label: '💻 10-Minute Code Build', prompt: 'How 1 Solo Developer Built a $20k/mo App in 48 Hours with AI', overlay: 'BUILT IN 48H' },
-  { id: 'freetools', label: '🛠️ Top 7 Free AI Tools 2026', prompt: 'The 7 Free AI Tools You Should Actually Be Using in 2026', overlay: 'TOP 7 FREE' },
+  { id: 'agents', label: 'Autonomous AI Agents', prompt: 'I Built an Autonomous AI Agent in 10 Minutes (No Code)', overlay: 'AUTONOMOUS AI' },
+  { id: 'benchmark', label: 'Model Benchmark Gauntlet', prompt: 'Cursor AI vs Windsurf vs Claude 3.7: The Brutal Benchmark', overlay: 'CLAUDE VS CURSOR' },
+  { id: 'solodev', label: '10-Minute Code Build', prompt: 'How 1 Solo Developer Built a $20k/mo App in 48 Hours with AI', overlay: 'BUILT IN 48H' },
+  { id: 'freetools', label: 'Top 7 Free AI Tools 2026', prompt: 'The 7 Free AI Tools You Should Actually Be Using in 2026', overlay: 'TOP 7 FREE' },
 ];
 
 export default function AITechStudioClient() {
@@ -92,8 +92,7 @@ export default function AITechStudioClient() {
   return (
     <div className="w-full max-w-5xl mx-auto space-y-10">
       {/* 1. Tech Cockpit & Form */}
-      <section className="glass-card rounded-3xl p-6 md:p-8 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-cyan-500/10 via-blue-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <section className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-white/[0.08] shadow-2xl relative overflow-hidden">
 
         <form
           onSubmit={(e) => {
@@ -104,11 +103,11 @@ export default function AITechStudioClient() {
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <label htmlFor="tech-topic" className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-cyan-400" />
+              <Terminal className="w-4 h-4 text-red-600 dark:text-red-400" />
               Enter AI Tool, Model, or Coding Concept:
             </label>
-            <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
-              ⚡ High-Velocity AI Architecture
+            <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400 bg-red-600/10 px-2.5 py-1 rounded-md border border-red-600/20">
+              High-Velocity AI Architecture
             </span>
           </div>
 
@@ -119,14 +118,14 @@ export default function AITechStudioClient() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. DeepSeek R1 vs Claude 3.7 coding benchmark test..."
-              className="w-full px-5 py-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-cyan-500/30 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-base md:text-lg transition-all shadow-inner"
+              className="w-full px-5 py-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500/60 text-base md:text-lg transition-all shadow-inner"
               maxLength={250}
             />
           </div>
 
           {/* AI Mode Selector Pills */}
           <div className="space-y-2">
-            <span className="text-xs text-slate-400 font-mono uppercase tracking-wider font-semibold block">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider font-semibold block">
               Trending Tech Archetypes:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -142,8 +141,8 @@ export default function AITechStudioClient() {
                     }}
                     className={`px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all border cursor-pointer ${
                       isActive
-                        ? 'bg-cyan-500/15 border-cyan-500 text-cyan-300 ring-1 ring-cyan-500/40 shadow-sm font-bold'
-                        : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                        ? 'bg-red-600/10 border-red-500 text-red-600 dark:text-red-400 ring-1 ring-red-500/30 shadow-sm font-bold'
+                        : 'bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     {mode.label}
@@ -157,7 +156,7 @@ export default function AITechStudioClient() {
           <button
             type="submit"
             disabled={!topic.trim() || isGenerating}
-            className="w-full py-4 rounded-2xl font-extrabold text-base md:text-lg text-white bg-gradient-to-r from-cyan-600 via-blue-600 to-cyan-600 hover:from-cyan-500 hover:to-blue-500 shadow-lg shadow-cyan-600/25 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
+            className="w-full btn-primary py-4 rounded-2xl font-extrabold text-base md:text-lg text-white shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
           >
             {isGenerating ? (
               <>
@@ -167,7 +166,7 @@ export default function AITechStudioClient() {
             ) : (
               <>
                 <Wand2 className="w-5 h-5" />
-                Generate AI &amp; Tech Titles ⚡
+                Generate AI &amp; Tech Titles
               </>
             )}
           </button>
@@ -181,8 +180,8 @@ export default function AITechStudioClient() {
       <section className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 mb-2 uppercase font-mono">
-              <Smartphone className="w-3.5 h-3.5" /> Live Developer YouTube Feed Simulator
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-red-600 dark:text-red-400 bg-red-600/10 border border-red-600/20 mb-2 uppercase font-mono">
+              <Smartphone className="w-3.5 h-3.5" /> Live Developer Feed Simulator
             </div>
             <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
               Real-Time Mobile Search &amp; Suggested Preview
@@ -230,7 +229,7 @@ export default function AITechStudioClient() {
                   feedTheme === 'dark' ? 'bg-slate-950 text-white shadow-md font-extrabold' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <Moon className="w-3.5 h-3.5 text-indigo-400 inline mr-1" /> Dark
+                <Moon className="w-3.5 h-3.5 text-slate-400 inline mr-1" /> Dark
               </button>
             </div>
           </div>
@@ -240,7 +239,7 @@ export default function AITechStudioClient() {
         <div
           className={`max-w-md mx-auto rounded-[2.5rem] p-4 md:p-5 border-4 shadow-2xl transition-all duration-300 ${
             feedTheme === 'dark'
-              ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-cyan-950/20'
+              ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-black/40'
               : 'bg-[#f4f5f8] border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-50 shadow-slate-400/30'
           }`}
         >
@@ -248,7 +247,7 @@ export default function AITechStudioClient() {
           <div className={`flex items-center justify-between text-[11px] font-mono mb-3 px-2 font-black ${feedTheme === 'dark' ? 'text-slate-400' : 'text-slate-800'}`}>
             <span>9:41</span>
             <div className={`w-16 h-3 rounded-full mx-auto ${feedTheme === 'dark' ? 'bg-slate-700/60' : 'bg-slate-300'}`} />
-            <span>5G 🔋</span>
+            <span>5G</span>
           </div>
 
           {/* YouTube Video Card */}
@@ -274,17 +273,17 @@ export default function AITechStudioClient() {
                   </button>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end justify-center p-3">
-                    <h4 className="text-base md:text-xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-3 py-1 rounded-lg bg-black/60 border border-cyan-500/40">
+                    <h4 className="text-base md:text-xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-3 py-1 rounded-lg bg-black/60 border border-red-500/40">
                       {currentOverlay}
                     </h4>
                   </div>
                 </div>
               ) : (
-                <div className="w-full h-full bg-gradient-to-tr from-cyan-950 via-slate-900 to-indigo-950 flex flex-col items-center justify-center p-4 text-center">
-                  <span className="text-[10px] text-cyan-400/80 font-mono uppercase tracking-widest mb-1 font-bold">
+                <div className="w-full h-full bg-gradient-to-tr from-zinc-900 via-red-950/50 to-zinc-950 flex flex-col items-center justify-center p-4 text-center">
+                  <span className="text-[10px] text-red-400/90 font-mono uppercase tracking-widest mb-1 font-bold">
                     Terminal Preview
                   </span>
-                  <h4 className="text-2xl md:text-3xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-4 py-2 rounded-xl bg-black/60 border border-cyan-500/40 shadow-lg">
+                  <h4 className="text-2xl md:text-3xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-4 py-2 rounded-xl bg-black/60 border border-red-500/40 shadow-lg">
                     {currentOverlay}
                   </h4>
                 </div>
@@ -296,7 +295,7 @@ export default function AITechStudioClient() {
 
             {/* Video Meta */}
             <div className="p-3.5 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
+              <div className="w-9 h-9 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
                 DEV
               </div>
               <div className="flex-1 min-w-0">
@@ -314,21 +313,21 @@ export default function AITechStudioClient() {
           <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono ${feedTheme === 'dark' ? 'border-slate-800 text-slate-300' : 'border-slate-300 text-slate-900 font-bold'}`}>
             <span>
               Length:{' '}
-              <span className={`px-1.5 py-0.5 rounded font-black ${feedTheme === 'dark' ? 'text-cyan-400 bg-slate-900' : 'text-slate-950 bg-slate-200 border border-slate-300'}`}>
+              <span className={`px-1.5 py-0.5 rounded font-black tabular-nums ${feedTheme === 'dark' ? 'text-white bg-slate-800' : 'text-slate-950 bg-slate-200 border border-slate-300'}`}>
                 {charLength} / 65
               </span>{' '}
               chars
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
+            <span className={`px-2.5 py-0.5 rounded-md font-bold text-[10px] ${
               isMobileSafe
                 ? feedTheme === 'dark'
-                  ? 'text-cyan-400 bg-cyan-500/10 border border-cyan-500/30'
-                  : 'text-cyan-950 bg-cyan-100 border border-cyan-300'
+                  ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
+                  : 'text-emerald-900 bg-emerald-100 border border-emerald-300'
                 : feedTheme === 'dark'
                 ? 'text-amber-400 bg-amber-500/10 border border-amber-500/30'
                 : 'text-amber-950 bg-amber-100 border border-amber-300'
             }`}>
-              {isMobileSafe ? '🟢 Mobile Safe • 85% Retention Score' : '🟡 May Truncate'}
+              {isMobileSafe ? 'Mobile Safe • 85% Retention' : 'May Truncate'}
             </span>
           </div>
         </div>
@@ -338,13 +337,13 @@ export default function AITechStudioClient() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-cyan-400" />
+            <Cpu className="w-5 h-5 text-red-600 dark:text-red-400" />
             Generated AI &amp; Tech Titles
           </h3>
           <button
             type="button"
             onClick={() => handleGenerate(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Regenerate
           </button>
@@ -359,12 +358,12 @@ export default function AITechStudioClient() {
                 onClick={() => setSelectedTitle(t)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
                   isSelected
-                    ? 'border-cyan-500 bg-cyan-500/10 shadow-lg shadow-cyan-950/20 ring-1 ring-cyan-500/40'
+                    ? 'border-red-500 bg-red-600/5 shadow-lg shadow-red-950/15 ring-1 ring-red-500/40'
                     : 'glass-card border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
                   </span>
                   <p className="font-display text-sm md:text-base font-bold text-slate-900 dark:text-white truncate">
@@ -373,7 +372,7 @@ export default function AITechStudioClient() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline tabular-nums">
                     {t.length} chars
                   </span>
                   <button
@@ -382,9 +381,10 @@ export default function AITechStudioClient() {
                       e.stopPropagation();
                       copyText(t, `title-${idx}`);
                     }}
-                    className="p-2 rounded-xl text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+                    className="p-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-600/15 transition-colors cursor-pointer"
+                    aria-label={`Copy title ${idx + 1}`}
                   >
-                    {copiedStates[`title-${idx}`] ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                    {copiedStates[`title-${idx}`] ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
               </div>

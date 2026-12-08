@@ -49,17 +49,17 @@ export function HomeDetailsPackage({
   return (
     <motion.div
       ref={detailsRef}
-      initial={{ opacity: 0, y: 25 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#121216]/90 shadow-2xl backdrop-blur-xl space-y-8 mt-12"
+      className="glass-card rounded-2xl p-6 md:p-8 border border-slate-200 dark:border-white/[0.08] space-y-8 mt-10"
     >
       {/* Header & Copy All Button */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/[0.08] pb-6">
         <div>
-          <span className="text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider">
-            SEO Metadata Package
+          <span className="text-xs font-mono font-medium text-slate-600 dark:text-zinc-400">
+            Studio Metadata Package
           </span>
-          <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-1">
+          <h2 className="font-display text-xl md:text-2xl font-bold text-slate-950 dark:text-white mt-1">
             Metadata Assets for: &quot;{selectedTitle}&quot;
           </h2>
         </div>
@@ -67,11 +67,11 @@ export function HomeDetailsPackage({
         <button
           type="button"
           onClick={() => onCopyFullPackage(editedDescription)}
-          className="btn-primary w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+          className="btn-primary w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-xl font-bold text-sm flex items-center justify-center gap-2 shrink-0"
         >
           {copiedStates['full-package'] ? (
             <>
-              <CheckCircle2 className="w-4 h-4 text-emerald-300" /> Entire Package Copied!
+              <CheckCircle2 className="w-4 h-4 text-emerald-200" /> Entire Package Copied
             </>
           ) : (
             <>
@@ -85,10 +85,10 @@ export function HomeDetailsPackage({
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <label className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <AlignLeft className="w-4 h-4 text-red-500" />
+            <AlignLeft className="w-4 h-4 text-red-600 dark:text-red-400" />
             <span>Optimized Video Description</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
-              <Edit3 className="w-3 h-3 text-zinc-400" /> Editable in-place
+            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] px-2 py-0.5 rounded-md">
+              <Edit3 className="w-3 h-3" /> Editable
             </span>
           </label>
           <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export function HomeDetailsPackage({
               <button
                 type="button"
                 onClick={() => setEditedDescription(details.description)}
-                className="text-xs px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white flex items-center gap-1 transition-all cursor-pointer font-mono"
+                className="text-xs px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white flex items-center gap-1 transition-all cursor-pointer font-mono"
                 title="Reset to generated original"
               >
                 <RotateCcw className="w-3 h-3" /> Reset
@@ -105,7 +105,7 @@ export function HomeDetailsPackage({
             <button
               type="button"
               onClick={() => onCopy(editedDescription, 'desc')}
-              className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+              className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
             >
               {copiedStates['desc'] ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -130,7 +130,7 @@ export function HomeDetailsPackage({
           onChange={(e) => setEditedDescription(e.target.value)}
           aria-label="Editable Video Description"
           rows={7}
-          className="w-full p-4 rounded-2xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-200 text-sm font-mono leading-relaxed focus:ring-2 focus:ring-red-500/30 focus:border-red-500/50 dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] outline-none transition-all resize-y"
+          className="w-full p-4 rounded-xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-zinc-200 text-sm font-mono leading-relaxed focus:ring-2 focus:ring-red-500/30 focus:border-red-500 outline-none transition-all resize-y"
         />
       </div>
 
@@ -138,12 +138,12 @@ export function HomeDetailsPackage({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <label className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Tag className="w-4 h-4 text-red-500" /> YouTube Studio Search Tags ({details.tags.length})
+            <Tag className="w-4 h-4 text-red-600 dark:text-red-400" /> YouTube Studio Search Tags ({details.tags.length})
           </label>
           <button
             type="button"
             onClick={() => onCopy(details.tags.join(', '), 'all-tags')}
-            className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
+            className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
           >
             {copiedStates['all-tags'] ? (
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -161,7 +161,7 @@ export function HomeDetailsPackage({
           label="Tags Total Chars"
           warningNote="YouTube Studio allows max 500 characters total"
         />
-        <div className="flex flex-wrap gap-2 p-4 rounded-2xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]">
+        <div className="flex flex-wrap gap-2 p-4 rounded-xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08]">
           {details.tags.map((tag, idx) => {
             const key = `tag-${idx}`;
             return (
@@ -169,10 +169,10 @@ export function HomeDetailsPackage({
                 key={idx}
                 type="button"
                 onClick={() => onCopy(tag, key)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all flex items-center gap-1.5 border ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 border cursor-pointer ${
                   copiedStates[key]
-                    ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/40'
-                    : 'bg-white dark:bg-[#16161c] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:border-zinc-500 dark:hover:bg-[#1e1e26] active:scale-[0.95]'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40'
+                    : 'bg-white dark:bg-[#16161c] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 active:scale-[0.96]'
                 }`}
               >
                 {tag}
@@ -186,12 +186,12 @@ export function HomeDetailsPackage({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <label className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Hash className="w-4 h-4 text-red-500" /> Trending Hashtags ({details.hashtags.length})
+            <Hash className="w-4 h-4 text-red-600 dark:text-red-400" /> Trending Hashtags ({details.hashtags.length})
           </label>
           <button
             type="button"
             onClick={() => onCopy(details.hashtags.join(' '), 'all-hashtags')}
-            className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition-all font-mono"
+            className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
           >
             {copiedStates['all-hashtags'] ? (
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -201,11 +201,11 @@ export function HomeDetailsPackage({
             {copiedStates['all-hashtags'] ? 'Copied' : 'Copy Hashtags'}
           </button>
         </div>
-        <div className="flex flex-wrap gap-2 p-4 rounded-2xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]">
+        <div className="flex flex-wrap gap-2 p-4 rounded-xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08]">
           {details.hashtags.map((ht, idx) => (
             <span
               key={idx}
-              className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/60"
+              className="px-3 py-1 rounded-md text-xs font-mono font-medium bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-white/[0.08]"
             >
               {ht}
             </span>
@@ -218,12 +218,12 @@ export function HomeDetailsPackage({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <label className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <MessageCircle className="w-4 h-4 text-red-500" /> Community Pinned Comment
+              <MessageCircle className="w-4 h-4 text-red-600 dark:text-red-400" /> Community Pinned Comment
             </label>
             <button
               type="button"
               onClick={() => onCopy(details.pinnedComment, 'pinned')}
-              className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-slate-300 flex items-center gap-1.5 transition-all font-mono"
+              className="text-xs px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all cursor-pointer font-mono"
             >
               {copiedStates['pinned'] ? (
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -233,7 +233,7 @@ export function HomeDetailsPackage({
               {copiedStates['pinned'] ? 'Copied' : 'Copy Comment'}
             </button>
           </div>
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-200 text-sm font-mono leading-relaxed dark:shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-zinc-200 text-sm font-mono leading-relaxed">
             {details.pinnedComment}
           </div>
         </div>

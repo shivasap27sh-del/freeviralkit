@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { buildAbsoluteUrl } from '@/lib/site';
 import TagsGeneratorClient from '@/components/tools/TagsGeneratorClient';
-import { Tag } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
@@ -128,16 +128,13 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-medium text-slate-300 bg-zinc-900 border border-zinc-800 mb-6 uppercase tracking-wider">
-            <Tag className="w-3.5 h-3.5 text-red-500" /> YouTube Tag Architecture
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Tag Generator: Get 20+ SEO Tags Instantly </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Enter your video topic and instantly get highly relevant, SEO-optimized tags formatted perfectly under the 500-character YouTube Studio limit. No account needed, completely free.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Tag Generator"
+          description="Generate 20+ YouTube tags ordered from exact-match phrases to broad discovery keywords under the 500-character limit."
+          kicker="500-Character Studio Engine"
+        />
 
         <TagsGeneratorClient initialTopic={topic} />
 
@@ -166,7 +163,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
             </div>
           </div>
 
-          <div className="glass-card rounded-3xl p-8 lg:p-10 border-t-4 border-t-cyan-500">
+          <div className="glass-card rounded-2xl p-8 lg:p-10 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h2 className="font-display text-3xl font-bold mb-8 text-slate-900 dark:text-white">
               The Anatomy of a Perfect Tag Strategy
             </h2>
@@ -178,7 +175,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
               <div className="space-y-6">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-500 text-sm">1</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-sm">1</span>
                     The Primary Target Keyword (The Anchor)
                   </h3>
                   <p>
@@ -190,7 +187,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
 
                 <div>
                   <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-500 text-sm">2</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-sm">2</span>
                     Long-Tail Keyword Variations (The Net)
                   </h3>
                   <p>
@@ -202,7 +199,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
 
                 <div>
                   <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-500 text-sm">3</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-sm">3</span>
                     Broad Category Tags (The Context)
                   </h3>
                   <p>
@@ -214,7 +211,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
 
                 <div>
                   <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/10 text-cyan-500 text-sm">4</span>
+                    <span className="flex items-center justify-center w-8 h-8 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-sm">4</span>
                     Strategic Misspellings (The Safety Net)
                   </h3>
                   <p>
@@ -248,11 +245,11 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
               Tag Optimization Checklist
             </h3>
             <ul className="space-y-2 text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" /><span className="dark:text-slate-300">Is your exact primary keyword the very first tag?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" /><span className="dark:text-slate-300">Have you used close to the 500-character maximum limit?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" /><span className="dark:text-slate-300">Are you prioritizing long-tail phrases (3+ words) over single words?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" /><span className="dark:text-slate-300">Did you include common misspellings related to your topic?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" /><span className="dark:text-slate-300">Are all your tags genuinely relevant to the video content?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" /><span className="dark:text-slate-300">Is your exact primary keyword the very first tag?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" /><span className="dark:text-slate-300">Have you used close to the 500-character maximum limit?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" /><span className="dark:text-slate-300">Are you prioritizing long-tail phrases (3+ words) over single words?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" /><span className="dark:text-slate-300">Did you include common misspellings related to your topic?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" /><span className="dark:text-slate-300">Are all your tags genuinely relevant to the video content?</span></li>
             </ul>
           </div>
 
@@ -264,9 +261,9 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
             <div className="grid sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/best-youtube-tags"
-                className="glass-card rounded-xl p-5 hover:border-cyan-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   How to Find the Best YouTube Tags
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -275,9 +272,9 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
               </Link>
               <Link
                 href="/blog/best-youtube-tags-for-gaming"
-                className="glass-card rounded-xl p-5 hover:border-cyan-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   Best YouTube Tags for Gaming Channels
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -286,10 +283,10 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
               </Link>
               <Link
                 href="/youtube-title-generator"
-                className="glass-card rounded-xl p-5 hover:border-cyan-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors mb-1">
-                  YouTube Title Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Title Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Pair your tags with high-CTR, click-worthy video titles.
@@ -297,10 +294,10 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
               </Link>
               <Link
                 href="/youtube-description-generator"
-                className="glass-card rounded-xl p-5 hover:border-cyan-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors mb-1">
-                  YouTube Description Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Description Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Generate SEO descriptions that perfectly complement your tags.
@@ -322,7 +319,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-cyan-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.answer}
@@ -333,13 +330,13 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
           </div>
 
           {/* Bottom CTA */}
-          <div className="glass-card rounded-2xl p-6 text-center">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">Tags are just one piece of the puzzle. Get titles, descriptions, and hashtags too.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 font-semibold">
-                Try Full SEO Optimizer →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 dark:border-white/[0.08]">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm">Tags are one piece of video packaging. Generate titles, descriptions, and hashtags together.</p>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">
+                Full SEO Optimizer
               </Link>
-              <Link href="/youtube-hashtag-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-cyan-400/40 transition-colors">
+              <Link href="/youtube-hashtag-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
                 Hashtag Generator
               </Link>
             </div>

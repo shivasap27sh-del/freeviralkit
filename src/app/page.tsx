@@ -74,7 +74,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-8 max-w-6xl space-y-20">
+    <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-6xl space-y-16">
       <script
         id="homepage-jsonld"
         type="application/ld+json"
@@ -82,7 +82,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
 
-      {/* Flagship Hero & Value Prop */}
+      {/* Flagship Editorial Split Hero */}
       <HomeHero />
 
       {/* Flagship Generator Client Interactive Cockpit */}

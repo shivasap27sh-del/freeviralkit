@@ -48,7 +48,7 @@ export function CharacterLimitGauge({
           </span>
           {isOptimal && (
             <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono">
-              ✓ Peak Studio Quota
+              Peak Studio Quota
             </span>
           )}
           {isOver && (

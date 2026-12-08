@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -175,17 +175,15 @@ export default function BeautyTitleLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Title Generator for Beauty </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Create high-CTR titles for GRWM, makeup tutorials, skincare routines, product reviews, and transformation videos. Optimized for search and suggested feeds, always free.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="beauty" />
-            <TitleGeneratorClient niche="beauty" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Title Generator for"
+          highlight="Beauty"
+          description="Create high-CTR titles for GRWM, makeup tutorials, skincare routines, product reviews, and transformation videos. Optimized for search and suggested feeds, always free."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="beauty" />
+          <TitleGeneratorClient niche="beauty" />
         </section>
         {/* Huge SEO Content Expansion */}
         <section className="mt-16 mb-16 space-y-12">
@@ -259,7 +257,7 @@ export default function BeautyTitleLandingPage() {
             <ul className="space-y-2 text-slate-700 dark:text-slate-300">
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
                   {example}
                 </li>
               ))}
@@ -289,15 +287,15 @@ export default function BeautyTitleLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Enter your beauty topic</strong> - describe the look, product, routine, or tutorial you&apos;re creating.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates 10 optimized titles</strong> - each crafted with beauty keywords, trending formats, and engagement hooks.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Copy and use</strong> - paste your favorite title directly into YouTube Studio.</span>
             </li>
           </ol>
@@ -332,23 +330,23 @@ export default function BeautyTitleLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-vlogs"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎬 Title Generator for Vlogs</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Vlogs</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create relatable vlog titles for daily routines, lifestyle, and personal content.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">#️⃣ YouTube Hashtag Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Find trending beauty and makeup hashtags to boost your video&apos;s reach.</p>
             </Link>
             <Link
               href="/youtube-description-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">📝 YouTube Description Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Description Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Write SEO-optimized descriptions with product links, timestamps, and affiliate sections.</p>
             </Link>
           </div>
@@ -361,19 +359,19 @@ export default function BeautyTitleLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/youtube-titles-that-get-clicks"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Titles</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 How to Write YouTube Titles That Actually Get Clicks
               </h3>
             </Link>
             <Link
               href="/blog/youtube-ctr-secrets"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">CTR</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">CTR</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 YouTube CTR Secrets: How to Get More Clicks on Every Video
               </h3>
             </Link>

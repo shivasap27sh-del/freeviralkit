@@ -1,4 +1,4 @@
-import { CheckCircle2, Percent, ArrowRight } from 'lucide-react';
+import { Check, CheckCircle2, Percent, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export function MoneyMonetizationGuide() {
@@ -7,7 +7,7 @@ export function MoneyMonetizationGuide() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Checklist */}
         <div className="glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 md:p-8 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold px-3 py-1 rounded-full bg-cyan-50 dark:bg-blue-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-blue-500/30 uppercase w-fit">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
             <CheckCircle2 className="w-3.5 h-3.5" /> 2026 YPP Thresholds
           </div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -15,15 +15,15 @@ export function MoneyMonetizationGuide() {
           </h3>
           <ul className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
             <li className="flex items-start gap-2">
-              <span className="text-cyan-600 dark:text-cyan-400 font-bold">✓</span>
+              <Check className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
               <span><strong>Path A (Long-Form):</strong> 1,000 Subscribers + 4,000 Valid Watch Hours in the last 365 days</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-cyan-600 dark:text-cyan-400 font-bold">✓</span>
+              <Check className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
               <span><strong>Path B (Shorts):</strong> 1,000 Subscribers + 10 Million Public Shorts Views in the last 90 days</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="text-cyan-600 dark:text-cyan-400 font-bold">✓</span>
+              <Check className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
               <span>Enabled 2-Step Verification &amp; zero active Community Guideline strikes</span>
             </li>
           </ul>
@@ -31,8 +31,8 @@ export function MoneyMonetizationGuide() {
 
         {/* CPM vs RPM Formula */}
         <div className="glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 p-6 md:p-8 shadow-xl space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 uppercase w-fit">
-            <Percent className="w-3.5 h-3.5" /> Revenue Formula
+          <div className="flex items-center gap-2 text-xs font-mono font-bold text-slate-600 dark:text-zinc-400 uppercase tracking-wider">
+            <Percent className="w-3.5 h-3.5 text-red-600 dark:text-red-400" /> Revenue Formula
           </div>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">
             CPM vs. RPM Explained
@@ -54,7 +54,7 @@ export function MoneyMonetizationGuide() {
         </span>
         <Link
           href="/blog/youtube-rpm-monetization-guide-2026"
-          className="inline-flex items-center gap-1.5 font-bold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
+          className="inline-flex items-center gap-1.5 font-bold text-red-600 dark:text-red-400 hover:underline shrink-0"
         >
           Read the 2026 YouTube RPM Guide <ArrowRight className="w-3.5 h-3.5" />
         </Link>

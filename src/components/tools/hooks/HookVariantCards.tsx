@@ -34,7 +34,7 @@ export default function HookVariantCards({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="font-display text-lg md:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-purple-500" />
+          <Sparkles className="w-5 h-5 text-red-600 dark:text-red-400" />
           Select Hook Angle &amp; Pacing Deck
         </h3>
         <span className="text-xs text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">
@@ -51,14 +51,14 @@ export default function HookVariantCards({
               onClick={() => onSelectHook(pkg)}
               className={`p-5 md:p-6 rounded-3xl border transition-all cursor-pointer flex flex-col justify-between gap-4 ${
                 isSelected
-                  ? 'border-purple-500 bg-purple-500/10 shadow-2xl shadow-purple-950/20 ring-1 ring-purple-500/40'
-                  : 'glass-card border-slate-200 dark:border-slate-800 hover:border-purple-300 dark:hover:border-slate-700'
+                  ? 'border-red-500 bg-red-600/5 shadow-xl shadow-red-950/15 ring-1 ring-red-500/40'
+                  : 'glass-card border-slate-200 dark:border-slate-800 hover:border-red-500/30 dark:hover:border-slate-700'
               }`}
             >
               {/* Card Header */}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-xl bg-purple-500/20 text-purple-600 dark:text-purple-400 font-mono text-xs font-black flex items-center justify-center">
+                  <span className="w-7 h-7 rounded-xl bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs font-black flex items-center justify-center tabular-nums">
                     {idx + 1}
                   </span>
                   <h4 className="font-display text-base font-extrabold text-slate-900 dark:text-white">
@@ -67,7 +67,7 @@ export default function HookVariantCards({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full text-emerald-950 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30">
+                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30">
                     {pkg.badge || '95% Retention'}
                   </span>
                   <button
@@ -93,15 +93,16 @@ export default function HookVariantCards({
               {/* Action Toolbar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200/60 dark:border-slate-800/80 text-xs">
                 <div className="flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400 text-[11px] font-mono">
-                  <span className="truncate max-w-xs md:max-w-md">
-                    🎥 {pkg.brollCue}
+                  <span className="truncate max-w-xs md:max-w-md inline-flex items-center gap-1.5">
+                    <Video className="w-3.5 h-3.5 shrink-0" />
+                    {pkg.brollCue}
                   </span>
                 </div>
 
                 <button
                   type="button"
                   onClick={(e) => copyText(pkg.fullScript, `pkg-${idx}`, e)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 cursor-pointer transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs font-bold text-red-600 dark:text-red-400 bg-red-600/10 hover:bg-red-600/20 border border-red-600/20 cursor-pointer transition-all"
                 >
                   {copiedKey === `pkg-${idx}` ? (
                     <>

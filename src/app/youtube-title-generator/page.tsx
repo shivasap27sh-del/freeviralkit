@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
-import { Wand2 } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
@@ -136,39 +136,13 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-5xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs">
-            <Wand2 className="w-3.5 h-3.5 text-red-500 animate-pulse" />
-            <span>YouTube Studio Verified • 2026 CTR Engine</span>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-3">
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black text-slate-950 dark:text-white tracking-tight md:tracking-[-0.03em] leading-[1.1]">
-              Free AI YouTube{' '}
-              <span className="bg-gradient-to-r from-red-500 via-rose-500 to-amber-500 bg-clip-text text-transparent">
-                Title Generator
-              </span>
-            </h1>
-            <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Generate 10 high-CTR video titles engineered for Browse, Search, and Suggested Feeds. Front-load keywords with zero mobile cutoff.
-            </p>
-          </div>
-
-          {/* Quick Value Trust Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-medium text-slate-600 dark:text-slate-400 pt-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800/80">
-              ⚡ 10 Titles in 3 Seconds
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800/80">
-              📱 Mobile Truncation Safe-Zone
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800/80">
-              🎯 Algorithmic CTR Scored
-            </span>
-          </div>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Title Generator"
+          description="Generate 10 CTR-calibrated video titles engineered for Browse, Search, and Suggested Feeds with safe mobile length checks."
+          kicker="YouTube Studio CTR Engine"
+        />
         <TitleGeneratorClient initialTopic={topic} />
 
         {/* Educational Content */}
@@ -301,17 +275,17 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
           </div>
 
           {/* Related Tools CTA */}
-          <div className="glass-card rounded-2xl p-6 text-center mt-12">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">Need the full SEO package? Get titles + descriptions + hashtags + tags all at once.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 font-semibold">
-                Try Full SEO Optimizer →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 border border-slate-200 dark:border-white/[0.08]">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm">Need the full SEO package? Get titles, descriptions, hashtags, and tags together.</p>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">
+                Full SEO Optimizer
               </Link>
-              <Link href="/youtube-hashtag-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-purple-400/40 transition-colors">
-                Hashtag Generator
+              <Link href="/youtube-hashtag-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
+                Hashtags
               </Link>
-              <Link href="/youtube-tags-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-purple-400/40 transition-colors">
-                Tags Generator
+              <Link href="/youtube-tags-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
+                Tags
               </Link>
             </div>
           </div>
@@ -321,17 +295,17 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
             <h2 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               Frequently Asked Questions
             </h2>
-            <div className="space-y-4">
+            <div className="border-t border-slate-200 dark:border-white/[0.08] divide-y divide-slate-200 dark:divide-white/[0.08]">
               {faqItems.map((item, index) => (
                 <details
                   key={index}
-                  className="glass-card rounded-xl group"
+                  className="group py-4"
                 >
-                  <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
+                  <summary className="cursor-pointer font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4 hover:text-red-600 dark:hover:text-red-400 transition-colors min-h-[44px]">
                     {item.question}
-                    <span className="text-purple-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
-                  <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <div className="pt-2 pb-2 text-slate-600 dark:text-zinc-400 leading-relaxed text-sm max-w-[65ch]">
                     {item.answer}
                   </div>
                 </details>

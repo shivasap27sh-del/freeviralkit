@@ -11,13 +11,18 @@ export interface SEOResult {
 }
 
 export async function gradeVideoSEO(title: string, description: string, tags: string) {
-  const cleanDesc = sanitizeInput(description, 5000);
-  const cleanTags = sanitizeInput(tags, 1000);
+  const cleanTitle = (title || '').trim();
+  const cleanDesc = description && description.trim() ? sanitizeInput(description, 5000) : '';
+  const cleanTags = tags && tags.trim() ? sanitizeInput(tags, 1000) : '';
 
-  if (!title.trim() && !cleanDesc) return { success: false, error: 'Please enter at least a title and description.' };
+  if (!cleanTitle && !cleanDesc) {
+    return { success: false, error: 'Please enter at least a video title or description to audit.' };
+  }
+
+  const topicSeed = cleanTitle || (cleanDesc ? cleanDesc.slice(0, 60) : 'YouTube Video SEO');
 
   const result = await executeAIGeneration({
-    topic: title || cleanDesc.slice(0, 50),
+    topic: topicSeed,
     systemPrompt: () => `<role>
 You are a senior YouTube SEO auditor and search ranking engineer.
 You evaluate Video Metadata across 4 critical ranking factors:

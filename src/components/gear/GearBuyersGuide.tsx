@@ -2,25 +2,25 @@ import { BookOpen } from 'lucide-react';
 
 export function GearBuyersGuide() {
   return (
-    <section className="glass-card rounded-2xl p-8 md:p-10 mb-12" aria-labelledby="buyers-guide-heading">
+    <section className="glass-card rounded-2xl p-8 md:p-10 mb-12 border border-slate-200 dark:border-white/[0.08]" aria-labelledby="buyers-guide-heading">
       <div className="flex items-center gap-3 mb-6">
-        <BookOpen className="w-6 h-6 text-purple-500" aria-hidden="true" />
-        <h2 id="buyers-guide-heading" className="font-display text-2xl font-bold text-slate-800 dark:text-slate-100">
+        <BookOpen className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
+        <h2 id="buyers-guide-heading" className="font-display text-2xl font-bold text-slate-950 dark:text-white">
           How to Choose Your Creator Gear (Buyer&apos;s Guide)
         </h2>
       </div>
-      <div className="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+      <div className="space-y-4 text-slate-600 dark:text-zinc-300 leading-relaxed text-sm sm:text-base max-w-[65ch]">
         <p>
-          Building a YouTube studio can be overwhelming, but understanding the <strong>hierarchy of production value</strong> will save you thousands of dollars. As experienced creators and technical reviewers, our philosophy is simple: prioritize upgrades that retain viewer attention.
+          Building a YouTube studio can be overwhelming, but understanding the <strong>hierarchy of production value</strong> saves thousands of dollars. Prioritize upgrades that preserve viewer retention.
         </p>
         <p>
-          <strong className="text-slate-800 dark:text-slate-200">1. Audio is King:</strong> Viewers will watch a 720p video if the audio is excellent, but they will click away from a 4K video if the audio is echoed or distorted. Invest in a good dynamic or condenser microphone before buying a new camera lens.
+          <strong className="text-slate-900 dark:text-white">1. Audio is King:</strong> Viewers watch a 720p video with clean audio, yet click away from 4K footage with room echo. Invest in a dynamic or condenser microphone before upgrading lenses.
         </p>
         <p>
-          <strong className="text-slate-800 dark:text-slate-200">2. Lighting Beats Sensors:</strong> A $1,000 camera in bad lighting looks worse than a $300 camera in great lighting. Proper three-point lighting (Key, Fill, and Backlight) creates depth, separates you from the background, and lowers image noise.
+          <strong className="text-slate-900 dark:text-white">2. Lighting Beats Sensors:</strong> A $1,000 camera in flat lighting looks worse than a $300 camera with a soft key light. Three-point lighting creates separation and reduces sensor noise.
         </p>
         <p>
-          <strong className="text-slate-800 dark:text-slate-200">3. Avoid the &quot;Resolution Trap&quot;:</strong> While 4K is nice for cropping in post-production, 1080p is still the standard for consumption. Instead of chasing resolution, focus on cameras with reliable continuous autofocus (like Sony&apos;s Real-Time Eye AF) so you never ruin a take by being out of focus.
+          <strong className="text-slate-900 dark:text-white">3. Avoid the Resolution Trap:</strong> Focus on cameras with dependable continuous eye autofocus rather than chasing 8K specs so takes remain sharp.
         </p>
       </div>
     </section>

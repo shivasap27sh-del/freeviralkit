@@ -28,25 +28,25 @@ export interface HookArchetypeConfig {
 export const HOOK_ARCHETYPES: HookArchetypeConfig[] = [
   {
     id: 'shock',
-    label: '💥 Visual Shockwave & Broken Assumption',
+    label: 'Visual Shockwave & Broken Assumption',
     prompt: 'Show a staggering result, failed test, or contrarian premise immediately in the first 3 seconds.',
     badge: '95% Peak Retention',
   },
   {
     id: 'contrarian',
-    label: '🚫 The Fatal Lie 99% Believe',
+    label: 'The Fatal Lie 99% Believe',
     prompt: 'Expose common advice that is actively harming the viewer, backed by instant proof.',
     badge: 'Viral Debate Trigger',
   },
   {
     id: 'in-media-res',
-    label: '⚡ High-Stakes Story In-Media-Res',
+    label: 'High-Stakes Story In-Media-Res',
     prompt: 'Drop the viewer directly into the climax of a tense moment with an open question loop.',
     badge: 'Zero Drop-off Anchor',
   },
   {
     id: 'transformation',
-    label: '📊 60-Second Direct Promise',
+    label: '60-Second Direct Promise',
     prompt: 'Clear, high-conviction transformation with zero fluff or introductory filler.',
     badge: 'Search & Browse Safe',
   },

@@ -59,30 +59,54 @@ export default function ToolsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <main className="max-w-6xl mx-auto space-y-16 py-8">
-        {/* Header */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-            Free YouTube <span className="gradient-text">SEO Tools</span>
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
-            Everything you need to optimize, package, and rank your YouTube videos for free with zero sign-up.
-          </p>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 max-w-6xl space-y-16 pt-8 pb-16">
+        {/* Editorial Directory Header */}
+        <section className="border-b border-slate-200 dark:border-white/[0.08] pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-8 space-y-3 text-left">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 dark:text-white tracking-[-0.03em] leading-[1.08]">
+                Free YouTube <span className="text-red-600 dark:text-red-500">SEO Tools</span>
+              </h1>
+              <p className="text-slate-600 dark:text-zinc-400 text-base sm:text-lg max-w-[60ch] leading-relaxed">
+                Brainstorm concepts, script opening retention hooks, and package metadata calibrated for YouTube Studio.
+              </p>
+            </div>
+            <nav aria-label="Directory sections" className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2 text-xs font-mono">
+              <a
+                href="#flagship-tools"
+                className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+              >
+                Flagship ({coreTools.length})
+              </a>
+              <a
+                href="#niche-studios"
+                className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+              >
+                Niche Studios ({nicheTools.length})
+              </a>
+            </nav>
+          </div>
+        </section>
+
+        {/* Core Flagship Tools (Asymmetric Bento Grid) */}
+        <div id="flagship-tools">
+          <ToolsCategoryGrid
+            title="Flagship YouTube Growth Tools"
+            description="High-velocity engines for titles, tags, script hooks, A/B testing, and real-time movie SEO."
+            tools={coreTools}
+            variant="bento"
+          />
         </div>
 
-        {/* Core Flagship Tools Grid */}
-        <ToolsCategoryGrid
-          title="Flagship YouTube Growth Tools"
-          description="High-velocity AI engines for titles, tags, script hooks, and real-time movie SEO."
-          tools={coreTools}
-        />
-
-        {/* Niche-Specific Tools Grid */}
-        <ToolsCategoryGrid
-          title="Niche-Specific SEO Generators"
-          description="Tailored algorithms trained on specific audience behaviors across gaming, tech, finance, and vlogs."
-          tools={nicheTools}
-        />
+        {/* Niche-Specific Tools (Editorial Compact Directory) */}
+        <div id="niche-studios">
+          <ToolsCategoryGrid
+            title="Niche-Specific SEO Studios"
+            description="Tailored metadata models tuned for gaming, tech, finance, faceless channels, and daily vlogs."
+            tools={nicheTools}
+            variant="directory"
+          />
+        </div>
 
         {/* FAQ Section */}
         <ToolsFaqAccordion />

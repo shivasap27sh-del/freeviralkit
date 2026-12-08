@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ShortsIdeaGeneratorPageClient from '@/components/tools/ShortsIdeaGeneratorPageClient';
-import { Zap } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
@@ -73,7 +73,7 @@ const faqItems = [
   {
     question: 'What is a "Looping" YouTube Short?',
     answer:
-      'A looping Short is a video where the final sentence seamlessly flows right back into the first sentence, making it difficult for the viewer to realize the video has restarted. For example, ending with "And that is exactly why..." and beginning the video with "...you should never drink tap water." This strategy tricks viewers into watching the first few seconds again, drastically boosting your retention rate.',
+      'A looping Short is a video where the final sentence flows smoothly back into the first sentence, making it natural for the viewer to watch the beginning again and boosting retention.',
   },
   {
     question: 'Can I post my YouTube Shorts on TikTok and Instagram Reels?',
@@ -121,17 +121,13 @@ export default function ShortsIdeaGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-pink-400 bg-pink-400/10 border border-pink-400/20 mb-6 uppercase tracking-wider">
-            <Zap className="w-4 h-4" /> AI Shorts Idea Generator
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Shorts Idea Generator </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Generate 5 viral, high-retention concepts for YouTube Shorts and Reels. Get hook scripts, visual cues, and voiceover outlines instantly.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Shorts Idea Generator"
+          description="Generate 5 vertical 9:16 concepts with 3-second visual hooks, rapid B-roll cues, and replay-loop voiceover scripts."
+          kicker="9:16 Shorts Storyboard Engine"
+        />
 
         <ShortsIdeaGeneratorPageClient />
 
@@ -168,7 +164,7 @@ export default function ShortsIdeaGeneratorPage() {
                 When you generate an idea using our tool, you will notice it is split into specific sections. This structure is intentional. Every successful short-form video - whether on YouTube, TikTok, or Instagram - relies on these three layers working together flawlessly. Mastering these layers is the key to escaping the &quot;200-view jail&quot; that many new creators experience.
               </p>
 
-              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-pink-500 mt-6 mb-6">
+              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-red-600 border-slate-200 dark:border-white/[0.08] mt-6 mb-6">
                 <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">
                   Layer 1: The 3-Second Hook
                 </h3>
@@ -180,7 +176,7 @@ export default function ShortsIdeaGeneratorPage() {
                 </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-pink-500 mb-6">
+              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-red-600 border-slate-200 dark:border-white/[0.08] mb-6">
                 <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">
                   Layer 2: Visual Pacing (B-Roll & Editing)
                 </h3>
@@ -192,7 +188,7 @@ export default function ShortsIdeaGeneratorPage() {
                 </p>
               </div>
 
-              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-pink-500">
+              <div className="glass-card rounded-2xl p-8 border-l-4 border-l-red-600 border-slate-200 dark:border-white/[0.08]">
                 <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">
                   Layer 3: The Lean, Fast-Paced Audio Script
                 </h3>
@@ -218,22 +214,22 @@ export default function ShortsIdeaGeneratorPage() {
 
 
               <ul className="space-y-6 mt-6">
-                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-full bg-pink-500/10 text-pink-400 font-bold text-lg shrink-0">1</span>
+                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/[0.06]">
+                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-sm shrink-0">1</span>
                   <div>
                     <strong className="text-slate-900 dark:text-white block text-lg mb-2">The &quot;Mistake&quot; Format</strong>
                     Tell the audience what they are doing wrong. Negative hooks significantly outperform positive hooks because humans are hardwired for loss aversion. We are more motivated to avoid doing something wrong than we are to learn something right. (e.g., &quot;3 Mistakes keeping you broke,&quot; &quot;Stop doing your pushups like this.&quot;)
                   </div>
                 </li>
-                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-full bg-pink-500/10 text-pink-400 font-bold text-lg shrink-0">2</span>
+                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/[0.06]">
+                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-sm shrink-0">2</span>
                   <div>
                     <strong className="text-slate-900 dark:text-white block text-lg mb-2">The &quot;Secret/Hidden&quot; Format</strong>
                     Reveal something the average person doesn&apos;t know. This leverages human curiosity and the desire for insider status. When you position information as a &quot;secret,&quot; viewers feel compelled to watch so they aren&apos;t left out. (e.g., &quot;The secret website designers don&apos;t want you to know about.&quot;)
                   </div>
                 </li>
-                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-full bg-pink-500/10 text-pink-400 font-bold text-lg shrink-0">3</span>
+                <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-zinc-900/60 border border-slate-200 dark:border-white/[0.06]">
+                  <span className="mt-1 flex items-center justify-center w-8 h-8 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-sm shrink-0">3</span>
                   <div>
                     <strong className="text-slate-900 dark:text-white block text-lg mb-2">The &quot;Listicle&quot; Format</strong>
                     Extremely fast-paced countdowns. (e.g., &quot;Top 3 Netflix shows to binge this weekend.&quot;) These work exceptionally well because the viewer inherently understands the structure of the video and wants to stick around to see the #1 spot. To optimize this format, keep the descriptions of items 3 and 2 brief, and spend slightly more time on the #1 reveal.
@@ -249,11 +245,11 @@ export default function ShortsIdeaGeneratorPage() {
               Shorts Ideation & Scripting Checklist
             </h3>
             <ul className="space-y-2 text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Does the script grab attention in the very first sentence?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Is the total read time of the script under 60 seconds?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Are there specific plans for B-roll or visual changes?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Have you removed all unnecessary introductory phrases (like "Hey guys")?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" /><span className="dark:text-slate-300">Does the end of the script loop perfectly back to the beginning?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Does the script grab attention in the very first sentence?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Is the total read time of the script under 60 seconds?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Are there specific plans for B-roll or visual changes?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Have you removed all unnecessary introductory phrases (like "Hey guys")?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Does the end of the script loop perfectly back to the beginning?</span></li>
             </ul>
           </div>
 
@@ -265,9 +261,9 @@ export default function ShortsIdeaGeneratorPage() {
             <div className="grid sm:grid-cols-2 gap-4">
               <Link
                 href="/blog/youtube-shorts-seo"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   YouTube Shorts SEO Guide
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -276,9 +272,9 @@ export default function ShortsIdeaGeneratorPage() {
               </Link>
               <Link
                 href="/blog/youtube-shorts-viral-secrets"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
                   YouTube Shorts Viral Secrets
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -287,10 +283,10 @@ export default function ShortsIdeaGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-hook-generator"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
-                  YouTube Hook Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Hook Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Need to dial in the first 3 seconds? Use our dedicated hook generator.
@@ -298,10 +294,10 @@ export default function ShortsIdeaGeneratorPage() {
               </Link>
               <Link
                 href="/youtube-hashtag-generator"
-                className="glass-card rounded-xl p-5 hover:border-pink-400/40 transition-colors group"
+                className="glass-card rounded-xl p-5 hover:border-red-500/40 transition-colors group"
               >
-                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-pink-400 transition-colors mb-1">
-                  YouTube Hashtag Generator →
+                <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors mb-1">
+                  YouTube Hashtag Generator
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   Find the best trending #Shorts hashtags to boost your reach.
@@ -323,7 +319,7 @@ export default function ShortsIdeaGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-pink-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.answer}

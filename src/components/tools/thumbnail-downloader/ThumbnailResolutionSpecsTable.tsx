@@ -4,8 +4,8 @@ import { Layers } from 'lucide-react';
 export function ThumbnailResolutionSpecsTable() {
   return (
     <section aria-labelledby="specs-heading" className="space-y-6">
-      <div className="text-center max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-50 dark:bg-blue-500/10 border border-cyan-200 dark:border-blue-500/30 text-cyan-700 dark:text-cyan-400 mb-2 uppercase">
+      <div className="max-w-2xl">
+        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-600 dark:text-red-400 mb-2 uppercase tracking-wider">
           <Layers className="w-3.5 h-3.5" />
           <span>Technical Specifications</span>
         </div>
@@ -13,9 +13,9 @@ export function ThumbnailResolutionSpecsTable() {
           id="specs-heading"
           className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight"
         >
-          YouTube Thumbnail <span className="gradient-text">Resolution Specs</span>
+          YouTube Thumbnail <span className="text-red-600 dark:text-red-500">Resolution Specs</span>
         </h2>
-        <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">
+        <p className="text-slate-600 dark:text-slate-400 text-sm mt-1 max-w-[65ch]">
           Official dimensions, aspect ratios, and device rendering guidelines for YouTube thumbnails.
         </p>
       </div>
@@ -23,7 +23,7 @@ export function ThumbnailResolutionSpecsTable() {
       <div className="glass-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 overflow-hidden shadow-xl dark:shadow-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-slate-100 dark:bg-slate-950/80 text-slate-900 dark:text-cyan-400 font-mono uppercase border-b border-slate-200 dark:border-slate-800 text-[11px]">
+            <thead className="bg-slate-100 dark:bg-slate-950/80 text-slate-900 dark:text-zinc-300 font-mono uppercase border-b border-slate-200 dark:border-slate-800 text-[11px]">
               <tr>
                 <th className="px-5 py-4 font-bold">Quality Level</th>
                 <th className="px-5 py-4 font-bold">Pixel Dimensions</th>
@@ -34,11 +34,11 @@ export function ThumbnailResolutionSpecsTable() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium text-slate-700 dark:text-slate-300">
               {thumbnailResolutions.map((res) => (
-                <tr key={res.id} className="hover:bg-slate-50 dark:bg-slate-950 dark:hover:bg-blue-500/5 transition-colors">
+                <tr key={res.id} className="hover:bg-slate-50 dark:bg-slate-950 dark:hover:bg-zinc-900 transition-colors">
                   <td className="px-5 py-3.5 font-bold text-slate-900 dark:text-white">
                     {res.name}
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-cyan-600 dark:text-cyan-400 font-bold">
+                  <td className="px-5 py-3.5 font-mono text-red-600 dark:text-red-400 font-bold tabular-nums">
                     {res.dimensions}
                   </td>
                   <td className="px-5 py-3.5 font-mono">16:9 Standard</td>

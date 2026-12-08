@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ThumbnailGeneratorClient from '@/components/tools/ThumbnailGeneratorClient';
-import { Image as ImageIcon, CheckCircle2 } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import { CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
@@ -98,16 +99,13 @@ export default function ThumbnailGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-amber-500 bg-amber-500/10 border border-amber-500/20 mb-6 uppercase tracking-wider">
-            <ImageIcon className="w-4 h-4" /> AI Thumbnail Text & Concepts
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 dark:text-white"> Free YouTube Thumbnail Text & Concept Generator </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            The best thumbnails tell a visual story and invoke curiosity. Enter your video topic, and our AI will generate 3 proven thumbnail concepts, including the exact high-CTR text overlay to use.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Thumbnail Concepts"
+          description="Generate 3 visual thumbnail concepts paired with punchy 2-4 word overlay hooks built for mobile readability."
+          kicker="CTR Visual Blueprint Engine"
+        />
 
         <ThumbnailGeneratorClient />
 
@@ -133,7 +131,7 @@ export default function ThumbnailGeneratorPage() {
 
 
           {/* Article Section 2 */}
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-amber-500">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h3 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               The 3 Golden Rules for Thumbnail Text Overlays
             </h3>
@@ -252,7 +250,7 @@ export default function ThumbnailGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-amber-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
                     {item.answer}
@@ -263,13 +261,15 @@ export default function ThumbnailGeneratorPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="glass-card rounded-2xl p-8 text-center mt-12 bg-gradient-to-br from-amber-500/5 to-orange-500/5">
-            <h3 className="font-display text-xl font-bold mb-4 text-slate-900 dark:text-white">You have the thumbnail, now you need the title.</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-6">
-              A great thumbnail needs an equally compelling title to seal the deal. Generate highly optimized titles that work perfectly with your new thumbnail concepts.
-            </p>
-            <Link href="/youtube-title-generator" className="inline-flex items-center gap-2 btn-primary rounded-xl px-8 py-4 font-semibold text-lg transition-transform hover:scale-105">
-              Use the Viral Title Generator →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 border border-slate-200 dark:border-white/[0.08]">
+            <div>
+              <h3 className="font-display text-lg font-bold mb-1 text-slate-900 dark:text-white">Pair your thumbnail with a winning title</h3>
+              <p className="text-slate-600 dark:text-zinc-400 text-sm">
+                Generate 10 high-CTR title angles that complement your visual hook without duplicating it.
+              </p>
+            </div>
+            <Link href="/youtube-title-generator" className="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold shrink-0">
+              Title Generator
             </Link>
           </div>
         </section>

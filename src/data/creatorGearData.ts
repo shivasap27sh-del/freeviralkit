@@ -20,7 +20,7 @@ export interface GearCategory {
 
 export const gearCategories: GearCategory[] = [
   {
-    title: '🎙️ Audio & Microphones',
+    title: 'Audio & Microphones',
     icon: Mic,
     categoryDesc:
       'Audio is the most critical component of your YouTube setup. Studies show viewers tolerate poor video quality, but they will abandon a video within seconds if the audio is muffled, echoed, or distorted. We recommend dynamic microphones for untreated rooms to minimize background noise, and wireless lavaliers for vlogging and mobility.',
@@ -74,7 +74,7 @@ export const gearCategories: GearCategory[] = [
     ],
   },
   {
-    title: '📷 Cameras & Lenses',
+    title: 'Cameras & Lenses',
     icon: Camera,
     categoryDesc:
       'When upgrading to a dedicated camera, you aren\'t just paying for resolution-you are paying for color science, depth of field (that blurry background effect), and autofocus reliability. For YouTube, continuous autofocus tracking is often more important than raw 4K resolution, ensuring you stay sharp even when moving.',
@@ -128,7 +128,7 @@ export const gearCategories: GearCategory[] = [
     ],
   },
   {
-    title: '💡 Lighting & Accessories',
+    title: 'Lighting & Accessories',
     icon: Video,
     categoryDesc:
       'Lighting is the secret to making a cheap camera look expensive. A smartphone camera in great lighting will out-perform a $3,000 cinema camera in a dark room. We strongly recommend investing in a large, soft "key light" before upgrading your camera body.',
@@ -182,7 +182,7 @@ export const gearCategories: GearCategory[] = [
     ],
   },
   {
-    title: '🖥️ Setup & Streaming Gear',
+    title: 'Setup & Streaming Gear',
     icon: Laptop,
     categoryDesc:
       'Workflow optimization gear saves you hours of production time. Capture cards ensure lag-free game recording, monitor headphones guarantee your audio mix is accurate, and macro pads like the Stream Deck let you trigger complex scene changes instantly.',
@@ -236,7 +236,7 @@ export const gearCategories: GearCategory[] = [
     ],
   },
   {
-    title: '💻 Software & Creator Services',
+    title: 'Software & Creator Services',
     icon: Settings,
     categoryDesc:
       'Hardware captures the content, but software shapes it into a compelling story. Utilizing modern AI-assisted editing tools and reliable asset libraries can halve your editing time and prevent devastating copyright strikes.',

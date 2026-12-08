@@ -29,10 +29,10 @@ export const nichePresets: NichePreset[] = [
 ];
 
 export const geoTiers: GeoTier[] = [
-  { id: 'tier1', name: '🇺🇸 Tier 1 (USA, UK, Canada, Australia)', multiplier: 1.0, description: 'Highest advertiser bidding competition ($12 - $30 CPM)' },
-  { id: 'tier2', name: '🇪🇺 Tier 2 (Germany, France, Japan, UAE)', multiplier: 0.75, description: 'Strong purchasing power ($8 - $18 CPM)' },
-  { id: 'tier3', name: '🌎 Tier 3 (India, Brazil, Southeast Asia)', multiplier: 0.35, description: 'Massive volume with lower regional advertiser CPMs' },
-  { id: 'mixed', name: '🌐 Global Mixed Audience (Worldwide)', multiplier: 0.65, description: 'Standard international blend' },
+  { id: 'tier1', name: 'Tier 1 (USA, UK, Canada, Australia)', multiplier: 1.0, description: 'Highest advertiser bidding competition ($12 - $30 CPM)' },
+  { id: 'tier2', name: 'Tier 2 (Germany, France, Japan, UAE)', multiplier: 0.75, description: 'Strong purchasing power ($8 - $18 CPM)' },
+  { id: 'tier3', name: 'Tier 3 (India, Brazil, Southeast Asia)', multiplier: 0.35, description: 'Massive volume with lower regional advertiser CPMs' },
+  { id: 'mixed', name: 'Global Mixed Audience (Worldwide)', multiplier: 0.65, description: 'Standard international blend' },
 ];
 
 export const moneyCalculatorFaqs = [

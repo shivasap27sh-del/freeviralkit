@@ -9,13 +9,16 @@ export default async function LatestBlogPosts() {
   if (!posts.length) return null;
 
   return (
-    <div className="glass-card rounded-2xl p-6 md:p-8 mt-12 mb-8">
+    <section className="border-t border-slate-200 dark:border-white/[0.08] pt-10 mt-12 mb-8">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <BookOpen className="w-6 h-6 text-purple-500" />
+        <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white flex items-center gap-2.5">
+          <BookOpen className="w-5 h-5 text-red-600 dark:text-red-400" />
           Latest YouTube Guides
         </h2>
-        <Link href="/blog" className="text-sm font-semibold text-purple-500 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 flex items-center gap-1 hidden sm:flex transition-colors">
+        <Link
+          href="/blog"
+          className="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline hidden sm:inline-flex items-center gap-1 transition-colors"
+        >
           View all <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
@@ -24,20 +27,23 @@ export default async function LatestBlogPosts() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 hover:bg-purple-500/5 transition-all block"
+            className="group p-4 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#121216] hover:border-red-500/40 transition-all block"
           >
-            <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-purple-500 dark:group-hover:text-purple-400 line-clamp-1 mb-1 transition-colors">
+            <h3 className="font-semibold text-slate-950 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400 line-clamp-1 mb-1 transition-colors">
               {post.title}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{post.description}</p>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2">{post.description}</p>
           </Link>
         ))}
       </div>
-      <div className="mt-4 sm:hidden text-center">
-        <Link href="/blog" className="text-sm font-semibold text-purple-500 hover:text-purple-600 dark:text-purple-400 dark:hover:text-purple-300 inline-flex items-center gap-1 transition-colors">
+      <div className="mt-4 sm:hidden text-left">
+        <Link
+          href="/blog"
+          className="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center gap-1 transition-colors"
+        >
           View all blog posts <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </div>
+    </section>
   );
 }

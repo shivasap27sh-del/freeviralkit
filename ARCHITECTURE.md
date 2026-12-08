@@ -40,7 +40,6 @@ High-level map of the `freeviralkit` application architecture, service boundarie
 │   │   │   ├── realtimeTitles.ts      # Live movie/trending context generator
 │   │   │   ├── abTest.ts              # 3-way A/B test pack generator
 │   │   │   ├── details.ts             # Homepage details package
-│   │   │   └── queueActions.ts        # Queue management
 │   │   ├── youtube-ab-test-generator/ # A/B Test Generator Tool Page
 │   │   ├── youtube-realtime-title-generator/ # Real-time Movie Generator
 │   │   ├── tools/                     # 18 Niche programmatic SEO pages
@@ -74,25 +73,20 @@ High-level map of the `freeviralkit` application architecture, service boundarie
 │   └── lib/                           # Core Utilities & External Services
 │       ├── ai/                        # AI infrastructure layer
 │       │   ├── providers/             # Provider implementations
-│       │   │   ├── factory.ts         # Provider factory & selection
 │       │   │   ├── groq.ts            # Groq SDK provider
 │       │   │   ├── gemini.ts          # Google Gemini REST provider
 │       │   │   ├── cloudflare.ts      # Cloudflare Workers AI provider
+│       │   │   ├── openrouter.ts      # OpenRouter provider
 │       │   │   └── types.ts           # Provider interface types
 │       │   ├── providers.ts           # generateWithFallback() orchestrator
 │       │   ├── cache.ts               # L1 in-memory + L2 Redis semantic cache
-│       │   ├── circuitBreaker.ts      # Provider circuit breaker
 │       │   ├── rateLimiter.ts         # Sliding-window rate limiter
 │       │   ├── validation.ts          # Input sanitization & prompt injection defense
-│       │   ├── parsers.ts             # Safe JSON/array/object parsers
-│       │   └── webGrounding.ts        # Tavily + Wikipedia + DDG search
+│       │   └── parsers.ts             # Safe JSON/array/object parsers
 │       ├── content-safety.ts          # AdSense-compliant content moderation
 │       ├── liveSearchContext.ts       # Wikipedia + DDG live data search
 │       ├── site.ts                    # Site config & URL builders
-│       ├── ad-slots.ts                # Ad slot configuration
-│       ├── queue.ts                   # Queue utility
-│       ├── source-history.ts          # Git-based last-modified dates for sitemap
-│       └── useCopyToClipboard.ts      # Client hook for clipboard
+│       └── source-history.ts          # Git-based last-modified dates for sitemap
 ├── scripts/                           # Offline Node.js test & helper scripts (excluded from deployment)
 ├── AGENTS.md                          # Master AI Agent rules & workflow guidelines
 ├── ARCHITECTURE.md                    # This file — system architecture map

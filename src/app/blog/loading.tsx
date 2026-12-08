@@ -1,28 +1,21 @@
 /**
  * Blog-specific loading skeleton.
- * Unlike the root loading.tsx, this contains NO visible text like "Loading…".
- * This is critical for SEO: crawlers that don't wait for streaming would
- * otherwise index the fallback text instead of the actual blog content.
- *
- * With unstable_cache on the data layer, this fallback should rarely appear
- * (pages are prerendered via ISR). It exists as a safety net for cold starts.
+ * Contains no visible text like "Loading..." so crawlers never index fallback text.
  */
 export default function BlogLoading() {
   return (
-    <main className="container mx-auto px-6 py-12 max-w-6xl relative z-10 min-h-screen">
-      {/* Hero skeleton */}
-      <section className="text-center mb-16">
-        <div className="skeleton-line w-48 h-6 rounded-full mx-auto mb-6" />
-        <div className="skeleton-line w-96 h-10 rounded-lg mx-auto mb-6" />
-        <div className="skeleton-line w-80 h-5 rounded-lg mx-auto" />
+    <main className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-6xl relative z-10 min-h-screen">
+      <section className="border-b border-slate-200 dark:border-white/[0.08] pb-6 mb-10 space-y-3">
+        <div className="skeleton-line w-28 h-4 rounded" />
+        <div className="skeleton-line w-80 h-10 rounded-lg" />
+        <div className="skeleton-line w-96 max-w-full h-5 rounded-lg" />
       </section>
 
-      {/* Blog grid skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="glass-card rounded-2xl p-6">
+          <div key={i} className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/[0.08]">
             <div className="flex items-center gap-3 mb-4">
-              <div className="skeleton-line w-24 h-5 rounded-full" />
+              <div className="skeleton-line w-24 h-5 rounded-md" />
               <div className="skeleton-line w-16 h-4 rounded" />
             </div>
             <div className="skeleton-line w-full h-6 rounded-lg mb-3" />

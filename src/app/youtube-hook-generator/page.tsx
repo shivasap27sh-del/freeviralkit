@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HookGeneratorClient from '@/components/tools/HookGeneratorClient';
-import { Target, CheckCircle2 } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import { CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 
 import { buildAbsoluteUrl } from '@/lib/site';
@@ -90,16 +91,13 @@ export default function HookGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 mb-6 uppercase tracking-wider">
-            <Target className="w-4 h-4" /> AI Hook Generator
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 dark:text-white"> Free YouTube Hook Generator - Grab Attention Instantly </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            The first 5 seconds of your video determine if viewers stay or scroll away. Enter your video topic and generate 5 highly engaging, retention-optimized script hooks instantly.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Hook Generator"
+          description="Eliminate early viewer drop-off in the first 30 seconds. Build visual cues, opening spoken lines, and retention curves."
+          kicker="0-30s Retention Engine"
+        />
 
         <HookGeneratorClient />
 
@@ -132,7 +130,7 @@ export default function HookGeneratorPage() {
           </div>
 
           {/* Article Section 2 */}
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-rose-500">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h3 className="font-display text-3xl font-bold mb-6 text-slate-900 dark:text-white">
               3 Scientifically Proven Hook Formulas That Retain Viewers
             </h3>
@@ -142,33 +140,33 @@ export default function HookGeneratorPage() {
             <div className="space-y-8">
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-rose-500" /> 1. The Open Curiosity Gap
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 1. The Open Curiosity Gap
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
                   Human beings fundamentally hate unresolved mysteries. The cognitive itch caused by missing information is so strong that we will sit through almost anything to find the answer. If you show someone a bizarre outcome or raise a massive, high-stakes question right at the very start of the video, they almost <em>have</em> to keep watching just to satisfy that psychological itch. <br /><br />
-                  <span className="inline-block bg-slate-100 dark:bg-slate-800 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-rose-500">
+                  <span className="inline-block bg-slate-100 dark:bg-zinc-900 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-red-600">
                     Example: &quot;I drank a gallon of water every single day for an entire month, but on day 12, something completely unexpected and terrifying happened to my skin.&quot;
                   </span>
                 </p>
               </div>
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-rose-500" /> 2. Poke the Pain & Promise the Pill
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 2. Poke the Pain & Promise the Pill
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
                   If you are creating an educational, B2B, or tutorial-style video, the most effective hook is to immediately call out the exact, specific frustration your viewer is feeling right now, agitate it slightly so they feel understood, and then confidently tell them you hold the exact cure for their pain. <br /><br />
-                  <span className="inline-block bg-slate-100 dark:bg-slate-800 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-rose-500">
+                  <span className="inline-block bg-slate-100 dark:bg-zinc-900 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-red-600">
                     Example: &quot;If you are permanently stuck at 100 views per video no matter what you do, and you feel like giving up on YouTube, you are probably making this one fatal, invisible mistake with your thumbnails. Here is how to fix it in 60 seconds.&quot;
                   </span>
                 </p>
               </div>
               <div>
                 <h4 className="font-bold text-xl text-slate-900 dark:text-white flex items-center gap-3 mb-3">
-                  <CheckCircle2 className="w-6 h-6 text-rose-500" /> 3. The Aggressive, No-BS Direct Promise
+                  <CheckCircle2 className="w-6 h-6 text-red-600 dark:text-red-400" /> 3. The Aggressive, No-BS Direct Promise
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
                   Sometimes, especially in highly competitive niches like finance or tech, you just need to cut the fluff, skip the storytelling, and tell people exactly what tangible value they are getting in exchange for their time. Respect their time immediately, and they will respect you by sticking around. <br /><br />
-                  <span className="inline-block bg-slate-100 dark:bg-slate-800 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-rose-500">
+                  <span className="inline-block bg-slate-100 dark:bg-zinc-900 p-4 rounded-lg mt-2 font-medium italic border-l-4 border-red-600">
                     Example: &quot;In the next 5 minutes, I am going to show you step-by-step exactly how to double your freelance income without working a single extra hour on weekends.&quot;
                   </span>
                 </p>
@@ -211,7 +209,7 @@ export default function HookGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-5 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4 text-lg">
                     {item.question}
-                    <span className="text-rose-400 text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-2xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-6 text-slate-600 dark:text-slate-400 leading-relaxed text-lg border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
                     {item.answer}
@@ -222,15 +220,17 @@ export default function HookGeneratorPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="glass-card rounded-3xl p-10 text-center mt-12 bg-gradient-to-br from-rose-500/10 via-purple-500/5 to-transparent border border-rose-500/20 shadow-2xl">
-            <h3 className="font-display text-2xl md:text-3xl font-bold mb-4 text-slate-900 dark:text-white">
-              Want the entire video scripted for you?
-            </h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-8 text-lg max-w-2xl mx-auto">
-              Now that you have your perfect, high-retention opening hook, don&apos;t stop there and let the middle of your video sag. Generate a complete, highly-structured video outline that maintains that iron grip on viewer attention from the very first second to the final call-to-action.
-            </p>
-            <Link href="/youtube-script-generator" className="inline-flex items-center gap-3 btn-primary rounded-xl px-8 py-4 font-bold text-lg transition-transform hover:scale-105 shadow-lg shadow-rose-500/25">
-              Try Full Script Generator →
+          <div className="rounded-2xl p-8 md:p-10 mt-12 bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h3 className="font-display text-2xl font-bold text-white">
+                Want the entire video scripted?
+              </h3>
+              <p className="text-zinc-300 text-sm sm:text-base">
+                Turn your opening hook into a full segment-by-segment outline that maintains viewer retention through the final CTA.
+              </p>
+            </div>
+            <Link href="/youtube-script-generator" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 min-h-[44px] font-bold text-sm shrink-0">
+              Try Script Generator
             </Link>
           </div>
 

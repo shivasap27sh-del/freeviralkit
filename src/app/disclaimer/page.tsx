@@ -53,7 +53,7 @@ export default function DisclaimerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-3xl relative z-10 min-h-screen">
+      <main id="main-content" className="container mx-auto px-6 py-12 max-w-3xl relative z-10 min-h-screen">
       <h1 className="font-display text-4xl font-extrabold mb-8 text-slate-900 dark:text-white">
         Disclaimer
       </h1>
@@ -63,7 +63,7 @@ export default function DisclaimerPage() {
 
         <h2 className="font-display text-2xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">1. General Information</h2>
         <p>
-          The information provided by FreeViralKit ("we," "us," or "our") on <Link href="/" className="text-purple-500 hover:text-purple-600 underline">https://freeviralkit.com</Link> (the "Site") 
+          The information provided by FreeViralKit ("we," "us," or "our") on <Link href="/" className="text-red-600 dark:text-red-400 hover:underline">https://freeviralkit.com</Link> (the "Site") 
           and our mobile application is for general informational and educational purposes only. All information on the Site and our mobile 
           application is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the 
           accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
@@ -116,7 +116,7 @@ export default function DisclaimerPage() {
 
         <h2 className="font-display text-2xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">7. Contact Us</h2>
         <p>
-          If you have any questions about this Disclaimer, please <Link href="/contact" className="text-purple-500 hover:text-purple-600 underline">contact us</Link>.
+          If you have any questions about this Disclaimer, please <Link href="/contact" className="text-red-600 dark:text-red-400 hover:underline">contact us</Link>.
         </p>
       </div>
     </main>

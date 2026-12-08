@@ -32,9 +32,9 @@ export default function HookRetentionWaveform({ score }: HookRetentionWaveformPr
         >
           <defs>
             <linearGradient id="retentionGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.8" />
-              <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="#10b981" stopOpacity="0.85" />
+              <stop offset="55%" stopColor="#f59e0b" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#dc2626" stopOpacity="0.85" />
             </linearGradient>
             <linearGradient id="retentionFill" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
@@ -58,9 +58,9 @@ export default function HookRetentionWaveform({ score }: HookRetentionWaveformPr
           />
 
           {/* Key Time Markers */}
-          <circle cx="10" cy="10" r="4" fill="#10b981" className="animate-pulse" />
-          <circle cx="200" cy="18" r="3.5" fill="#06b6d4" />
-          <circle cx="390" cy="24" r="3.5" fill="#8b5cf6" />
+          <circle cx="10" cy="10" r="4" fill="#10b981" />
+          <circle cx="200" cy="18" r="3.5" fill="#f59e0b" />
+          <circle cx="390" cy="24" r="3.5" fill="#dc2626" />
         </svg>
 
         {/* Time Labels */}

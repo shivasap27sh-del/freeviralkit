@@ -25,10 +25,10 @@ import {
 import ErrorBanner from '@/components/ErrorBanner';
 
 const FINANCE_MODES = [
-  { id: 'dividends', label: '💵 High-RPM Dividends ($35+ CPM)', prompt: 'How I Built a $10,000/Month Dividend Portfolio (The Math)', overlay: '$10,000/MO' },
-  { id: 'market', label: '📉 Fed Rate Cuts & Market Shifts', prompt: 'What the 2026 Fed Rate Cut Means for Your Cash & Portfolio', overlay: 'MARKET SHIFT' },
-  { id: 'traps', label: '🚫 Middle-Class Wealth Traps', prompt: 'The 5 Subtle Money Traps Keeping the Middle Class Broke', overlay: 'STOP BUYING' },
-  { id: 'compounding', label: '📊 $1,000 Compounding Blueprint', prompt: 'How to Invest $1,000 in 2026 (The Step-by-Step Math)', overlay: 'THE MATH' },
+  { id: 'dividends', label: 'High-RPM Dividends ($35+ CPM)', prompt: 'How I Built a $10,000/Month Dividend Portfolio (The Math)', overlay: '$10,000/MO' },
+  { id: 'market', label: 'Fed Rate Cuts & Market Shifts', prompt: 'What the 2026 Fed Rate Cut Means for Your Cash & Portfolio', overlay: 'MARKET SHIFT' },
+  { id: 'traps', label: 'Middle-Class Wealth Traps', prompt: 'The 5 Subtle Money Traps Keeping the Middle Class Broke', overlay: 'STOP BUYING' },
+  { id: 'compounding', label: '$1,000 Compounding Blueprint', prompt: 'How to Invest $1,000 in 2026 (The Step-by-Step Math)', overlay: 'THE MATH' },
 ];
 
 export default function FinanceStudioClient() {
@@ -92,8 +92,7 @@ export default function FinanceStudioClient() {
   return (
     <div className="w-full max-w-5xl mx-auto space-y-10">
       {/* 1. Finance Cockpit & Form */}
-      <section className="glass-card rounded-3xl p-6 md:p-8 border border-emerald-500/30 shadow-2xl shadow-emerald-950/20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-emerald-500/10 via-teal-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <section className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200/80 dark:border-white/[0.08] shadow-2xl relative overflow-hidden">
 
         <form
           onSubmit={(e) => {
@@ -104,11 +103,11 @@ export default function FinanceStudioClient() {
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <label htmlFor="finance-topic" className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-              <DollarSign className="w-4 h-4 text-emerald-400" />
+              <DollarSign className="w-4 h-4 text-red-600 dark:text-red-400" />
               Enter Finance Topic, Asset, or Strategy:
             </label>
-            <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-              💎 $15 – $50+ RPM Engine Active
+            <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+              $15 - $50+ RPM Engine Active
             </span>
           </div>
 
@@ -119,14 +118,14 @@ export default function FinanceStudioClient() {
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               placeholder="e.g. Dividend growth portfolio for beginners in 2026..."
-              className="w-full px-5 py-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-emerald-500/30 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base md:text-lg transition-all shadow-inner"
+              className="w-full px-5 py-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500/60 text-base md:text-lg transition-all shadow-inner"
               maxLength={250}
             />
           </div>
 
           {/* High-RPM Mode Selector Pills */}
           <div className="space-y-2">
-            <span className="text-xs text-slate-400 font-mono uppercase tracking-wider font-semibold block">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider font-semibold block">
               High-RPM Financial Archetypes:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
@@ -142,8 +141,8 @@ export default function FinanceStudioClient() {
                     }}
                     className={`px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all border cursor-pointer ${
                       isActive
-                        ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300 ring-1 ring-emerald-500/40 shadow-sm font-bold'
-                        : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                        ? 'bg-red-600/10 border-red-500 text-red-600 dark:text-red-400 ring-1 ring-red-500/30 shadow-sm font-bold'
+                        : 'bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-zinc-700'
                     }`}
                   >
                     {mode.label}
@@ -157,7 +156,7 @@ export default function FinanceStudioClient() {
           <button
             type="submit"
             disabled={!topic.trim() || isGenerating}
-            className="w-full py-4 rounded-2xl font-extrabold text-base md:text-lg text-white bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
+            className="w-full btn-primary py-4 rounded-2xl font-extrabold text-base md:text-lg text-white shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
           >
             {isGenerating ? (
               <>
@@ -167,7 +166,7 @@ export default function FinanceStudioClient() {
             ) : (
               <>
                 <Wand2 className="w-5 h-5" />
-                Generate High-RPM Finance Titles ⚡
+                Generate High-RPM Finance Titles
               </>
             )}
           </button>
@@ -181,8 +180,8 @@ export default function FinanceStudioClient() {
       <section className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-2 uppercase font-mono">
-              <Smartphone className="w-3.5 h-3.5" /> Live Finance YouTube Feed Simulator
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-red-600 dark:text-red-400 bg-red-600/10 border border-red-600/20 mb-2 uppercase font-mono">
+              <Smartphone className="w-3.5 h-3.5" /> Live Finance Feed Simulator
             </div>
             <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
               Real-Time Mobile Search &amp; Suggested Preview
@@ -230,7 +229,7 @@ export default function FinanceStudioClient() {
                   feedTheme === 'dark' ? 'bg-slate-950 text-white shadow-md font-extrabold' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <Moon className="w-3.5 h-3.5 text-indigo-400 inline mr-1" /> Dark
+                <Moon className="w-3.5 h-3.5 text-slate-400 inline mr-1" /> Dark
               </button>
             </div>
           </div>
@@ -240,7 +239,7 @@ export default function FinanceStudioClient() {
         <div
           className={`max-w-md mx-auto rounded-[2.5rem] p-4 md:p-5 border-4 shadow-2xl transition-all duration-300 ${
             feedTheme === 'dark'
-              ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-emerald-950/20'
+              ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-black/40'
               : 'bg-[#f4f5f8] border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-50 shadow-slate-400/30'
           }`}
         >
@@ -248,7 +247,7 @@ export default function FinanceStudioClient() {
           <div className={`flex items-center justify-between text-[11px] font-mono mb-3 px-2 font-black ${feedTheme === 'dark' ? 'text-slate-400' : 'text-slate-800'}`}>
             <span>9:41</span>
             <div className={`w-16 h-3 rounded-full mx-auto ${feedTheme === 'dark' ? 'bg-slate-700/60' : 'bg-slate-300'}`} />
-            <span>5G 🔋</span>
+            <span>5G</span>
           </div>
 
           {/* YouTube Video Card */}
@@ -274,14 +273,14 @@ export default function FinanceStudioClient() {
                   </button>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end justify-center p-3">
-                    <h4 className="text-base md:text-xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-3 py-1 rounded-lg bg-black/60 border border-emerald-500/40">
+                    <h4 className="text-base md:text-xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-3 py-1 rounded-lg bg-black/60 border border-red-500/40">
                       {currentOverlay}
                     </h4>
                   </div>
                 </div>
               ) : (
-                <div className="w-full h-full bg-gradient-to-tr from-emerald-950 via-slate-900 to-teal-950 flex flex-col items-center justify-center p-4 text-center">
-                  <span className="text-[10px] text-emerald-400/80 font-mono uppercase tracking-widest mb-1 font-bold">
+                <div className="w-full h-full bg-gradient-to-tr from-zinc-900 via-emerald-950/50 to-zinc-950 flex flex-col items-center justify-center p-4 text-center">
+                  <span className="text-[10px] text-emerald-400/90 font-mono uppercase tracking-widest mb-1 font-bold">
                     Finance Thumbnail Mockup
                   </span>
                   <h4 className="text-2xl md:text-3xl font-black text-white tracking-wider drop-shadow-xl font-display uppercase px-4 py-2 rounded-xl bg-black/60 border border-emerald-500/40 shadow-lg">
@@ -296,7 +295,7 @@ export default function FinanceStudioClient() {
 
             {/* Video Meta */}
             <div className="p-3.5 flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
+              <div className="w-9 h-9 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
                 $K
               </div>
               <div className="flex-1 min-w-0">
@@ -314,12 +313,12 @@ export default function FinanceStudioClient() {
           <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono ${feedTheme === 'dark' ? 'border-slate-800 text-slate-300' : 'border-slate-300 text-slate-900 font-bold'}`}>
             <span>
               Length:{' '}
-              <span className={`px-1.5 py-0.5 rounded font-black ${feedTheme === 'dark' ? 'text-emerald-400 bg-slate-900' : 'text-slate-950 bg-slate-200 border border-slate-300'}`}>
+              <span className={`px-1.5 py-0.5 rounded font-black tabular-nums ${feedTheme === 'dark' ? 'text-white bg-slate-800' : 'text-slate-950 bg-slate-200 border border-slate-300'}`}>
                 {charLength} / 65
               </span>{' '}
               chars
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
+            <span className={`px-2.5 py-0.5 rounded-md font-bold text-[10px] ${
               isMobileSafe
                 ? feedTheme === 'dark'
                   ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
@@ -328,7 +327,7 @@ export default function FinanceStudioClient() {
                 ? 'text-amber-400 bg-amber-500/10 border border-amber-500/30'
                 : 'text-amber-950 bg-amber-100 border border-amber-300'
             }`}>
-              {isMobileSafe ? '🟢 Mobile Safe • $25-$50 RPM' : '🟡 May Truncate'}
+              {isMobileSafe ? 'Mobile Safe • $25-$50 RPM' : 'May Truncate'}
             </span>
           </div>
         </div>
@@ -338,13 +337,13 @@ export default function FinanceStudioClient() {
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-emerald-400" />
+            <TrendingUp className="w-5 h-5 text-red-600 dark:text-red-400" />
             Generated High-RPM Titles
           </h3>
           <button
             type="button"
             onClick={() => handleGenerate(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Regenerate
           </button>
@@ -359,12 +358,12 @@ export default function FinanceStudioClient() {
                 onClick={() => setSelectedTitle(t)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-4 ${
                   isSelected
-                    ? 'border-emerald-500 bg-emerald-500/10 shadow-lg shadow-emerald-950/20 ring-1 ring-emerald-500/40'
+                    ? 'border-red-500 bg-red-600/5 shadow-lg shadow-red-950/15 ring-1 ring-red-500/40'
                     : 'glass-card border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center gap-3 flex-1 min-w-0">
-                  <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-lg bg-red-600/15 text-red-600 dark:text-red-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
                     {idx + 1}
                   </span>
                   <p className="font-display text-sm md:text-base font-bold text-slate-900 dark:text-white truncate">
@@ -373,7 +372,7 @@ export default function FinanceStudioClient() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline tabular-nums">
                     {t.length} chars
                   </span>
                   <button
@@ -382,9 +381,10 @@ export default function FinanceStudioClient() {
                       e.stopPropagation();
                       copyText(t, `title-${idx}`);
                     }}
-                    className="p-2 rounded-xl text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+                    className="p-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-600/15 transition-colors cursor-pointer"
+                    aria-label={`Copy title ${idx + 1}`}
                   >
-                    {copiedStates[`title-${idx}`] ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                    {copiedStates[`title-${idx}`] ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
               </div>

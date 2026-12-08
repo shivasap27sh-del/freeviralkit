@@ -7,7 +7,7 @@ import { ThumbnailCaseStudiesSection } from '@/components/tools/thumbnail-downlo
 import { ThumbnailMasterclassSection } from '@/components/tools/thumbnail-downloader/ThumbnailMasterclassSection';
 import { ThumbnailFaqSection } from '@/components/tools/thumbnail-downloader/ThumbnailFaqSection';
 import { thumbnailFaqs } from '@/data/thumbnailDownloaderData';
-import { Sparkles } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const revalidate = 3600;
 
@@ -76,20 +76,13 @@ export default function YouTubeThumbnailDownloaderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <main className="container mx-auto px-4 py-8 max-w-5xl space-y-20">
-        {/* Dual-Theme Hero Section */}
-        <section className="text-center max-w-3xl mx-auto space-y-4 pt-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-50 dark:bg-blue-500/10 border border-cyan-200 dark:border-blue-500/30 text-cyan-700 dark:text-cyan-400">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-500 animate-pulse" />
-            <span>High-Speed 4K Master Thumbnail &amp; Tag Extractor</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
-            YouTube Thumbnail Downloader &amp; <span className="gradient-text">Tag Extractor</span>
-          </h1>
-          <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-            Download full-resolution 4K, 1080p, and 720p thumbnails instantly. Extract hidden video ranking tags and keywords with zero API wait time.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl space-y-16">
+        <ToolPageHeader
+          title="YouTube Thumbnail Downloader &"
+          highlight="Tag Extractor"
+          description="Download 4K, 1080p, and 720p cover images and inspect hidden video tags directly from any YouTube URL."
+          kicker="4K Master Thumbnail & Tag Inspector"
+        />
 
         {/* 1. Main Client Tool Cockpit */}
         <ThumbnailDownloaderClient />

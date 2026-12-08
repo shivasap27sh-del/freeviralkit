@@ -160,7 +160,7 @@ export default function FinanceTitleGeneratorPage() {
       />
 
       <NicheStudioLayout
-        badgeText="💰 High-RPM Wealth & Finance Studio ($15 – $50+ CPM)"
+        badgeText="High-RPM Wealth & Finance Studio ($15 - $50+ CPM)"
         badgeColorClass="text-emerald-400 bg-emerald-500/10 border border-emerald-500/20"
         titlePrefix="YouTube Title Generator for"
         titleHighlight="Finance & Wealth"

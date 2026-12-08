@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TopicResearcherPageClient from '@/components/tools/TopicResearcherPageClient';
-import { Search } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import Link from 'next/link';
 import Image from 'next/image';
 import RelatedTools from '@/components/RelatedTools';
@@ -120,17 +120,13 @@ export default function TopicResearcherPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-400 bg-purple-400/10 border border-purple-400/20 mb-6 uppercase tracking-wider">
-            <Search className="w-4 h-4" /> AI Niche Researcher
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> Free YouTube Niche & Topic Researcher </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Analyze search demand and competition levels for your niche, and unlock high-potential video topics to rank easily.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Niche &"
+          highlight="Topic Researcher"
+          description="Evaluate search demand and competition levels across your niche to uncover topics that rank reliably."
+          kicker="Search Demand & Competition Engine"
+        />
 
         <TopicResearcherPageClient />
 
@@ -164,22 +160,25 @@ export default function TopicResearcherPage() {
                 When you use our tool, you will receive two primary metrics: Search Volume and Competition Level. Here is how to interpret those results to plan your content calendar.
               </p>
 
-              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2">
-                🟢 High Volume, Low Competition (The Golden Goose)
+              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
+                High Volume, Low Competition (The Golden Opportunity)
               </h3>
               <p>
                 If you find a topic in this quadrant, drop everything and make a video about it immediately. These opportunities are rare and usually occur when a new trend, product, or software is just breaking into the mainstream, but established creators haven&apos;t covered it yet. Ranking here can catapult a channel from 0 to 10,000 subscribers in a matter of weeks.
               </p>
 
-              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2">
-                🟡 Medium Volume, Low Competition (The Foundation)
+              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
+                Medium Volume, Low Competition (The Foundation)
               </h3>
               <p>
                 This is where 80% of a new creator&apos;s content should live. These topics won&apos;t get you a million views overnight, but they will reliably generate 500 to 5,000 views every single month. By stacking dozens of these videos on your channel, you build a foundation of evergreen search traffic that generates passive AdSense revenue and slowly grows your subscriber base.
               </p>
 
-              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2">
-                🔴 High Volume, High Competition (The Influencer Game)
+              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white pt-2 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0" />
+                High Volume, High Competition (The Influencer Game)
               </h3>
               <p>
                 These are the broad topics (e.g., &quot;iPhone 15 Review,&quot; &quot;Minecraft Let&apos;s Play&quot;). As a new creator, you will not rank in search for these terms. The only way to succeed here is to create a thumbnail and concept so incredibly unique that it triggers the &quot;Suggested Video&quot; algorithm to put you on the homepage. Unless you are a master of packaging and storytelling, avoid these topics until you have an established audience.
@@ -249,7 +248,7 @@ export default function TopicResearcherPage() {
             </h2>
             <div className="text-slate-600 dark:text-slate-400 leading-relaxed space-y-4">
               <p>
-                While our AI Niche Researcher provides incredible data, pairing it with native tools can supercharge your ideation process. One of the most overlooked tools by new creators is YouTube&apos;s own Auto-Complete feature in the search bar. This is arguably the most accurate representation of what people are actively searching for <em>right now</em>.
+                While our Niche Researcher surfaces search opportunities, pairing it with native YouTube tools sharpens your topic selection. One of the most overlooked tools by new creators is YouTube&apos;s own Auto-Complete feature in the search bar. This is arguably the most accurate representation of what people are actively searching for <em>right now</em>.
               </p>
               <p>
                 When you type a broad seed keyword into the search bar, like &quot;Dog training,&quot; YouTube will drop down a list of predictions like &quot;Dog training for puppies,&quot; &quot;Dog training to stop barking,&quot; or &quot;Dog training tips for beginners.&quot; Every single one of these predictions is a proven long-tail keyword with high search intent. You can then plug these exact phrases into our Niche Researcher to evaluate their specific competition levels.
@@ -273,7 +272,7 @@ export default function TopicResearcherPage() {
                 <br /><br />
                 <span className="opacity-75">Step 1: Weight Loss for Men (Still High)</span><br />
                 <span className="opacity-75">Step 2: Weight Loss for Men Over 40 (Medium)</span><br />
-                <strong className="text-purple-400">Step 3: Kettlebell Workouts for Men Over 40 with Bad Knees (Low Competition)</strong>
+                <strong className="text-red-600 dark:text-red-400">Step 3: Kettlebell Workouts for Men Over 40 with Bad Knees (Low Competition)</strong>
               </p>
               <p>
                 By targeting that highly specific &quot;long-tail&quot; demographic, you become the undisputed authority in that micro-niche. The viewers who find your specific content are far more likely to subscribe, comment, and buy your products because the content speaks directly to their unique pain points.
@@ -287,22 +286,22 @@ export default function TopicResearcherPage() {
               Before You Hit Record Checklist
             </h3>
             <ul className="space-y-2 text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Have you verified there is actual search demand for this topic?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Are there channels with under 10k subscribers ranking on page 1 for this term?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Can you make a better thumbnail than the top 3 videos currently ranking?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Does this topic align tightly with the rest of your channel&apos;s niche?</span></li>
-              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" /><span className="dark:text-slate-300">Is this a long-tail keyword rather than a broad, generic category?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Have you verified there is actual search demand for this topic?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Are there channels with under 10k subscribers ranking on page 1 for this term?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Can you make a better thumbnail than the top 3 videos currently ranking?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Does this topic align tightly with the rest of your channel&apos;s niche?</span></li>
+              <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0" /><span className="dark:text-slate-300">Is this a long-tail keyword rather than a broad, generic category?</span></li>
             </ul>
           </div>
 
           {/* Related Tools CTA */}
-          <div className="glass-card rounded-2xl p-6 text-center mt-12 mb-12">
-            <p className="text-slate-600 dark:text-slate-400 mb-4">Need the full SEO package? Get titles + descriptions + hashtags + tags all at once.</p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-3 font-semibold">
-                Try Full SEO Optimizer →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 mb-12 border border-slate-200 dark:border-white/[0.08]">
+            <p className="text-slate-600 dark:text-zinc-400 text-sm">Need the full SEO package? Generate titles, descriptions, hashtags, and tags together.</p>
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <Link href="/" className="inline-flex items-center gap-2 btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">
+                Full SEO Optimizer
               </Link>
-              <Link href="/youtube-title-generator" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-purple-400/40 transition-colors">
+              <Link href="/youtube-title-generator" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 transition-colors">
                 Title Generator
               </Link>
             </div>
@@ -321,7 +320,7 @@ export default function TopicResearcherPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-purple-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed">
                     {item.answer}

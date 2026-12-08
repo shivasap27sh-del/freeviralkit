@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -155,7 +155,7 @@ const pageJsonLd = {
     },
     {
       '@type': 'WebApplication',
-      name: 'YouTube Title Generator for Fitness \u2014 FreeViralKit',
+      name: 'YouTube Title Generator for Fitness - FreeViralKit',
       url: 'https://freeviralkit.com/tools/youtube-title-generator-for-fitness',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Web',
@@ -176,17 +176,15 @@ export default function FitnessTitleLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Title Generator for Fitness </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Generate high-CTR titles for workout routines, body transformations, nutrition guides, and gym challenge videos. Built specifically for fitness creators.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="fitness" />
-            <TitleGeneratorClient niche="fitness" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Title Generator for"
+          highlight="Fitness"
+          description="Generate high-CTR titles for workout routines, body transformations, nutrition guides, and gym challenge videos. Built specifically for fitness creators."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="fitness" />
+          <TitleGeneratorClient niche="fitness" />
         </section>
         <section className="mt-16 space-y-12">
           {/* Why fitness titles matter */}
@@ -267,7 +265,7 @@ export default function FitnessTitleLandingPage() {
                 <ul className="space-y-2 text-slate-700 dark:text-slate-300">
                   {cat.examples.map((example) => (
                     <li key={example} className="flex items-start gap-2">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
                       {example}
                     </li>
                   ))}
@@ -298,21 +296,21 @@ export default function FitnessTitleLandingPage() {
             </h2>
             <ol className="space-y-4 text-slate-600 dark:text-slate-400 mb-8">
               <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
-                <span className="w-8 h-8 rounded-full bg-purple-100 border border-purple-200 flex items-center justify-center text-sm font-bold text-purple-600 shrink-0">1</span>
+                <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Enter your fitness topic</strong>
                   <p className="text-sm">Describe your workout, transformation, or nutrition video concisely.</p>
                 </div>
               </li>
               <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
-                <span className="w-8 h-8 rounded-full bg-purple-100 border border-purple-200 flex items-center justify-center text-sm font-bold text-purple-600 shrink-0">2</span>
+                <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">AI generates 10 titles</strong>
                   <p className="text-sm">We output variations tailored to high-intent searches, emotional hooks, and browse features.</p>
                 </div>
               </li>
               <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
-                <span className="w-8 h-8 rounded-full bg-purple-100 border border-purple-200 flex items-center justify-center text-sm font-bold text-purple-600 shrink-0">3</span>
+                <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Copy and use</strong>
                   <p className="text-sm">Paste the most compelling title directly into your YouTube Studio dashboard.</p>
@@ -350,30 +348,30 @@ export default function FitnessTitleLandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/tools/youtube-title-generator-for-cooking"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">🍳 Title Generator for Cooking</span>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">Generate mouthwatering titles for recipe tutorials and healthy meal prep content.</p>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Cooking</span>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">Generate appealing titles for recipe tutorials and healthy meal prep content.</p>
               </Link>
               <Link
                 href="/tools/youtube-title-generator-for-vlogs"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">🎬 Title Generator for Vlogs</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Vlogs</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
               </Link>
               <Link
                 href="/youtube-shorts-idea-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">📱 YouTube Shorts Idea Generator</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">YouTube Shorts Idea Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Get viral Shorts ideas for quick workout clips, fitness tips, and transformation teasers.</p>
               </Link>
               <Link
                 href="/youtube-tags-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">🏷️ YouTube Tags Generator</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">YouTube Tags Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Generate optimized tags for your workouts to boost discoverability.</p>
               </Link>
             </div>
@@ -386,20 +384,20 @@ export default function FitnessTitleLandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Link
                 href="/blog/youtube-titles-that-get-clicks"
-                className="glass-card rounded-2xl p-6 group hover:border-purple-500/30 transition-all hover:shadow-lg"
+                className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
-                <span className="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold mb-3">Titles</span>
-                <h3 className="font-display text-xl font-bold group-hover:text-purple-600 transition-colors leading-snug mb-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Titles</span>
+                <h3 className="font-display text-xl font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
                   How to Write YouTube Titles That Actually Get Clicks
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Learn the psychological elements behind viral titles that convert impressions into views.</p>
               </Link>
               <Link
                 href="/blog/youtube-ctr-secrets"
-                className="glass-card rounded-2xl p-6 group hover:border-purple-500/30 transition-all hover:shadow-lg"
+                className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
-                <span className="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-600 text-xs font-bold mb-3">CTR</span>
-                <h3 className="font-display text-xl font-bold group-hover:text-purple-600 transition-colors leading-snug mb-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">CTR</span>
+                <h3 className="font-display text-xl font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
                   YouTube CTR Secrets - How to Get More Clicks on Every Video
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Discover how aligning your thumbnail, title, and topic can drastically improve your click-through rate.</p>

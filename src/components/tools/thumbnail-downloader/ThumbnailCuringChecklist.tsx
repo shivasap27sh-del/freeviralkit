@@ -24,16 +24,16 @@ export function ThumbnailCuringChecklist() {
     <section aria-labelledby="audit-heading" className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-xl dark:shadow-2xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-50 dark:bg-blue-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-blue-500/30 uppercase">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Interactive Audit Engine</span>
           </div>
           <h2 id="audit-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-            5-Point YouTube Thumbnail <span className="gradient-text">CTR Audit</span>
+            5-Point YouTube Thumbnail <span className="text-red-600 dark:text-red-500">CTR Audit</span>
           </h2>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-cyan-300">
+          <span className="text-xs font-mono font-bold px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-red-400 tabular-nums">
             Score: {score}/5 Passed
           </span>
         </div>
@@ -49,12 +49,12 @@ export function ThumbnailCuringChecklist() {
               onClick={() => toggle(item.id)}
               className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
                 isDone
-                  ? 'border-cyan-500 dark:border-cyan-500 bg-cyan-50 dark:bg-blue-500/10 text-slate-900 dark:text-white shadow-sm'
+                  ? 'border-red-500 bg-red-600/5 text-slate-900 dark:text-white shadow-sm'
                   : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
               {isDone ? (
-                <CheckSquare className="w-5 h-5 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
+                <CheckSquare className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
               ) : (
                 <Square className="w-5 h-5 text-slate-400 dark:text-slate-600 shrink-0 mt-0.5" />
               )}

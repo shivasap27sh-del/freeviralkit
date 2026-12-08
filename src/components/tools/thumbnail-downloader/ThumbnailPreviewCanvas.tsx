@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Download, ExternalLink, Check, Eye, Sparkles, Loader2 } from 'lucide-react';
+import { Download, ExternalLink, Check, Eye, Loader2 } from 'lucide-react';
 import { thumbnailResolutions, type ThumbnailResolution } from '@/data/thumbnailDownloaderData';
 
 interface ThumbnailPreviewCanvasProps {
@@ -61,11 +61,11 @@ export function ThumbnailPreviewCanvas({ videoId, videoTitle }: ThumbnailPreview
   };
 
   return (
-    <div className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-xl dark:shadow-2xl backdrop-blur-xl space-y-6">
+    <div className="rounded-2xl p-6 md:p-8 border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-lg space-y-6">
       {/* Header & Quality Tag */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-50 dark:bg-blue-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-blue-500/30 uppercase">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-red-600 dark:text-red-400 uppercase tracking-widest">
             <Eye className="w-3.5 h-3.5" /> 16:9 Cinema Viewport
           </div>
           <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mt-1.5 line-clamp-1">
@@ -73,8 +73,8 @@ export function ThumbnailPreviewCanvas({ videoId, videoTitle }: ThumbnailPreview
           </h3>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-amber-500" /> {activeRes.badge}
+          <span className="text-xs font-mono font-semibold px-3 py-1 rounded-md bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/30 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500" /> {activeRes.badge}
           </span>
         </div>
       </div>
@@ -91,26 +91,26 @@ export function ThumbnailPreviewCanvas({ videoId, videoTitle }: ThumbnailPreview
                 setActiveRes(res);
                 if (downloadStatus === 'success') setDownloadStatus('idle');
               }}
-              className={`p-3.5 rounded-2xl text-xs font-bold border transition-all cursor-pointer text-left relative ${
+              className={`p-3.5 rounded-xl text-xs font-bold border transition-all cursor-pointer text-left relative ${
                 isActive
-                  ? 'border-cyan-500 dark:border-cyan-400 bg-cyan-50 dark:bg-blue-500/20 text-cyan-950 dark:text-white shadow-md ring-2 ring-cyan-500/30'
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-red-500 dark:border-red-500 bg-red-50 dark:bg-red-500/15 text-slate-950 dark:text-white shadow-sm ring-1 ring-red-500/30'
+                  : 'border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-slate-600 dark:text-zinc-400 hover:border-slate-300 dark:hover:border-zinc-700 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {res.isBest && (
-                <span className="absolute -top-2.5 right-2 px-1.5 py-0.2 rounded-full text-[9px] font-mono font-extrabold bg-amber-500 text-slate-950 shadow-sm uppercase tracking-wider">
+                <span className="absolute -top-2.5 right-2 px-1.5 py-0.5 rounded text-[9px] font-mono font-extrabold bg-red-600 text-white shadow-sm uppercase tracking-wider">
                   Master 4K
                 </span>
               )}
               <div className="font-extrabold text-slate-900 dark:text-white truncate">{res.name}</div>
-              <div className="text-[10px] font-mono text-cyan-600 dark:text-cyan-400 mt-0.5">{res.dimensions}</div>
+              <div className="text-[10px] font-mono text-red-600 dark:text-red-400 mt-0.5">{res.dimensions}</div>
             </button>
           );
         })}
       </div>
 
       {/* 16:9 Cinema Frame */}
-      <div className="relative aspect-video rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 flex items-center justify-center group shadow-inner">
+      <div className="relative aspect-video rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-950 flex items-center justify-center group shadow-inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={imgUrl}
@@ -121,7 +121,7 @@ export function ThumbnailPreviewCanvas({ videoId, videoTitle }: ThumbnailPreview
           href={imgUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute top-3 right-3 p-2 rounded-xl bg-black/75 text-white hover:bg-black/95 border border-white/20 text-xs font-bold flex items-center gap-1.5 backdrop-blur-sm shadow-md"
+          className="absolute top-3 right-3 p-2 rounded-lg bg-zinc-950/85 text-white hover:bg-zinc-950 border border-white/20 text-xs font-semibold flex items-center gap-1.5 backdrop-blur-sm shadow-md"
         >
           <ExternalLink className="w-3.5 h-3.5" /> Full Size Master
         </a>
@@ -133,23 +133,23 @@ export function ThumbnailPreviewCanvas({ videoId, videoTitle }: ThumbnailPreview
           type="button"
           onClick={() => handleDownload(activeRes)}
           disabled={downloadStatus === 'downloading'}
-          className={`flex-1 py-4 px-6 rounded-2xl font-bold text-sm md:text-base active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
+          className={`flex-1 py-4 px-6 rounded-xl font-semibold text-sm md:text-base active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
             downloadStatus === 'downloading'
-              ? 'bg-blue-700 text-white cursor-wait opacity-90'
+              ? 'bg-red-700 text-white cursor-wait opacity-90'
               : downloadStatus === 'success'
-              ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/25 border border-emerald-400/40'
-              : 'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white border border-blue-400/30 shadow-blue-600/25'
+              ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-500/40'
+              : 'bg-red-600 hover:bg-red-700 text-white border border-red-500/30 shadow-red-600/20'
           }`}
         >
           {downloadStatus === 'downloading' ? (
             <>
-              <Loader2 className="w-5 h-5 animate-spin text-cyan-200" />
+              <Loader2 className="w-5 h-5 animate-spin text-white" />
               <span>Downloading {activeRes.name} ({activeRes.badge})...</span>
             </>
           ) : downloadStatus === 'success' ? (
             <>
-              <Check className="w-5 h-5 text-emerald-200 animate-bounce" />
-              <span>Downloaded! Saved to Your Device</span>
+              <Check className="w-5 h-5 text-emerald-100" />
+              <span>Downloaded - Saved to Device</span>
             </>
           ) : (
             <>

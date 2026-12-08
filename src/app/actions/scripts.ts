@@ -1,18 +1,13 @@
 'use server';
 
 import { executeAIGeneration } from './core';
-import { updateJob } from '@/lib/queue';
 
 export async function generateScriptOutline(
   title: string,
   tone = 'energetic',
   duration = '5 minutes',
-  niche?: string,
-  jobId?: string
+  niche?: string
 ) {
-  if (jobId) {
-    await updateJob(jobId, 'processing').catch(() => {});
-  }
 
   const result = await executeAIGeneration({
     topic: title,

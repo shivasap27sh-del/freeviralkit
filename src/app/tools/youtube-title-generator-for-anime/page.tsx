@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
   robots: {
@@ -204,44 +205,38 @@ export default function AnimeTitleGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero Section */}
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold text-pink-400 bg-pink-500/10 border border-pink-500/20 mb-4 uppercase tracking-widest">
-            ⚔️ Anime Creator Studio
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
-            YouTube Title Generator for <span className="text-gradient">Anime Channels</span>
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
-            Generate viral, high-CTR YouTube titles engineered for anime reviews, manga breakdowns, power-scaling debates, and seasonal tier lists.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Title Generator for"
+          highlight="Anime Channels"
+          description="Generate high-CTR titles engineered for anime episode reviews, manga breakdowns, power-scaling debates, and seasonal tier lists."
+          kicker="Anime Creator Studio"
+        />
 
         {/* Interactive Tool Component */}
         <NicheHubSwitcher currentNiche="anime" />
         <TitleGeneratorClient niche="Anime & Manga" />
 
         {/* Curated Niche Title Formulas */}
-        <section className="mt-16 mb-12">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+        <section className="mt-16 mb-12 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
             Top-Performing Anime Title Formulas
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {examplesByCategory.map((cat, idx) => (
               <div
                 key={idx}
-                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800"
+                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-white/[0.08]"
               >
-                <h3 className="font-display text-base font-bold text-pink-500 dark:text-pink-400 mb-3 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-pink-500"></span>
+                <h3 className="font-display text-base font-bold text-red-600 dark:text-red-400 mb-3 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-red-600"></span>
                   {cat.category}
                 </h3>
                 <ul className="space-y-2">
                   {cat.examples.map((ex, i) => (
                     <li
                       key={i}
-                      className="text-sm text-slate-700 dark:text-slate-300 bg-slate-100/60 dark:bg-slate-800/60 p-2.5 rounded-xl font-mono text-xs border border-slate-200/40 dark:border-slate-700/40"
+                      className="text-slate-700 dark:text-zinc-300 bg-slate-100/80 dark:bg-zinc-900/70 p-2.5 rounded-xl font-mono text-xs border border-slate-200 dark:border-white/[0.06]"
                     >
                       {ex}
                     </li>
@@ -254,23 +249,23 @@ export default function AnimeTitleGeneratorPage() {
 
         {/* Deep Dive: Channel Strategy Case Studies */}
         <section className="mb-16">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
             How Million-Subscriber Anime Channels Title Their Videos
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {caseStudies.map((cs, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between"
+                className="bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-pink-400 bg-pink-500/10 px-2 py-1 rounded-md border border-pink-500/20">
+                  <span className="text-[11px] font-mono font-semibold text-red-600 dark:text-red-400 bg-red-500/10 px-2 py-0.5 rounded-md border border-red-500/20">
                     {cs.creator}
                   </span>
                   <h3 className="font-display text-base font-bold text-slate-900 dark:text-white mt-3 mb-2">
                     {cs.strategy}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                     {cs.breakdown}
                   </p>
                 </div>
@@ -281,19 +276,19 @@ export default function AnimeTitleGeneratorPage() {
 
         {/* Best Practice Tips */}
         <section className="mb-16">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
             The 6 Golden Rules for Anime YouTube SEO in 2026
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {tips.map((tip, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5"
+                className="bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] rounded-2xl p-5"
               >
                 <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white mb-2">
                   {tip.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                   {tip.description}
                 </p>
               </div>
@@ -302,20 +297,17 @@ export default function AnimeTitleGeneratorPage() {
         </section>
 
         {/* FAQ Section with Rich Snippets */}
-        <section className="mb-16">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6 text-center">
+        <section className="mb-16 border-t border-slate-200 dark:border-white/[0.08] pt-12">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-4">
+          <div className="border-t border-slate-200 dark:border-white/[0.08] divide-y divide-slate-200 dark:divide-white/[0.08]">
             {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="glass-card rounded-2xl p-6 border border-slate-200 dark:border-slate-800"
-              >
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white mb-2">
+              <div key={idx} className="py-5 space-y-1.5">
+                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
                   {faq.question}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed max-w-[65ch]">
                   {faq.answer}
                 </p>
               </div>
@@ -324,18 +316,20 @@ export default function AnimeTitleGeneratorPage() {
         </section>
 
         {/* Bottom CTA */}
-        <section className="text-center bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-purple-500/10 border border-purple-500/20 rounded-3xl p-8">
-          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">
-            Want Full YouTube Studio Metadata?
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-lg mx-auto">
-            Get your titles, descriptions with timestamps, 4-tier tags, and hashtags all in one click on our homepage.
-          </p>
+        <section className="bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-xl">
+            <h2 className="font-display text-2xl font-bold text-white">
+              Want Full YouTube Studio Metadata?
+            </h2>
+            <p className="text-sm text-zinc-300">
+              Generate titles, timestamped descriptions, 500-character tags, and hashtags together.
+            </p>
+          </div>
           <Link
             href="/"
-            className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white shadow-lg shadow-purple-500/20"
+            className="btn-primary inline-flex items-center justify-center px-6 py-3 min-h-[44px] rounded-xl text-sm font-semibold shrink-0"
           >
-            Go to Full YouTube Suite 🚀
+            Go to Full YouTube Suite
           </Link>
         </section>
       </main>

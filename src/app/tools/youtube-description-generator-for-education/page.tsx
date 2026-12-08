@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import DescriptionGeneratorClient from '@/components/tools/DescriptionGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -66,12 +66,12 @@ const descriptionStructure = [
   {
     step: 'Resources & Links',
     description: 'Link to practice worksheets, related lessons, your course page, or study materials mentioned in the video.',
-    example: '"📝 Download the practice worksheet: [link]\\n📚 Related lesson - Linear Equations: [link]"',
+    example: '"Download the practice worksheet: [link]\\nRelated lesson - Linear Equations: [link]"',
   },
   {
     step: 'Call to Action',
     description: 'Encourage students to subscribe, comment with questions, or share with classmates who need help.',
-    example: '"👍 Like if this helped! 💬 Drop your doubts in the comments - I reply to every question. 🔔 Subscribe for daily lessons."',
+    example: '"Like if this helped! Drop your doubts in the comments - I reply to every question. Subscribe for daily lessons."',
   },
   {
     step: 'Hashtags',
@@ -189,17 +189,15 @@ export default function EducationDescriptionLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Description Generator for Education </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Build clear, SEO-optimized descriptions for educational videos with topic summaries, learning outcomes, timestamps, and calls to action. Built for educators.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="education" />
-            <DescriptionGeneratorClient niche="education" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Description Generator for"
+          highlight="Education"
+          description="Build clear, SEO-optimized descriptions for educational videos with topic summaries, learning outcomes, timestamps, and calls to action. Built for educators."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="education" />
+          <DescriptionGeneratorClient niche="education" />
         </section>
         {/* NEW EXPERT CONTENT SECTION */}
         <section className="mt-16 space-y-12 mb-12">
@@ -273,7 +271,7 @@ export default function EducationDescriptionLandingPage() {
             {descriptionStructure.map((item, i) => (
               <div key={item.step}>
                 <div className="flex items-start gap-3 mb-2">
-                  <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">
                     {i + 1}
                   </span>
                   <div>
@@ -296,7 +294,7 @@ export default function EducationDescriptionLandingPage() {
           <div className="space-y-4">
             {exampleDescriptions.map((desc) => (
               <div key={desc.type} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
-                <span className="text-xs font-semibold text-purple-400">{desc.type}</span>
+                <span className="text-xs font-semibold text-red-600 dark:text-red-400">{desc.type}</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm mt-2">{desc.preview}</p>
               </div>
             ))}
@@ -325,15 +323,15 @@ export default function EducationDescriptionLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Enter your lesson topic</strong> - describe what your educational video covers and the target audience.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates a complete description</strong> - with learning objectives, content summary, keywords, and calls to action.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Add timestamps and publish</strong> - customize with your specific chapter markers and paste into YouTube Studio.</span>
             </li>
           </ol>
@@ -368,23 +366,23 @@ export default function EducationDescriptionLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎮 Title Generator for Gaming</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate click-worthy titles for gameplay, walkthroughs, and gaming challenges.</p>
             </Link>
             <Link
               href="/tools/youtube-title-generator-for-vlogs"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎬 Title Generator for Vlogs</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Vlogs</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
             </Link>
             <Link
               href="/youtube-description-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">📝 YouTube Description Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Description Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate complete, SEO-optimized descriptions for any YouTube video topic.</p>
             </Link>
           </div>
@@ -397,19 +395,19 @@ export default function EducationDescriptionLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/youtube-description-tips"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Descriptions</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Descriptions</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 7 YouTube Description Tips That Actually Boost Views
               </h3>
             </Link>
             <Link
               href="/blog/youtube-seo-guide"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">YouTube SEO</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">YouTube SEO</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 The Ultimate YouTube SEO Guide for 2026
               </h3>
             </Link>

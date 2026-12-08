@@ -342,7 +342,7 @@ export default function TitleGeneratorClient({ niche, initialTopic }: TitleGener
                   className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs font-semibold transition-all cursor-pointer shadow-sm active:scale-[0.96]"
                 >
                   <Copy className="w-3.5 h-3.5" />
-                  <span>{copiedStates['all-titles'] ? '✓ Copied All' : 'Copy All'}</span>
+                  <span>{copiedStates['all-titles'] ? 'Copied All' : 'Copy All'}</span>
                 </button>
               </div>
             </div>
@@ -391,7 +391,7 @@ export default function TitleGeneratorClient({ niche, initialTopic }: TitleGener
                               {badge.label}
                             </span>
                             {idx < 4 ? (
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20">
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
                                 High Browse
                               </span>
                             ) : idx < 7 ? (
@@ -488,9 +488,9 @@ export default function TitleGeneratorClient({ niche, initialTopic }: TitleGener
                             <Sparkles className="w-4 h-4" /> Viral Tier Packaging
                           </span>
                         ) : score >= 70 ? (
-                          <span className="text-blue-600 dark:text-blue-400">Solid CTR Rating</span>
+                          <span className="text-slate-900 dark:text-zinc-100">Solid CTR Rating</span>
                         ) : (
-                          <span className="text-amber-600 dark:text-amber-400">Good — Room to Optimize</span>
+                          <span className="text-amber-600 dark:text-amber-400">Good - Room to Optimize</span>
                         )}
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">

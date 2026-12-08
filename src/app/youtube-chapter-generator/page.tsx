@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ChapterGeneratorClient from '@/components/tools/ChapterGeneratorClient';
-import { Clock, CheckCircle2 } from 'lucide-react';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import { CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
@@ -86,16 +87,13 @@ export default function ChapterGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        <section className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-indigo-500 bg-indigo-500/10 border border-indigo-500/20 mb-6 uppercase tracking-wider">
-            <Clock className="w-4 h-4" /> AI Chapter Generator
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4 text-slate-900 dark:text-white"> Free YouTube Chapter Generator - Automate Timestamps </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            YouTube chapters improve user experience and boost your video&apos;s search ranking on Google. Paste your script or bullet points below, and our AI will automatically generate perfectly formatted timestamps for your description.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube"
+          highlight="Chapter Generator"
+          description="Turn your script or video outline into properly formatted 0:00 YouTube timestamps for Google Key Moments."
+          kicker="Timestamp & Key Moments Engine"
+        />
 
         <ChapterGeneratorClient />
 
@@ -140,14 +138,14 @@ export default function ChapterGeneratorPage() {
 
 
           {/* Article Section 2 */}
-          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-indigo-500">
+          <div className="glass-card rounded-2xl p-8 border-t-4 border-t-red-600 border-slate-200 dark:border-white/[0.08]">
             <h3 className="font-display text-2xl font-bold mb-6 text-slate-900 dark:text-white">
               How to Use the Auto Timestamp Generator
             </h3>
             <div className="space-y-6">
               <div>
                 <h4 className="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                  <CheckCircle2 className="w-5 h-5 text-indigo-500" /> Step 1: Paste Your Script or Outline
+                  <CheckCircle2 className="w-5 h-5 text-red-600 dark:text-red-400" /> Step 1: Paste Your Script or Outline
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400">
                   You don&apos;t need a perfectly timed script. Simply paste your entire video script, or just a rough bulleted outline of the topics you covered in your video. The AI is smart enough to understand context and naturally deduce where the logical breaks in your content occur.
@@ -155,7 +153,7 @@ export default function ChapterGeneratorPage() {
               </div>
               <div>
                 <h4 className="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                  <CheckCircle2 className="w-5 h-5 text-indigo-500" /> Step 2: Let AI Generate the Structure
+                  <CheckCircle2 className="w-5 h-5 text-red-600 dark:text-red-400" /> Step 2: Let AI Generate the Structure
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400">
                   The AI will analyze the text, group logical sections together, and generate concise, keyword-rich chapter titles. It will assign estimated chronological timestamps based on the flow of your content. This saves you from having to scrub through your video timeline manually.
@@ -163,7 +161,7 @@ export default function ChapterGeneratorPage() {
               </div>
               <div>
                 <h4 className="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                  <CheckCircle2 className="w-5 h-5 text-indigo-500" /> Step 3: Copy to Description
+                  <CheckCircle2 className="w-5 h-5 text-red-600 dark:text-red-400" /> Step 3: Copy to Description
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400">
                   Copy the generated list of timestamps and paste them anywhere in your YouTube video description. Make sure to double-check the exact timing in your video editor before publishing, as the AI provides a structured estimate based on your text pacing.
@@ -224,7 +222,7 @@ export default function ChapterGeneratorPage() {
                 >
                   <summary className="cursor-pointer px-6 py-4 font-semibold text-slate-900 dark:text-white select-none list-none flex items-center justify-between gap-4">
                     {item.question}
-                    <span className="text-indigo-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                    <span className="text-red-600 dark:text-red-400 text-xl leading-none group-open:rotate-45 transition-transform">+</span>
                   </summary>
                   <div className="px-6 pb-5 text-slate-600 dark:text-slate-400 leading-relaxed text-sm">
                     {item.answer}
@@ -235,13 +233,15 @@ export default function ChapterGeneratorPage() {
           </div>
 
           {/* Call to Action */}
-          <div className="glass-card rounded-2xl p-8 text-center mt-12 bg-gradient-to-br from-indigo-500/5 to-cyan-500/5">
-            <h3 className="font-display text-xl font-bold mb-4 text-slate-900 dark:text-white">Need help writing the rest of the description?</h3>
-            <p className="text-slate-600 dark:text-slate-400 mb-6">
-              Timestamps are just one part of a fully optimized YouTube description. Generate a complete, keyword-rich description with dynamic templates and CTAs.
-            </p>
-            <Link href="/youtube-description-generator" className="inline-flex items-center gap-2 btn-primary rounded-xl px-8 py-4 font-semibold text-lg transition-transform hover:scale-105">
-              Use the Full Description Generator →
+          <div className="glass-card rounded-2xl p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-12 border border-slate-200 dark:border-white/[0.08]">
+            <div>
+              <h3 className="font-display text-lg font-bold mb-1 text-slate-900 dark:text-white">Need the full video description too?</h3>
+              <p className="text-slate-600 dark:text-zinc-400 text-sm">
+                Generate keyword-rich summaries, social blocks, and CTAs around your timestamps.
+              </p>
+            </div>
+            <Link href="/youtube-description-generator" className="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold shrink-0">
+              Description Generator
             </Link>
           </div>
         </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -11,8 +11,17 @@ import { ToastProvider } from '@/components/ToastProvider';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: getBaseUrl(),
@@ -85,7 +94,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // canonical is defined per-page in each page.tsx to avoid duplicate tags
   verification: siteConfig.googleVerificationCode
     ? {
         google: siteConfig.googleVerificationCode,
@@ -102,7 +110,6 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD structured data
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -128,7 +135,8 @@ const jsonLd = {
       '@type': 'Organization',
       name: 'FreeViralKit',
       url: buildAbsoluteUrl('/'),
-      description: 'Free AI YouTube SEO tool. Generate viral titles, descriptions, hashtags & tags. Boost your video views and rankings instantly.',
+      description:
+        'Free AI YouTube SEO tool. Generate viral titles, descriptions, hashtags & tags. Boost your video views and rankings instantly.',
       logo: {
         '@type': 'ImageObject',
         url: buildAbsoluteUrl('/logo.png'),
@@ -155,7 +163,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head suppressHydrationWarning>
         {/* Google AdSense Official Site Verification & Auto-Ads Tag */}
         <script
@@ -183,9 +191,6 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Preconnect to external domains - saves 200-400ms on first load */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
@@ -197,16 +202,20 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased overflow-x-hidden">
-        {/* Accessible fallback when JavaScript is disabled */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-red-600 focus:text-white focus:rounded-xl focus:shadow-2xl focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white/80"
+        >
+          Skip to main content
+        </a>
         <noscript>
-          <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', background: '#0f172a', color: '#f8fafc', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', background: '#09090b', color: '#f8fafc', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div>
-              <h1>FreeViralKit</h1>
-              <p>Please enable JavaScript in your browser to use FreeViralKit&apos;s AI-powered YouTube SEO tools.</p>
+              <p className="text-xl font-bold tracking-tight">FreeViralKit</p>
+              <p>Please enable JavaScript in your browser to use FreeViralKit&apos;s YouTube SEO tools.</p>
             </div>
           </div>
         </noscript>
-        {/* Background ambient lighting removed - template-y aesthetic */}
 
         <ConsentProvider>
           <ToastProvider>

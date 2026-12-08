@@ -14,7 +14,7 @@ export const thumbnailResolutions: ThumbnailResolution[] = [
     name: '4K / 2K Ultra HD',
     quality: 'Original Master (Uncompressed)',
     dimensions: '3840×2160 / 1920×1080 px',
-    badge: '★ BEST QUALITY',
+    badge: 'BEST QUALITY',
     isBest: true,
     fileNameSuffix: 'maxresdefault',
   },

@@ -3,8 +3,8 @@ import { BookOpen, Eye, Target, Sparkles } from 'lucide-react';
 export function ThumbnailMasterclassSection() {
   return (
     <section aria-labelledby="guide-heading" className="glass-card rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-xl dark:shadow-2xl space-y-8">
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-50 dark:bg-blue-500/10 border border-cyan-200 dark:border-blue-500/30 text-cyan-700 dark:text-cyan-400">
+      <div className="max-w-3xl space-y-3">
+        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-red-600 dark:text-red-400 uppercase tracking-wider">
           <BookOpen className="w-3.5 h-3.5" />
           <span>Creator &amp; Gamer Masterclass</span>
         </div>
@@ -12,16 +12,16 @@ export function ThumbnailMasterclassSection() {
           id="guide-heading"
           className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
         >
-          How to Reverse-Engineer <span className="gradient-text">Viral Thumbnails &amp; Tags</span>
+          How to Reverse-Engineer <span className="text-red-600 dark:text-red-500">Viral Thumbnails &amp; Tags</span>
         </h2>
-        <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed max-w-[65ch]">
           The top 1% of gaming and video creators don&apos;t guess what works - they analyze high-CTR competitors. Here is the exact framework to maximize your click-through rates.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-blue-500/10 text-cyan-700 dark:text-cyan-400 flex items-center justify-center border border-cyan-200 dark:border-blue-500/20">
+          <div className="w-10 h-10 rounded-xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-600/20">
             <Eye className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-slate-900 dark:text-white text-base">1. The 3-Element Visual Rule</h3>
@@ -31,7 +31,7 @@ export function ThumbnailMasterclassSection() {
         </div>
 
         <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-indigo-500/20">
+          <div className="w-10 h-10 rounded-xl bg-slate-200/80 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 flex items-center justify-center border border-slate-300 dark:border-zinc-700">
             <Target className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-slate-900 dark:text-white text-base">2. Strategic Tag Architecture</h3>
@@ -41,7 +41,7 @@ export function ThumbnailMasterclassSection() {
         </div>
 
         <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-cyan-500/10 text-purple-700 dark:text-cyan-400 flex items-center justify-center border border-purple-200 dark:border-cyan-500/20">
+          <div className="w-10 h-10 rounded-xl bg-red-600/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-600/20">
             <Sparkles className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-slate-900 dark:text-white text-base">3. YouTube Vision AI Inspection</h3>

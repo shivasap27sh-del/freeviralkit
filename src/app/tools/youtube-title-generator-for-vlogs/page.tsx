@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -139,7 +139,7 @@ const faqs = [
   {
     question: 'Do emojis actually help travel vlog titles?',
     answer:
-      'Yes, when used sparingly. A single relevant emoji (like ✈️ or 🌴) can add visual contrast to a feed full of black-and-white text. Just don\'t overdo it-more than two emojis makes the title look spammy.',
+      'Yes, when used sparingly. A single relevant emoji icon can add visual contrast to a feed full of plain text. Avoid adding more than two so the title does not look spammy.',
   },
 ];
 const pageJsonLd = {
@@ -179,17 +179,15 @@ export default function VlogTitleLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Title Generator for Vlogs </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Make relatable, click-worthy vlog titles for daily routines, travel experiences, lifestyle content, and personal stories. Built specifically for vloggers.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="vlogs" />
-            <TitleGeneratorClient niche="vlogs" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Title Generator for"
+          highlight="Vlogs"
+          description="Make relatable, click-worthy vlog titles for daily routines, travel experiences, lifestyle content, and personal stories. Built specifically for vloggers."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="vlogs" />
+          <TitleGeneratorClient niche="vlogs" />
         </section>
         {/* Why vlog titles matter */}
         <section className="glass-card rounded-2xl p-6 md:p-8 mb-8">
@@ -213,7 +211,7 @@ export default function VlogTitleLandingPage() {
             <ul className="space-y-2 text-slate-700 dark:text-slate-300">
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
                   {example}
                 </li>
               ))}
@@ -326,15 +324,15 @@ export default function VlogTitleLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Enter your vlog topic</strong> - describe what your vlog is about: a trip, routine, challenge, or personal story.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates 10 titles</strong> - each crafted with vlog-specific hooks, personal language, and SEO keywords.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Copy and publish</strong> - pick your favorite and paste it directly into YouTube Studio.</span>
             </li>
           </ol>
@@ -369,23 +367,23 @@ export default function VlogTitleLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎮 Title Generator for Gaming</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate click-worthy titles for gameplay, walkthroughs, and gaming challenges.</p>
             </Link>
             <Link
               href="/tools/youtube-description-generator-for-education"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">📚 Description Generator for Education</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Description Generator for Education</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Write structured educational descriptions with learning outcomes and CTAs.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">#️⃣ YouTube Hashtag Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate trending hashtags to boost your vlog discoverability.</p>
             </Link>
           </div>
@@ -398,19 +396,19 @@ export default function VlogTitleLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/youtube-titles-that-get-clicks"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Titles</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 How to Write YouTube Titles That Actually Get Clicks
               </h3>
             </Link>
             <Link
               href="/blog/how-to-grow-youtube-channel-from-zero"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">YouTube SEO</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">YouTube SEO</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 How to Grow a YouTube Channel From 0 Subscribers
               </h3>
             </Link>

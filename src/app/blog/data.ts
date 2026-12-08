@@ -15,7 +15,7 @@ export interface BlogPost {
 }
 
 /**
- * Slug alias lookup map ensuring all tool page links resolve seamlessly
+ * Slug alias lookup map ensuring all tool page links resolve cleanly
  * to their primary canonical database article without any 404 errors.
  */
 const SLUG_ALIASES: Record<string, string> = {

@@ -17,26 +17,30 @@ type ResearchData = {
   ideas: TopicIdea[];
 };
 
+type ResearchState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: ResearchData }
+  | { status: 'error'; message: string };
+
 export default function TopicResearcherPageClient() {
   const [niche, setNiche] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [data, setData] = useState<ResearchData | null>(null);
+  const [researchState, setResearchState] = useState<ResearchState>({ status: 'idle' });
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
-  const [error, setError] = useState<string | null>(null);
+
+  const isGenerating = researchState.status === 'loading';
+  const data = researchState.status === 'success' ? researchState.data : null;
 
   const handleGenerate = async (val?: string) => {
     const inputVal = val !== undefined ? val : niche;
     if (!inputVal.trim()) return;
-    setIsGenerating(true);
-    setData(null);
-    setError(null);
+    setResearchState({ status: 'loading' });
     const result = await researchTopic(inputVal);
     if (result.success && result.data) {
-      setData(result.data as ResearchData);
+      setResearchState({ status: 'success', data: result.data as ResearchData });
     } else {
-      setError(result.error || 'Failed to analyze niche topics');
+      setResearchState({ status: 'error', message: result.error || 'Failed to analyze niche topics' });
     }
-    setIsGenerating(false);
   };
 
   const copy = async (text: string, key: string) => {
@@ -53,25 +57,25 @@ export default function TopicResearcherPageClient() {
     const v = vol.toLowerCase();
     const c = comp.toLowerCase();
 
-    if (v === 'high' && c === 'low') return { score: '🔥 Excellent Opportunity', color: 'text-green-400 bg-green-400/10 border-green-500/20' };
-    if (v === 'high' && c === 'medium') return { score: '👍 Great Opportunity', color: 'text-green-400 bg-green-400/10 border-green-500/20' };
-    if (v === 'medium' && c === 'low') return { score: '👍 Good Opportunity', color: 'text-cyan-400 bg-cyan-400/10 border-cyan-500/20' };
-    if (v === 'low' && c === 'low') return { score: '🌱 Niche Opportunity', color: 'text-cyan-400 bg-cyan-400/10 border-cyan-500/20' };
-    if (v === 'high' && c === 'high') return { score: '⚡ Very Competitive', color: 'text-yellow-400 bg-yellow-400/10 border-yellow-500/20' };
-    if (v === 'medium' && c === 'medium') return { score: '📊 Moderate Opportunity', color: 'text-yellow-400 bg-yellow-400/10 border-yellow-500/20' };
-    return { score: '⚠️ Highly Competitive', color: 'text-red-400 bg-red-400/10 border-red-500/20' };
+    if (v === 'high' && c === 'low') return { score: 'Excellent Opportunity', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
+    if (v === 'high' && c === 'medium') return { score: 'Strong Opportunity', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
+    if (v === 'medium' && c === 'low') return { score: 'Good Opportunity', color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' };
+    if (v === 'low' && c === 'low') return { score: 'Niche Opportunity', color: 'text-slate-700 dark:text-zinc-300 bg-slate-500/10 border-slate-500/20' };
+    if (v === 'high' && c === 'high') return { score: 'Very Competitive', color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20' };
+    if (v === 'medium' && c === 'medium') return { score: 'Moderate Opportunity', color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20' };
+    return { score: 'Highly Competitive', color: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20' };
   };
 
   const volumeColors = {
-    High: 'text-green-400 bg-green-400/10 border-green-500/20',
-    Medium: 'text-yellow-400 bg-yellow-400/10 border-yellow-500/20',
-    Low: 'text-red-400 bg-red-400/10 border-red-500/20',
+    High: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    Medium: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+    Low: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20',
   };
 
   const competitionColors = {
-    Low: 'text-green-400 bg-green-400/10 border-green-500/20',
-    Medium: 'text-yellow-400 bg-yellow-400/10 border-yellow-500/20',
-    High: 'text-red-400 bg-red-400/10 border-red-500/20',
+    Low: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+    Medium: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20',
+    High: 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20',
   };
 
   const examples = ['Python Coding', 'Vegan Breakfasts', 'Budget Travel', 'Minecraft Building'];
@@ -86,7 +90,7 @@ export default function TopicResearcherPageClient() {
             value={niche}
             onChange={e => setNiche(e.target.value)}
             placeholder="Enter your target niche or keyword (e.g. vegan baking, smartphone reviews, DIY room decor...)"
-            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-4 text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all text-lg"
+            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-5 py-4 text-slate-900 dark:text-white placeholder:text-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all text-lg"
             onKeyDown={e => e.key === 'Enter' && handleGenerate()}
           />
         </div>
@@ -119,13 +123,15 @@ export default function TopicResearcherPageClient() {
             </>
           ) : (
             <>
-              <Sparkles className="w-5 h-5" /> Analyze Niche & Find Topics
+              <Sparkles className="w-5 h-5" /> Analyze Niche &amp; Find Topics
             </>
           )}
         </button>
       </div>
 
-      <ErrorBanner error={error} onClear={() => setError(null)} />
+      {researchState.status === 'error' && (
+        <ErrorBanner error={researchState.message} onClear={() => setResearchState({ status: 'idle' })} />
+      )}
 
       {/* Results */}
       <AnimatePresence>
@@ -136,7 +142,7 @@ export default function TopicResearcherPageClient() {
             className="space-y-6 mb-8"
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <h2 className="font-display text-xl font-semibold">Niche Metrics & Suggestions</h2>
+              <h2 className="font-display text-xl font-semibold">Niche Metrics &amp; Suggestions</h2>
               <button
                 onClick={() => handleGenerate()}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
@@ -149,8 +155,8 @@ export default function TopicResearcherPageClient() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Search Volume */}
               <div className="glass-card rounded-2xl p-6 flex flex-col justify-between items-center text-center">
-                <BarChart3 className="w-8 h-8 text-cyan-400 mb-3" />
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Search Demand</span>
+                <BarChart3 className="w-8 h-8 text-slate-700 dark:text-zinc-300 mb-3" />
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Search Demand</span>
                 <span className={`px-4 py-1.5 rounded-full border text-sm font-bold ${volumeColors[data.volume] || 'text-slate-500 dark:text-slate-400'}`}>
                   {data.volume} Volume
                 </span>
@@ -158,8 +164,8 @@ export default function TopicResearcherPageClient() {
 
               {/* Competition */}
               <div className="glass-card rounded-2xl p-6 flex flex-col justify-between items-center text-center">
-                <ShieldAlert className="w-8 h-8 text-red-400 mb-3" />
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Competition Level</span>
+                <ShieldAlert className="w-8 h-8 text-red-500 mb-3" />
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Competition Level</span>
                 <span className={`px-4 py-1.5 rounded-full border text-sm font-bold ${competitionColors[data.competition] || 'text-slate-500 dark:text-slate-400'}`}>
                   {data.competition} Competition
                 </span>
@@ -167,8 +173,8 @@ export default function TopicResearcherPageClient() {
 
               {/* Opportunity Score */}
               <div className="glass-card rounded-2xl p-6 flex flex-col justify-between items-center text-center">
-                <Award className="w-8 h-8 text-purple-400 mb-3" />
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Opportunity Assessment</span>
+                <Award className="w-8 h-8 text-red-600 dark:text-red-400 mb-3" />
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Opportunity Assessment</span>
                 <span className={`px-4 py-1.5 rounded-full border text-sm font-bold ${getOpportunityScore(data.volume, data.competition).color}`}>
                   {getOpportunityScore(data.volume, data.competition).score}
                 </span>
@@ -177,15 +183,16 @@ export default function TopicResearcherPageClient() {
 
             {/* Trending Video Topics */}
             <div className="glass-card rounded-2xl p-6 md:p-8 mt-6">
-              <h3 className="font-display font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5 mb-6">
-                💡 High-Potential Video Topics
+              <h3 className="font-display font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 mb-6">
+                <Search className="w-4 h-4 text-red-600 dark:text-red-400" />
+                High-Potential Video Topics
               </h3>
 
               <div className="space-y-4">
                 {data.ideas.map((idea, idx) => (
                   <div
                     key={idx}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 hover:border-purple-500/30 transition-all duration-200 group flex justify-between items-start gap-4"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5 hover:border-red-500/30 transition-all duration-200 group flex justify-between items-start gap-4"
                   >
                     <div>
                       <h4 className="font-display font-bold text-slate-800 dark:text-slate-100 text-base mb-1.5">
@@ -200,7 +207,7 @@ export default function TopicResearcherPageClient() {
                       className="copy-btn py-1 px-3 text-xs shrink-0 cursor-pointer"
                     >
                       {copiedStates[`idea-${idx}`] ? (
-                        <span className="text-green-400">Copied!</span>
+                        <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copied</span>
                       ) : (
                         <span>Copy Title</span>
                       )}
@@ -211,9 +218,9 @@ export default function TopicResearcherPageClient() {
             </div>
 
             {/* Pro Tip */}
-            <div className="bg-purple-500/10 border border-purple-500/20 rounded-2xl p-5 mt-6">
-              <h4 className="font-display font-semibold text-purple-400 mb-1 flex items-center gap-1.5">
-                💡 Target Long-Tail for Low Competition
+            <div className="bg-red-600/5 border border-red-600/20 rounded-2xl p-5 mt-6">
+              <h4 className="font-display font-semibold text-red-600 dark:text-red-400 mb-1 flex items-center gap-1.5">
+                Target Long-Tail for Low Competition
               </h4>
               <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                 If the general competition for your niche is <strong>High</strong>, focus on creating videos that answer ultra-specific user queries (long-tail keywords). It is much easier to rank #1 for a specific tutorial than a general topic.

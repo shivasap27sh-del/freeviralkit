@@ -118,7 +118,7 @@ export function HomeYouTubePreview({ title }: HomeYouTubePreviewProps) {
 
               {/* Desktop Info */}
               <div className="flex-1 min-w-0 py-0.5">
-                <h4 className="text-base font-medium text-white leading-snug line-clamp-2 hover:text-blue-400 transition-colors">
+                <h4 className="text-base font-medium text-white leading-snug line-clamp-2 hover:text-red-400 transition-colors">
                   {title}
                 </h4>
 
@@ -133,7 +133,9 @@ export function HomeYouTubePreview({ title }: HomeYouTubePreviewProps) {
                     YT
                   </div>
                   <span className="text-zinc-300 font-medium">Creator Studio</span>
-                  <span className="w-3 h-3 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center text-[8px]">✓</span>
+                  <span className="w-3.5 h-3.5 rounded-full bg-zinc-700 text-zinc-300 flex items-center justify-center" aria-label="Verified">
+                    <svg viewBox="0 0 12 12" className="w-2 h-2 fill-none stroke-current" strokeWidth="2"><path d="M2.5 6.5L5 9l4.5-6" /></svg>
+                  </span>
                 </div>
 
                 <p className="text-xs text-zinc-500 mt-2 line-clamp-1">

@@ -34,14 +34,14 @@ export default function MobileFeedSimulator({
     <section className="glass-card rounded-3xl p-6 md:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-pink-400 bg-pink-500/10 border border-pink-500/20 mb-2 uppercase font-mono">
-            <Smartphone className="w-3.5 h-3.5" /> Live YouTube Mobile App Feed Simulator
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold text-red-600 dark:text-red-400 bg-red-600/10 border border-red-600/20 mb-2 uppercase font-mono">
+            <Smartphone className="w-3.5 h-3.5" /> Live Mobile Feed Simulator
           </div>
           <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white">
             Simulated YouTube Search &amp; Suggested Preview
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Testing <span className="font-bold text-purple-400">Variant {activeVariant?.id}</span> thumbnail and title in the live feed.
+            Testing <span className="font-bold text-red-600 dark:text-red-400">Variant {activeVariant?.id}</span> thumbnail and title in the live feed.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export default function MobileFeedSimulator({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Moon className="w-3.5 h-3.5 text-indigo-400" />
+              <Moon className="w-3.5 h-3.5 text-slate-400" />
               Dark
             </button>
           </div>
@@ -107,7 +107,7 @@ export default function MobileFeedSimulator({
       <div
         className={`max-w-md mx-auto rounded-[2.5rem] p-4 md:p-5 border-4 shadow-2xl transition-all duration-300 ${
           feedTheme === 'dark'
-            ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-purple-950/20'
+            ? 'bg-[#0f0f0f] border-slate-800 text-white shadow-black/40'
             : 'bg-[#f4f5f8] border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-50 shadow-slate-400/30 ring-1 ring-slate-200'
         }`}
       >
@@ -202,10 +202,10 @@ export default function MobileFeedSimulator({
               <div
                 className={`w-full h-full bg-gradient-to-tr ${
                   activeVariantId === 'A'
-                    ? 'from-indigo-950 via-purple-900 to-slate-900'
+                    ? 'from-zinc-900 via-red-950/60 to-zinc-950'
                     : activeVariantId === 'B'
-                    ? 'from-rose-950 via-red-900 to-slate-900'
-                    : 'from-emerald-950 via-teal-900 to-slate-900'
+                    ? 'from-zinc-900 via-slate-900 to-zinc-950'
+                    : 'from-zinc-900 via-emerald-950/50 to-zinc-950'
                 } flex flex-col items-center justify-center p-4 text-center`}
               >
                 <span className="text-[10px] text-white/70 font-mono uppercase tracking-widest mb-1 font-bold">
@@ -226,7 +226,7 @@ export default function MobileFeedSimulator({
           {/* Video Metadata in Feed */}
           <div className="p-3.5 flex items-start gap-3">
             {/* Simulated Creator Avatar */}
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
+            <div className="w-9 h-9 rounded-full bg-red-600 flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-md">
               FK
             </div>
 
@@ -263,7 +263,7 @@ export default function MobileFeedSimulator({
           <span className={feedTheme === 'dark' ? 'text-slate-300' : 'text-slate-800 font-semibold'}>
             Length:{' '}
             <span
-              className={`font-black text-xs px-1.5 py-0.5 rounded ${
+              className={`font-black text-xs px-1.5 py-0.5 rounded tabular-nums ${
                 feedTheme === 'dark'
                   ? 'text-white bg-slate-800'
                   : 'text-slate-950 bg-slate-200 border border-slate-300 dark:border-slate-700'
@@ -275,7 +275,7 @@ export default function MobileFeedSimulator({
           </span>
 
           <span
-            className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] shadow-xs ${
+            className={`px-2.5 py-0.5 rounded-md font-bold text-[10px] shadow-xs ${
               isMobileSafe
                 ? feedTheme === 'dark'
                   ? 'text-emerald-400 bg-emerald-500/10 border border-emerald-500/30'
@@ -285,15 +285,15 @@ export default function MobileFeedSimulator({
                 : 'text-amber-800 bg-amber-100 border border-amber-300'
             }`}
           >
-            {isMobileSafe ? '🟢 100% Mobile Feed Safe' : '🟡 May Truncate on Small Screens'}
+            {isMobileSafe ? 'Mobile Feed Safe' : 'May Truncate on Mobile'}
           </span>
         </div>
       </div>
 
       {/* Visual Scene Concept Prompt */}
-      <div className="mt-6 p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold block mb-1">
-          🎬 AI Visual Scene Prompt for Variant {activeVariant?.id}:
+      <div className="mt-6 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-300">
+        <span className="text-[10px] font-mono uppercase tracking-wider text-red-400 font-bold block mb-1">
+          Visual Scene Prompt for Variant {activeVariant?.id}:
         </span>
         <p className="leading-relaxed">
           {activeVariant?.visualConcept}

@@ -22,12 +22,27 @@ export function HomeTitleList({
   copiedStates,
   onCopy,
 }: HomeTitleListProps) {
-  const charColor = (len: number) =>
-    len >= 30 && len <= 70
-      ? 'text-green-600 dark:text-green-400'
-      : len > 80
-      ? 'text-red-600 dark:text-red-400'
-      : 'text-yellow-600 dark:text-yellow-400';
+  const getCharBadge = (len: number) => {
+    if (len <= 55) {
+      return {
+        label: `${len} chars`,
+        color: 'text-emerald-600 dark:text-emerald-400',
+        note: 'Safe Mobile (55 chars)',
+      };
+    }
+    if (len <= 70) {
+      return {
+        label: `${len} chars`,
+        color: 'text-amber-600 dark:text-amber-400',
+        note: 'Desktop Optimal (70 chars)',
+      };
+    }
+    return {
+      label: `${len} chars`,
+      color: 'text-rose-600 dark:text-rose-400',
+      note: 'Mobile Cutoff Warning (>70 chars)',
+    };
+  };
 
   return (
     <motion.div
@@ -65,32 +80,29 @@ export function HomeTitleList({
           const key = `title-${index}`;
           const isSelected = selectedTitle === title;
           const isCopied = copiedStates[key];
+          const badge = getCharBadge(title.length);
 
           return (
             <div
               key={index}
               onClick={() => onSelectTitle(title)}
-              className={`glass-card rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer transition-all ease-spring duration-200 active:scale-[0.99] ${
+              className={`glass-card rounded-2xl md:rounded-3xl p-4 md:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 cursor-pointer transition-all ease-spring duration-200 active:scale-[0.99] border ${
                 isSelected
-                  ? 'border-red-500/80 ring-2 ring-red-500/20 bg-red-500/[0.04] dark:bg-red-950/20 dark:border-red-500/60 shadow-lg'
-                  : 'hover:border-zinc-400 dark:hover:border-zinc-700 hover:-translate-y-[1px] hover:bg-slate-50 dark:bg-[#121216] dark:hover:bg-[#17171d] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]'
+                  ? 'border-red-500/80 ring-2 ring-red-500/20 bg-red-500/[0.04] dark:bg-red-950/20 dark:border-red-500/60 shadow-xl'
+                  : 'border-slate-200/80 dark:border-white/[0.08] hover:border-zinc-400 dark:hover:border-zinc-700 hover:-translate-y-[1px] hover:bg-slate-50 dark:bg-[#121216] dark:hover:bg-[#17171d]'
               }`}
             >
               <div className="flex-1">
-                <p className="text-slate-900 dark:text-slate-200 font-semibold text-base mb-1 leading-snug">
+                <p className="text-slate-900 dark:text-slate-100 font-semibold text-base mb-1 leading-snug">
                   {title}
                 </p>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className={`font-mono font-medium ${charColor(title.length)}`}>
-                    {title.length} chars
+                  <span className={`font-mono font-bold ${badge.color}`}>
+                    {badge.label}
                   </span>
                   <span className="text-slate-400">•</span>
-                  <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
-                    {title.length >= 30 && title.length <= 70
-                      ? 'Good length for YouTube'
-                      : title.length > 80
-                      ? 'May get cut off on mobile'
-                      : 'A bit short, but can still work'}
+                  <span className="text-slate-500 dark:text-zinc-400 text-xs font-mono">
+                    {badge.note}
                   </span>
                 </div>
               </div>

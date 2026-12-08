@@ -122,14 +122,14 @@ Generated with FreeViralKit.com (100% Free YouTube SEO)`;
             className="space-y-10"
           >
             {/* Header & 1-Click Studio Exporter */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900/40 p-5 rounded-2xl border border-slate-800">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white dark:bg-[#121216] p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm">
               <div>
                 <h2 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Layers className="w-6 h-6 text-purple-400" />
+                  <Layers className="w-6 h-6 text-red-600 dark:text-red-400" />
                   Your 3-Way YouTube Studio A/B Test Pack
                 </h2>
                 <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                  Three mathematically distinct angles ready to upload into YouTube Studio&apos;s &ldquo;Test &amp; Compare&rdquo; modal.
+                  Three distinct angles ready to upload into YouTube Studio&apos;s &ldquo;Test &amp; Compare&rdquo; modal.
                 </p>
               </div>
 
@@ -137,16 +137,16 @@ Generated with FreeViralKit.com (100% Free YouTube SEO)`;
                 <button
                   type="button"
                   onClick={copyFullStudioPack}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white shadow-lg shadow-purple-600/25 cursor-pointer transition-all active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-600/20 cursor-pointer transition-all active:scale-95"
                 >
                   {copiedStates['full-pack'] ? <CheckCircle2 className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
-                  {copiedStates['full-pack'] ? 'Copied Full A/B Pack!' : '1-Click Copy All to Studio'}
+                  {copiedStates['full-pack'] ? 'Copied Full A/B Pack' : '1-Click Copy All to Studio'}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleGenerate(true)}
-                  className="p-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                  className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
                   title="Regenerate all 3 variants"
                 >
                   <RotateCcw className="w-4 h-4" />

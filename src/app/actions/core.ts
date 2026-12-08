@@ -1,9 +1,7 @@
 import { generateWithFallback } from '@/lib/ai/providers';
 import { getRedisClient, checkRateLimit } from '@/lib/ai/rateLimiter';
-import { searchGroundedContext } from '@/lib/ai/webGrounding';
 import {
   generateSemanticCacheKey,
-  generateCacheKey,
   getCachedAIResponse,
   setCachedAIResponse,
   executeSingleFlight,
@@ -25,11 +23,10 @@ import {
   SAFETY_INSTRUCTION,
 } from '@/lib/content-safety';
 
-// Re-export all sub-modules for seamless backward compatibility across all server actions
+// Re-export sub-modules for backward compatibility across server actions
 export {
   checkRateLimit,
   getRedisClient,
-  searchGroundedContext,
   safeParseJsonArray,
   safeParseChannelNames,
   safeParseShortsIdeas,

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -154,7 +154,7 @@ const pageJsonLd = {
     },
     {
       '@type': 'WebApplication',
-      name: 'YouTube Title Generator for Travel Vlogs \u2014 FreeViralKit',
+      name: 'YouTube Title Generator for Travel Vlogs - FreeViralKit',
       url: 'https://freeviralkit.com/tools/youtube-title-generator-for-travel',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Web',
@@ -175,17 +175,15 @@ export default function TravelTitleLandingPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-12">
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4"> YouTube Title Generator for Travel </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto mb-6">
-            Create engaging titles for destination guides, budget travel, solo adventures, and food travel vlogs. Optimized for maximum search discoverability and clicks.
-          </p>
-          <div className="text-left mt-8">
-            <NicheHubSwitcher currentNiche="travel" />
-            <TitleGeneratorClient niche="travel" />
-          </div>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="YouTube Title Generator for"
+          highlight="Travel"
+          description="Create engaging titles for destination guides, budget travel, solo adventures, and food travel vlogs. Optimized for maximum search discoverability and clicks."
+        />
+        <section className="mb-12">
+          <NicheHubSwitcher currentNiche="travel" />
+          <TitleGeneratorClient niche="travel" />
         </section>
         {/* Why travel titles matter */}
         <section className="glass-card rounded-2xl p-6 md:p-8 mb-8">
@@ -209,7 +207,7 @@ export default function TravelTitleLandingPage() {
             <ul className="space-y-2 text-slate-700 dark:text-slate-300">
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
                   {example}
                 </li>
               ))}
@@ -285,7 +283,7 @@ export default function TravelTitleLandingPage() {
                 Solo travel, particularly solo female travel, has exploded in popularity. The primary search intent here isn&apos;t just about fun; it is about safety and logistics. Titles that address these fears head-on perform exceptionally well. &quot;Solo Female Travel in Egypt: Is It Actually Safe?&quot; directly addresses the primary objection someone might have about visiting. It promises a narrative journey mixed with highly practical advice.
               </p>
               <p>
-                By utilizing our AI title generator, you can effortlessly weave these psychological triggers, exact numbers, and SEO keywords into your titles. You spent weeks planning your trip and editing the footage-don&apos;t let a weak title be the reason your adventure goes unseen.
+                By utilizing our AI title generator, you can quickly combine these psychological triggers, exact numbers, and SEO keywords into your titles. You spent weeks planning your trip and editing the footage - do not let a weak title be the reason your adventure goes unseen.
               </p>
             </div>
           </div>
@@ -297,15 +295,15 @@ export default function TravelTitleLandingPage() {
           </h2>
           <ol className="space-y-3 text-slate-600 dark:text-slate-400">
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">1</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Enter your travel topic</strong> - describe the destination, trip style, or travel experience.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">2</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
               <span><strong className="text-slate-900 dark:text-slate-50">AI generates 10 optimized titles</strong> - each crafted with destination keywords, hooks, and SEO best practices.</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-sm font-bold text-purple-500 shrink-0">3</span>
+              <span className="w-7 h-7 rounded-full bg-red-600/10 border border-red-600/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
               <span><strong className="text-slate-900 dark:text-slate-50">Copy and use</strong> - paste your favorite title directly into YouTube Studio.</span>
             </li>
           </ol>
@@ -340,23 +338,23 @@ export default function TravelTitleLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-vlogs"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">🎬 Title Generator for Vlogs</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Vlogs</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create relatable vlog titles for daily routines, lifestyle, and personal content.</p>
             </Link>
             <Link
               href="/youtube-description-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">📝 YouTube Description Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Description Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Write SEO-optimized descriptions with timestamps, links, and CTAs for your travel videos.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-purple-500/30 transition-all"
+              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
             >
-              <span className="font-semibold text-slate-900 dark:text-slate-50">#️⃣ YouTube Hashtag Generator</span>
+              <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Find trending travel hashtags to boost your video&apos;s discoverability.</p>
             </Link>
           </div>
@@ -369,19 +367,19 @@ export default function TravelTitleLandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/blog/how-to-start-a-vlog-channel"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Vlogs</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Vlogs</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 How to Start a Vlog Channel: Complete Beginner Guide
               </h3>
             </Link>
             <Link
               href="/blog/youtube-titles-that-get-clicks"
-              className="glass-card rounded-xl p-5 group hover:border-purple-500/30 transition-all"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-purple-400 font-medium">Titles</span>
-              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-purple-400 transition-colors leading-snug">
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
                 How to Write YouTube Titles That Actually Get Clicks
               </h3>
             </Link>

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Sparkles } from 'lucide-react';
 import { buildAbsoluteUrl } from '@/lib/site';
 import { aboutStats, aboutFaqs } from '@/data/aboutData';
 import { AboutFounderCard } from '@/components/about/AboutFounderCard';
 import { AboutValuesGrid } from '@/components/about/AboutValuesGrid';
 import { AboutFaqSection } from '@/components/about/AboutFaqSection';
+import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
   title: 'About FreeViralKit - Our Mission',
@@ -99,52 +99,40 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
-      <main className="container mx-auto px-6 py-12 max-w-4xl relative z-10 min-h-screen">
-        {/* Hero */}
-        <section className="text-center mb-16" aria-labelledby="about-heading">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-purple-400 bg-purple-400/10 border border-purple-400/20 mb-6 uppercase tracking-wider">
-            <Sparkles className="w-4 h-4" /> About FreeViralKit
-          </div>
-          <h1
-            id="about-heading"
-            className="font-display text-4xl md:text-5xl font-extrabold leading-tight tracking-tight mb-6"
-          >
-            Helping Creators Go Viral
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            FreeViralKit is a free, AI-powered YouTube SEO tool that generates optimized titles,
-            descriptions, hashtags, and tags - everything you need to rank higher and grow faster,
-            completely free without arbitrary paywalls.
-          </p>
-        </section>
+      <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-4xl relative z-10 min-h-screen">
+        <ToolPageHeader
+          title="Built for Creators,"
+          highlight="Free Forever"
+          description="FreeViralKit generates YouTube titles, descriptions, hashtags, and 500-character Studio tags without subscriptions or paywalls."
+          kicker="About FreeViralKit"
+          backHref="/"
+          backLabel="Back to Studio"
+        />
 
         {/* Stats Bar */}
-        <section className="glass-card rounded-2xl p-6 mb-12" aria-label="Platform statistics">
+        <section className="glass-card rounded-2xl p-6 mb-12 border border-slate-200 dark:border-white/[0.08]" aria-label="Platform statistics">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {aboutStats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="font-display text-3xl font-extrabold text-gradient mb-1">
+              <div key={stat.label} className="text-left">
+                <div className="font-display text-3xl font-black text-red-600 dark:text-red-500 tabular-nums mb-1">
                   {stat.value}
                 </div>
-                <div className="text-slate-600 dark:text-slate-400 text-sm leading-tight">{stat.label}</div>
+                <div className="text-slate-600 dark:text-zinc-400 text-sm leading-tight">{stat.label}</div>
               </div>
             ))}
           </div>
         </section>
 
         {/* Mission */}
-        <section className="glass-card rounded-2xl p-8 md:p-10 mb-12" aria-labelledby="mission-heading">
-          <h2 id="mission-heading" className="font-display text-2xl font-bold mb-4">
-            Our Mission: Democratizing YouTube SEO
+        <section className="glass-card rounded-2xl p-8 md:p-10 mb-12 border border-slate-200 dark:border-white/[0.08]" aria-labelledby="mission-heading">
+          <h2 id="mission-heading" className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-4">
+            Our Mission: Open YouTube SEO Tooling
           </h2>
-          <p className="text-slate-700 dark:text-slate-300 leading-relaxed mb-4">
-            We believe every creator deserves access to professional-grade SEO tools, regardless of
-            budget. The creator economy is increasingly becoming a pay-to-play ecosystem where massive
-            corporate channels dominate search results. FreeViralKit was built to disrupt this model
-            by providing instant, high-quality YouTube optimization - completely free, with no account required.
+          <p className="text-slate-700 dark:text-zinc-300 leading-relaxed mb-4">
+            Every creator deserves access to reliable metadata tooling, regardless of channel size or budget. Many optimization suites gate basic title, tag, and description workflows behind recurring subscriptions. FreeViralKit removes that barrier with zero login walls.
           </p>
-          <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Our AI understands every YouTube niche. Whether you are running a gaming channel, a cooking vlog, or an educational hub, FreeViralKit generates human-quality titles with proper emoji placement, descriptions with strategic keyword integration, and tags that maximize your video&apos;s reach.
+          <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">
+            Whether you run a gaming channel, a cooking series, or an educational tutorial hub, FreeViralKit generates structured titles, search-aligned descriptions, and character-validated Studio tags calibrated for your format.
           </p>
         </section>
 
@@ -159,34 +147,33 @@ export default function AboutPage() {
 
         {/* Studio Launch CTA Banner */}
         <section
-          className="glass-card rounded-3xl py-12 px-6 md:px-12 text-center mt-12 relative overflow-hidden border border-slate-200/80 dark:border-slate-800"
+          className="rounded-2xl py-10 px-6 md:px-10 mt-12 border border-slate-800 bg-slate-950 dark:bg-[#121216] text-white flex flex-col md:flex-row md:items-center justify-between gap-6"
           aria-labelledby="cta-heading"
         >
-          <div className="absolute top-0 right-1/2 translate-x-1/2 -mt-12 w-64 h-32 bg-red-500/10 dark:bg-red-500/15 blur-3xl rounded-full pointer-events-none" />
-          <div className="relative z-10 max-w-2xl mx-auto space-y-4">
+          <div className="space-y-2 max-w-xl">
             <h2
               id="cta-heading"
-              className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+              className="font-display text-2xl md:text-3xl font-black tracking-tight text-white"
             >
-              Ready to optimize your YouTube channel?
+              Ready to package your next upload?
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg leading-relaxed">
-              No signup, no credit card, 100% free forever. Start generating viral titles, descriptions, and tags in seconds.
+            <p className="text-zinc-300 text-sm md:text-base leading-relaxed">
+              No signup, no credit card. Generate 10 titles and your full Studio metadata package in seconds.
             </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/"
-                className="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 active:scale-[0.98] transition-all"
-              >
-                Launch SEO Studio
-              </Link>
-              <Link
-                href="/tools"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/80 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-colors"
-              >
-                Browse All Tools
-              </Link>
-            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link
+              href="/"
+              className="btn-primary px-6 py-3 min-h-[44px] rounded-xl font-bold text-sm inline-flex items-center justify-center"
+            >
+              Open SEO Studio
+            </Link>
+            <Link
+              href="/tools"
+              className="px-6 py-3 min-h-[44px] rounded-xl font-bold text-sm inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-colors"
+            >
+              Browse All Tools
+            </Link>
           </div>
         </section>
       </main>
