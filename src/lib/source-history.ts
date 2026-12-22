@@ -20,7 +20,12 @@ function readGitHistory(sourceFiles: readonly string[]): string {
       { cwd: process.cwd(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
     );
   } catch (error) {
-    throw new SourceHistoryError('Unable to read Git history for sitemap source files.', error);
+    // Vercel serverless runtime omits .git and the git binary; fall back to deterministic dates instead of 500ing ISR sitemaps or /api/indexnow.
+    console.warn(
+      '[source-history] Git history unavailable; using deterministic fallback dates:',
+      error instanceof Error ? error.message : String(error),
+    );
+    return '';
   }
 }
 
