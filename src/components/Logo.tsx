@@ -35,15 +35,15 @@ export default function Logo({
   };
 
   const taglineSizes = {
-    sm: 'text-[9px]',
-    md: 'text-[10px]',
+    sm: 'text-xs',
+    md: 'text-xs',
     lg: 'text-xs',
   };
 
   return (
     <div className={`flex items-center gap-2.5 group ${className}`}>
       <div
-        className={`${containerSizes[size]} bg-red-600 text-white border border-red-500/40 shadow-sm shadow-red-600/20 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03] shrink-0`}
+        className={`${containerSizes[size]} bg-red-600 text-white border border-red-500/40 shadow-sm shadow-red-600/20 flex items-center justify-center transition-transform duration-150 group-active:scale-[0.97] shrink-0`}
         aria-hidden="true"
       >
         <svg
@@ -63,12 +63,12 @@ export default function Logo({
       {showText && (
         <div className="flex flex-col select-none text-left">
           <span className={`font-display ${textSizes[size]} tracking-tight leading-none`}>
-            <span className="font-black text-slate-950 dark:text-white">FREEVIRAL</span>
+            <span className="font-bold text-slate-950 dark:text-white">FREEVIRAL</span>
             <span className="font-semibold text-red-600 dark:text-red-400">KIT</span>
           </span>
           {showTagline && (
             <span
-              className={`font-mono ${taglineSizes[size]} tracking-[0.14em] uppercase leading-none mt-1 text-slate-600 dark:text-zinc-400 font-medium`}
+              className={`font-mono ${taglineSizes[size]} leading-none mt-1 text-slate-600 dark:text-zinc-400 font-medium`}
             >
               Studio Suite
             </span>

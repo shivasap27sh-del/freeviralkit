@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import HashtagGeneratorClient from '@/components/tools/HashtagGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -318,7 +320,7 @@ export default function ShortsHashtagLandingPage() {
           <div className="mt-6">
             <Link
               href="/youtube-hashtag-generator"
-              className="btn-primary inline-flex rounded-xl px-5 py-3 font-semibold"
+              className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-5 py-3 font-semibold"
             >
               Open Full Hashtag Generator
             </Link>
@@ -346,21 +348,21 @@ export default function ShortsHashtagLandingPage() {
           <div className="space-y-3">
             <Link
               href="/youtube-shorts-idea-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Shorts Idea Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Get viral-worthy Shorts ideas tailored to your niche in seconds.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate optimized hashtags for all YouTube video formats - long-form and Shorts.</p>
             </Link>
             <Link
               href="/youtube-tags-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Tags Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Boost discoverability with AI-generated tags for any YouTube video.</p>
@@ -393,6 +395,8 @@ export default function ShortsHashtagLandingPage() {
             </Link>
           </div>
         </section>
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-hashtag-generator-for-shorts" />
       </main>
     </>
   );

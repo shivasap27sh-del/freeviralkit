@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -281,7 +283,7 @@ export default function CookingTitleLandingPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {tips.map((tip, i) => (
-                <div key={tip.title} className="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800">
+                <div key={tip.title} className="bg-white dark:bg-[#121216] rounded-xl p-5 border border-slate-200 dark:border-white/[0.08]">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50 mb-2">
                     {i + 1}. {tip.title}
                   </h3>
@@ -317,21 +319,21 @@ export default function CookingTitleLandingPage() {
               How Our Cooking Title Generator Works
             </h2>
             <ol className="space-y-4 text-slate-600 dark:text-slate-400 mb-8">
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Enter your cooking topic</strong>
                   <p className="text-sm">Describe your recipe, food challenge, or cooking style in a few words.</p>
                 </div>
               </li>
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">AI generates 10 titles</strong>
                   <p className="text-sm">Our model creates titles optimized with SEO keywords, emojis, and sensory hooks specific to food content.</p>
                 </div>
               </li>
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Copy and use</strong>
@@ -342,7 +344,7 @@ export default function CookingTitleLandingPage() {
             <div className="text-center md:text-left">
               <Link
                 href="/youtube-title-generator"
-                className="btn-primary inline-flex rounded-xl px-6 py-3.5 font-semibold text-lg"
+                className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-6 py-3.5 font-semibold text-lg"
               >
                 Open Full Title Generator
               </Link>
@@ -355,7 +357,7 @@ export default function CookingTitleLandingPage() {
             </h2>
             <div className="space-y-6">
               {faqs.map((faq) => (
-                <div key={faq.question} className="border-b border-slate-100 dark:border-slate-800 last:border-0 pb-6 last:pb-0">
+                <div key={faq.question} className="border-b border-slate-200 dark:border-white/[0.08] last:border-0 pb-6 last:pb-0">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50 mb-2 text-lg">{faq.question}</h3>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{faq.answer}</p>
                 </div>
@@ -370,28 +372,28 @@ export default function CookingTitleLandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/tools/youtube-title-generator-for-gaming"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Gaming</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Create click-worthy titles for gameplay walkthroughs, challenges, and reviews.</p>
               </Link>
               <Link
                 href="/tools/youtube-title-generator-for-vlogs"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Vlogs</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
               </Link>
               <Link
                 href="/youtube-description-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">YouTube Description Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Write SEO-optimized descriptions with timestamps, links, and CTAs for your cooking videos.</p>
               </Link>
               <Link
                 href="/youtube-tags-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">YouTube Tags Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Generate optimized tags for your recipe and cooking videos to boost discoverability.</p>
@@ -426,6 +428,8 @@ export default function CookingTitleLandingPage() {
               </Link>
             </div>
           </div>
+          <LatestBlogPosts />
+          <RelatedTools currentToolPath="/tools/youtube-title-generator-for-cooking" />
         </section>
       </main>
     </>

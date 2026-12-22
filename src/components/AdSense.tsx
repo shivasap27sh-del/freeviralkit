@@ -72,7 +72,7 @@ export function InContentAd({ slot, className = '' }: { slot: string; className?
 
   return (
     <div className={`my-8 ${className}`}>
-      <p className="text-[10px] text-gray-600 text-center uppercase tracking-widest mb-1">Advertisement</p>
+      <p className="text-xs text-slate-600 dark:text-zinc-400 text-center mb-1">Advertisement</p>
       <AdUnit slot={slot} format="fluid" />
     </div>
   );
@@ -88,7 +88,7 @@ export function BannerAd({ slot, className = '' }: { slot: string; className?: s
 
   return (
     <div className={`w-full py-2 ${className}`}>
-      <p className="text-[10px] text-gray-600 text-center uppercase tracking-widest mb-1">Advertisement</p>
+      <p className="text-xs text-slate-600 dark:text-zinc-400 text-center mb-1">Advertisement</p>
       <AdUnit slot={slot} format="horizontal" style={{ minHeight: '90px' }} />
     </div>
   );

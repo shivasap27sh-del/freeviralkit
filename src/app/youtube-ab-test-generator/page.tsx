@@ -8,11 +8,11 @@ import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube 3-Way A/B Test Pack Generator | FreeViralKit',
+    title: 'YouTube 3-Way A/B Test Pack Generator',
     description: 'Free AI YouTube A/B Test Pack Generator for YouTube Studio Test & Compare. Generate 3 distinct title & thumbnail variants with live mobile feed simulation.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube 3-Way A/B Test Pack Generator | FreeViralKit',
+  title: 'YouTube 3-Way A/B Test Pack Generator',
   description:
     'Free AI YouTube A/B Test Pack Generator. Create 3 strategic title & thumbnail combinations for YouTube Studio Test & Compare with live mobile feed simulation.',
   alternates: {
@@ -213,7 +213,7 @@ export default function ABTestGeneratorPage() {
         {/* 4 Golden Rules for YouTube A/B Testing */}
         <section className="mb-14 border-t border-slate-200 dark:border-white/[0.08] pt-12">
           <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white mb-6">
-            The 4 Golden Rules of YouTube A/B Testing in 2026
+            The 4 Golden Rules of YouTube A/B Testing
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {rules.map((r, idx) => (

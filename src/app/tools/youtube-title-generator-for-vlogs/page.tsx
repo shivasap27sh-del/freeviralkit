@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -339,7 +341,7 @@ export default function VlogTitleLandingPage() {
           <div className="mt-6">
             <Link
               href="/youtube-title-generator"
-              className="btn-primary inline-flex rounded-xl px-5 py-3 font-semibold"
+              className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-5 py-3 font-semibold"
             >
               Generate Vlog Titles Now
             </Link>
@@ -367,21 +369,21 @@ export default function VlogTitleLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate click-worthy titles for gameplay, walkthroughs, and gaming challenges.</p>
             </Link>
             <Link
               href="/tools/youtube-description-generator-for-education"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Description Generator for Education</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Write structured educational descriptions with learning outcomes and CTAs.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate trending hashtags to boost your vlog discoverability.</p>
@@ -414,6 +416,8 @@ export default function VlogTitleLandingPage() {
             </Link>
           </div>
         </section>
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-title-generator-for-vlogs" />
       </main>
     </>
   );

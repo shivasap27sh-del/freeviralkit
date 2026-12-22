@@ -51,12 +51,12 @@ export default function TermsOfServicePage() {
       <main id="main-content" className="container mx-auto px-6 py-16 max-w-4xl min-h-screen">
       <div className="mb-12">
         <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Terms of Service</h1>
-        <p className="text-slate-500 dark:text-slate-400">Last Updated: June 4, 2026</p>
+        <p className="text-slate-500 dark:text-slate-400">Last Updated: December 22, 2026</p>
       </div>
 
       <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-red-600 hover:prose-a:text-red-700 prose-p:text-slate-600 dark:text-slate-400 dark:prose-p:text-slate-400 leading-loose">
         <p>
-          Welcome to FreeViralKit ("Company," "we," "our," "us"). These Terms of Service ("Terms") constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you," "user"), and FreeViralKit, concerning your access to and use of the freeviralkit.com website as well as any other media form, media channel, mobile website, or mobile application related, linked, or otherwise connected thereto (collectively, the "Site").
+          Welcome to FreeViralKit ("Company," "we," "our," "us"). These Terms of Service ("Terms") constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you," "user"), and FreeViralKit, concerning your access to and use of the freeviralkit.com website as well as any other media form, media channel, or mobile website related, linked, or otherwise connected thereto (collectively, the "Site").
         </p>
         <p>
           We provide various artificial intelligence-powered tools designed to assist YouTube creators with search engine optimization (SEO), metadata generation, and content ideation, including but not limited to Title Generators, Description Generators, Tag Generators, and Script Outliners (collectively, the "Services").
@@ -163,7 +163,7 @@ export default function TermsOfServicePage() {
 
         <h2>10. Governing Law</h2>
         <p>
-          These Terms shall be governed by and defined following the laws of the State of Delaware, United States. FreeViralKit and yourself irrevocably consent that the courts of Delaware shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these terms.
+          FreeViralKit is an independent web utility operated from India. These Terms shall be governed by and construed in accordance with the laws of India, without regard to conflict-of-law principles. Subject to Section 11, the competent courts in India shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these Terms.
         </p>
 
         <h2>11. Dispute Resolution</h2>
@@ -174,7 +174,7 @@ export default function TermsOfServicePage() {
         
         <h3>Binding Arbitration</h3>
         <p>
-          If the Parties are unable to resolve a Dispute through informal negotiations, the Dispute (except those Disputes expressly excluded below) will be finally and exclusively resolved by binding arbitration. YOU UNDERSTAND THAT WITHOUT THIS PROVISION, YOU WOULD HAVE THE RIGHT TO SUE IN COURT AND HAVE A JURY TRIAL. The arbitration shall be commenced and conducted under the Commercial Arbitration Rules of the American Arbitration Association ("AAA") and, where appropriate, the AAA's Supplementary Procedures for Consumer Related Disputes ("AAA Consumer Rules"), both of which are available at the AAA website www.adr.org.
+          If the Parties are unable to resolve a Dispute through informal negotiations, the Dispute (except those Disputes expressly excluded below) may be resolved by binding arbitration under the Arbitration and Conciliation Act, 1996 of India, conducted in English with a single arbitrator seated in India, or before the competent courts in India as provided under Section 10.
         </p>
 
         <h2>12. Contact Us</h2>

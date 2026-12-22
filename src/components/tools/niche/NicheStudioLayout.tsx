@@ -41,6 +41,7 @@ export interface NicheStudioLayoutProps {
   caseStudiesTitle: string;
   caseStudies: NicheCaseStudy[];
   faqs: NicheFAQ[];
+  afterRelatedTools?: React.ReactNode;
 }
 
 export default function NicheStudioLayout({
@@ -57,6 +58,7 @@ export default function NicheStudioLayout({
   caseStudiesTitle,
   caseStudies,
   faqs,
+  afterRelatedTools,
 }: NicheStudioLayoutProps) {
   return (
     <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
@@ -164,6 +166,8 @@ export default function NicheStudioLayout({
 
       {/* 6. Related Tools */}
       <RelatedTools currentToolPath={currentToolPath} />
+
+      {afterRelatedTools}
 
       {/* 7. Bottom A/B Test Simulator CTA */}
       <section className="bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] rounded-2xl p-8 mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

@@ -8,7 +8,7 @@ import { useConsent } from '@/components/ConsentProvider';
 const footerLinks = {
   Product: [
     { href: '/', label: 'YouTube SEO Tool' },
-    { href: '/tools', label: 'Tools Directory' },
+    { href: '/tools', label: 'AI Tools Hub' },
     { href: '/blog', label: 'Blog' },
     { href: '/about', label: 'About Us' },
     { href: '/contact', label: 'Contact' },
@@ -121,87 +121,47 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Directory listings - muted, low-noise row */}
+        {/* Directory listings - lean low-request row */}
         <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-white/[0.06]">
-          <p className="text-xs text-slate-600 dark:text-zinc-400 text-center mb-4 font-mono">
-            Listed &amp; verified across creator tool directories
-          </p>
-          <div className="flex flex-row flex-wrap justify-center items-center gap-3.5 opacity-75 hover:opacity-100 transition-opacity duration-300">
-            <a href="https://www.producthunt.com/products/freeviralkit?utm_source=badge-follow&utm_medium=badge&utm_campaign=badge-freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
+          <div className="flex flex-row flex-wrap justify-center items-center gap-3.5">
+            <a
+              href="https://www.producthunt.com/products/freeviralkit?utm_source=badge-follow&utm_medium=badge&utm_campaign=badge-freeviralkit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-90 transition-opacity"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1223625&theme=${currentTheme}&size=small`} alt="Product Hunt" width="86" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://codetrendy.com/listing/freeviralkit?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://codetrendy.com/api/badge?style=classic" alt="CodeTrendy" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://sitepatent.com/?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://sitepatent.com/api/badge?style=classic" alt="SitePatent" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://mediapronet.com/?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://mediapronet.com/api/badge?style=classic" alt="MediaProNet" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://twelve.tools/badge0-white.svg" alt="Twelve Tools" width="120" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://tools.launchllama.co/products/freeviralkit?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Featured on Launch Llama Tools" width="200" height="52" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://racoondr.com/freeviralkit.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://racoondr.com/badge/freeviralkit.com?style=default&theme=dark&shape=rounded" alt="Domain Rating of freeviralkit.com" width="185" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://www.directree.io" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://www.directree.io/badge/directree-badge-lightmode.svg" alt="Verified on directree" width="200" height="37" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://toolroots.com/p/freeviralkit" target="_blank" rel="noopener noreferrer" title="Featured on ToolRoots" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://toolroots.com/badge.svg" alt="Featured on ToolRoots" width="181" height="32" loading="lazy" className="h-6 w-auto" />
+              <img
+                src={`https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1223625&theme=${currentTheme}&size=small`}
+                alt="Product Hunt"
+                width="86"
+                height="28"
+                loading="lazy"
+                className="h-6 w-auto"
+              />
             </a>
             <a
               href="https://launched.tools/tools/freeviralkit"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:opacity-90 transition-opacity shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 bg-zinc-950 border border-zinc-700 text-xs font-mono text-zinc-100"
+              className="inline-flex items-center rounded-lg px-2.5 py-1 bg-zinc-950 border border-zinc-700 text-xs font-mono text-zinc-100 hover:border-red-500/60 transition-colors"
             >
-              <span>launched.tools</span>
+              launched.tools
             </a>
-            <a href="https://launchator.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://launchator.com/badge/light" alt="Featured on Launchator" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://www.tinystartups.com/startup/freeviralkit" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">
+            <a
+              href="https://www.tinystartups.com/startup/freeviralkit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg px-2.5 py-1 border border-slate-300 dark:border-white/[0.12] text-xs font-mono text-slate-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 hover:border-red-500/40 transition-colors"
+            >
               Tiny Startups
             </a>
-            <a href="https://launchaf.com/" target="_blank" rel="noopener noreferrer" data-launchaf-badge="true" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2" alt="Featured on LaunchAF" width="200" height="56" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://prodlaunchpad.com/product/freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://prodlaunchpad.com/badges/prodlaunchpad-badge-dark.svg" alt="Featured on ProdLaunchPad" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://dodolaunch.com/p/freeviralkit?ref=badge" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://dodolaunch.com/badge/freeviralkit?theme=light" alt="Freeviralkit on DodoLaunch" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://askaiforit.com/tools/freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://askaiforit.com/badges/badge-3-dark.svg" alt="Listed on Ask AI For It" width="150" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://supalaun.ch/projects/freeviralkit?utm_source=badge" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://supalaun.ch/supalaunch/images/badges/featured-on-light.svg" alt="Featured on Supa Launch" width="160" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat/badge.svg?theme=dark" alt="Free AI YouTube SEO and Title Generator on Bunny Directory" width="200" height="50" loading="lazy" className="h-6 w-auto" />
-            </a>
+            <Link
+              href="/about"
+              className="text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+            >
+              About FreeViralKit
+            </Link>
           </div>
         </div>
 

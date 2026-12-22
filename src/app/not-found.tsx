@@ -47,10 +47,10 @@ export default function NotFound() {
       />
       <div className="max-w-lg w-full text-left space-y-6">
         <div className="space-y-3">
-          <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-red-600 dark:text-red-400">
+          <span className="font-mono text-xs font-semibold text-red-600 dark:text-red-400">
             Error 404
           </span>
-          <h1 className="font-display font-black text-4xl sm:text-5xl text-slate-950 dark:text-white tracking-tight">
+          <h1 className="font-display font-bold text-4xl sm:text-5xl text-slate-950 dark:text-white tracking-tight">
             Page not found
           </h1>
           <p className="text-slate-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
@@ -80,13 +80,13 @@ export default function NotFound() {
                 <Link
                   key={tool.href}
                   href={tool.href}
-                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200 dark:border-white/[0.06] hover:border-red-500/40 text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 transition-all group"
+                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-zinc-900/70 border border-slate-200 dark:border-white/[0.06] hover:border-red-500/40 text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 transition-colors group"
                 >
                   <span className="flex items-center gap-2">
                     <Icon className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
                     <span>{tool.name}</span>
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </Link>
               );
             })}

@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { researchTopic } from '../../app/actions/research';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Loader2, Sparkles, RotateCcw, BarChart3, ShieldAlert, Award } from 'lucide-react';
+import { Search, Loader2, Sparkles, RotateCcw, BarChart3, ShieldAlert, Award, Radio, PlaySquare, ExternalLink } from 'lucide-react';
 import ErrorBanner from '@/components/ErrorBanner';
+import type { CompetitorVideoSummary } from '@/lib/youtubeLiveIntel';
 
 type TopicIdea = {
   title: string;
@@ -15,7 +16,11 @@ type ResearchData = {
   volume: 'High' | 'Medium' | 'Low';
   competition: 'High' | 'Medium' | 'Low';
   ideas: TopicIdea[];
+  liveSuggestions?: string[];
+  competitors?: CompetitorVideoSummary[];
 };
+
+const SAFE_VIDEO_ID = /^[\w-]{11}$/;
 
 type ResearchState =
   | { status: 'idle' }
@@ -180,6 +185,90 @@ export default function TopicResearcherPageClient() {
                 </span>
               </div>
             </div>
+
+            {/* Real YouTube Autocomplete Searches */}
+            {data.liveSuggestions && data.liveSuggestions.length > 0 && (
+              <div className="glass-card rounded-2xl p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="font-display font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <Radio className="w-4 h-4 text-emerald-500" />
+                    Real YouTube Autocomplete Searches
+                  </h3>
+                  <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full tabular-nums">
+                    {data.liveSuggestions.length} Live Queries
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {data.liveSuggestions.map((query, idx) => (
+                    <button
+                      key={`${query}-${idx}`}
+                      type="button"
+                      onClick={() => copy(query, `live-${idx}`)}
+                      title="Click to copy search query"
+                      className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 text-xs font-medium text-emerald-900 dark:text-emerald-200 transition-colors cursor-pointer"
+                    >
+                      {copiedStates[`live-${idx}`] ? 'Copied' : query}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Currently Ranking Videos on YouTube */}
+            {data.competitors && data.competitors.length > 0 && (
+              <div className="glass-card rounded-2xl p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="font-display font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                    <PlaySquare className="w-4 h-4 text-red-600 dark:text-red-400" />
+                    Currently Ranking Videos on YouTube
+                  </h3>
+                  <span className="text-xs font-mono font-medium text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full tabular-nums">
+                    Top {data.competitors.length} Results
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {data.competitors.map((video) => {
+                    const href = SAFE_VIDEO_ID.test(video.videoId)
+                      ? `https://www.youtube.com/watch?v=${video.videoId}`
+                      : null;
+                    return (
+                      <div
+                        key={video.videoId}
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 rounded-xl p-4 hover:border-red-500/30 transition-colors space-y-2"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          {href ? (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 hover:text-red-600 dark:hover:text-red-400 transition-colors leading-snug inline-flex items-start gap-1"
+                            >
+                              <span>{video.title}</span>
+                              <ExternalLink className="w-3 h-3 shrink-0 mt-1 opacity-60" />
+                            </a>
+                          ) : (
+                            <p className="font-display font-semibold text-sm text-slate-900 dark:text-slate-100 leading-snug">
+                              {video.title}
+                            </p>
+                          )}
+                          <span className="text-[11px] font-mono font-semibold text-slate-600 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md shrink-0 tabular-nums">
+                            {video.charLength} chars
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                          <span className="font-medium text-slate-700 dark:text-zinc-300 truncate max-w-[180px]">
+                            {video.channel}
+                          </span>
+                          {video.viewCountText && <span className="tabular-nums">{video.viewCountText}</span>}
+                          {video.publishedText && <span>{video.publishedText}</span>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Trending Video Topics */}
             <div className="glass-card rounded-2xl p-6 md:p-8 mt-6">

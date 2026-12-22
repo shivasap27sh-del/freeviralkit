@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Free AI YouTube SEO tool. Generate viral titles, descriptions, hashtags, tags, and script hooks instantly.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0f172a',
-    theme_color: '#8b5cf6',
+    background_color: '#09090b',
+    theme_color: '#dc2626',
     icons: [
       {
         src: '/icon-192.png',

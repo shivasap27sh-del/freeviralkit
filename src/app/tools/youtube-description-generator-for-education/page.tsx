@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import DescriptionGeneratorClient from '@/components/tools/DescriptionGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -203,7 +205,7 @@ export default function EducationDescriptionLandingPage() {
         <section className="mt-16 space-y-12 mb-12">
           <div className="glass-card rounded-2xl p-6 md:p-8">
             <h2 className="font-display text-2xl font-bold mb-6">
-              The Anatomy of a High-Ranking Educational YouTube Description in 2024
+              The Anatomy of a High-Ranking Educational YouTube Description
             </h2>
             <div className="prose prose-slate max-w-none space-y-6 text-slate-700 dark:text-slate-300">
               <p>
@@ -277,7 +279,7 @@ export default function EducationDescriptionLandingPage() {
                   <div>
                     <h3 className="font-semibold text-slate-900 dark:text-slate-50">{item.step}</h3>
                     <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">{item.description}</p>
-                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-2 italic bg-slate-50 dark:bg-slate-950 rounded-lg p-3 border border-slate-200 dark:border-slate-700">
+                    <p className="text-slate-500 dark:text-slate-400 text-xs mt-2 italic bg-white dark:bg-[#121216] rounded-lg p-3 border border-slate-200 dark:border-white/[0.08]">
                       {item.example}
                     </p>
                   </div>
@@ -293,7 +295,7 @@ export default function EducationDescriptionLandingPage() {
           </h2>
           <div className="space-y-4">
             {exampleDescriptions.map((desc) => (
-              <div key={desc.type} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
+              <div key={desc.type} className="p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08]">
                 <span className="text-xs font-semibold text-red-600 dark:text-red-400">{desc.type}</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm mt-2">{desc.preview}</p>
               </div>
@@ -338,7 +340,7 @@ export default function EducationDescriptionLandingPage() {
           <div className="mt-6">
             <Link
               href="/youtube-description-generator"
-              className="btn-primary inline-flex rounded-xl px-5 py-3 font-semibold"
+              className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-5 py-3 font-semibold"
             >
               Open Description Generator
             </Link>
@@ -366,21 +368,21 @@ export default function EducationDescriptionLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate click-worthy titles for gameplay, walkthroughs, and gaming challenges.</p>
             </Link>
             <Link
               href="/tools/youtube-title-generator-for-vlogs"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Vlogs</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
             </Link>
             <Link
               href="/youtube-description-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Description Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate complete, SEO-optimized descriptions for any YouTube video topic.</p>
@@ -413,6 +415,8 @@ export default function EducationDescriptionLandingPage() {
             </Link>
           </div>
         </section>
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-description-generator-for-education" />
       </main>
     </>
   );

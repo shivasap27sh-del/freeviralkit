@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TagsGeneratorClient from '@/components/tools/TagsGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -259,7 +261,7 @@ export default function GamingTagsLandingPage() {
               {cat.examples.map((example) => (
                 <li key={example} className="flex items-start gap-2">
                   <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 dark:bg-red-400 shrink-0" />
-                  <span className="text-sm font-mono bg-slate-50 dark:bg-slate-950 px-2 py-1 rounded">{example}</span>
+                  <span className="text-sm font-mono bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08] px-2 py-1 rounded">{example}</span>
                 </li>
               ))}
             </ul>
@@ -303,7 +305,7 @@ export default function GamingTagsLandingPage() {
           <div className="mt-6">
             <Link
               href="/youtube-tags-generator"
-              className="btn-primary inline-flex rounded-xl px-5 py-3 font-semibold"
+              className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-5 py-3 font-semibold"
             >
               Open Full Tags Generator
             </Link>
@@ -331,21 +333,21 @@ export default function GamingTagsLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create click-worthy titles for gameplay walkthroughs, challenges, and reviews.</p>
             </Link>
             <Link
               href="/youtube-tags-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Tags Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate optimized tags for any YouTube niche - not just gaming.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate trending hashtags for your gaming videos to maximize reach.</p>
@@ -378,6 +380,8 @@ export default function GamingTagsLandingPage() {
             </Link>
           </div>
         </section>
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-tags-generator-for-gaming" />
       </main>
     </>
   );

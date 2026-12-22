@@ -26,9 +26,9 @@ import ErrorBanner from '@/components/ErrorBanner';
 
 const TECH_MODES = [
   { id: 'agents', label: 'Autonomous AI Agents', prompt: 'I Built an Autonomous AI Agent in 10 Minutes (No Code)', overlay: 'AUTONOMOUS AI' },
-  { id: 'benchmark', label: 'Model Benchmark Gauntlet', prompt: 'Cursor AI vs Windsurf vs Claude 3.7: The Brutal Benchmark', overlay: 'CLAUDE VS CURSOR' },
+  { id: 'benchmark', label: 'Model Benchmark Gauntlet', prompt: 'Cursor AI vs Windsurf vs Frontier Coding Models: The Brutal Benchmark', overlay: 'MODEL SHOWDOWN' },
   { id: 'solodev', label: '10-Minute Code Build', prompt: 'How 1 Solo Developer Built a $20k/mo App in 48 Hours with AI', overlay: 'BUILT IN 48H' },
-  { id: 'freetools', label: 'Top 7 Free AI Tools 2026', prompt: 'The 7 Free AI Tools You Should Actually Be Using in 2026', overlay: 'TOP 7 FREE' },
+  { id: 'freetools', label: 'Top 7 Free AI Tools', prompt: 'The 7 Free AI Tools You Should Actually Be Using Right Now', overlay: 'TOP 7 FREE' },
 ];
 
 export default function AITechStudioClient() {
@@ -39,8 +39,8 @@ export default function AITechStudioClient() {
     'I Built an Autonomous AI Agent in 10 Minutes (No Code)',
     'Cursor AI vs Windsurf: The Brutal Coding Benchmark Test',
     'How 1 Developer Built a $20k/mo App Using AI in 48 Hours',
-    'The 7 Free AI Tools You Should Actually Be Using in 2026',
-    'Why Agentic AI Changes Software Engineering Forever in 2026',
+    'The 7 Free AI Tools You Should Actually Be Using Right Now',
+    'Why Agentic AI Changes Software Engineering Forever',
   ]);
   const [selectedTitle, setSelectedTitle] = useState(titles[0] || '');
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
@@ -117,7 +117,7 @@ export default function AITechStudioClient() {
               type="text"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g. DeepSeek R1 vs Claude 3.7 coding benchmark test..."
+              placeholder="e.g. Cursor AI vs Windsurf with leading reasoning LLMs..."
               className="w-full px-5 py-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-zinc-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-500/40 focus:border-red-500/60 text-base md:text-lg transition-all shadow-inner"
               maxLength={250}
             />

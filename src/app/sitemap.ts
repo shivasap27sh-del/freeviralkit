@@ -8,6 +8,7 @@ type SitemapEntryDefinition = {
   sourceFiles: readonly string[];
   changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
   priority: number;
+  lastModified?: Date;
 };
 
 const staticEntries = [
@@ -50,12 +51,12 @@ const staticEntries = [
   { path: '/tools/youtube-title-generator-for-travel', sourceFiles: ['src/app/tools/youtube-title-generator-for-travel/page.tsx'], changeFrequency: 'weekly', priority: 0.85 },
   { path: '/tools/youtube-title-generator-for-vlogs', sourceFiles: ['src/app/tools/youtube-title-generator-for-vlogs/page.tsx'], changeFrequency: 'weekly', priority: 0.85 },
 
-  { path: '/about', sourceFiles: ['src/app/about/page.tsx'], changeFrequency: 'yearly', priority: 0.8 },
-  { path: '/contact', sourceFiles: ['src/app/contact/page.tsx'], changeFrequency: 'yearly', priority: 0.4 },
-  { path: '/blog', sourceFiles: ['src/app/blog/page.tsx', 'src/app/blog/data.ts'], changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/privacy-policy', sourceFiles: ['src/app/privacy-policy/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
-  { path: '/terms', sourceFiles: ['src/app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
-  { path: '/disclaimer', sourceFiles: ['src/app/disclaimer/page.tsx'], changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/about', sourceFiles: ['src/app/about/page.tsx', 'src/data/aboutData.ts'], changeFrequency: 'yearly', priority: 0.8 },
+  { path: '/contact', sourceFiles: ['src/app/contact/page.tsx'], changeFrequency: 'yearly', priority: 0.4, lastModified: new Date('2026-10-19T00:00:00.000Z') },
+  { path: '/blog', sourceFiles: ['src/app/blog/page.tsx', 'src/data/blogPosts.ts'], changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/privacy-policy', sourceFiles: ['src/app/privacy-policy/page.tsx'], changeFrequency: 'yearly', priority: 0.3, lastModified: new Date('2026-06-04T00:00:00.000Z') },
+  { path: '/terms', sourceFiles: ['src/app/terms/page.tsx'], changeFrequency: 'yearly', priority: 0.3, lastModified: new Date('2026-06-04T00:00:00.000Z') },
+  { path: '/disclaimer', sourceFiles: ['src/app/disclaimer/page.tsx'], changeFrequency: 'yearly', priority: 0.3, lastModified: new Date('2026-05-01T00:00:00.000Z') },
 ] as const satisfies readonly SitemapEntryDefinition[];
 
 function getLatestSourceDate(sourceFiles: readonly string[], sourceDates: ReadonlyMap<string, Date>): Date {

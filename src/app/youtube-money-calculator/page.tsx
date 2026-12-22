@@ -7,22 +7,24 @@ import { MoneyMasterclassSection } from '@/components/tools/money-calculator/Mon
 import { MoneyFaqSection } from '@/components/tools/money-calculator/MoneyFaqSection';
 import { moneyCalculatorFaqs } from '@/data/moneyCalculatorData';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Free YouTube Money & RPM Calculator (2026 Earnings)',
+  title: 'Free YouTube Money & RPM Revenue Calculator',
   description:
-    'Calculate estimated YouTube channel earnings. Interactive daily views slider, 2026 niche RPM rates, geography multipliers, and sponsorship estimates.',
+    'Estimate daily, monthly, and annual YouTube earnings with an interactive views slider, niche RPM benchmarks, country multipliers, and sponsorship ranges.',
   twitter: {
     card: 'summary_large_image',
-    title: 'Free YouTube Money & RPM Calculator (2026 Earnings)',
+    title: 'Free YouTube Money & RPM Revenue Calculator',
     description:
-      'Calculate estimated YouTube channel earnings. Interactive daily views slider, 2026 niche RPM rates, geography multipliers, and sponsorship estimates.',
+      'Estimate daily, monthly, and annual YouTube earnings with an interactive views slider, niche RPM benchmarks, country multipliers, and sponsorship ranges.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   openGraph: {
-    title: 'YouTube Money & Channel Revenue Calculator (2026)',
+    title: 'YouTube Money & Channel Revenue Calculator',
     description:
       'Estimate your daily, monthly, and annual YouTube AdSense and sponsorship income with real niche RPM benchmarks.',
     url: buildAbsoluteUrl('/youtube-money-calculator'),
@@ -79,14 +81,14 @@ export default function YouTubeMoneyCalculatorPage() {
         <ToolPageHeader
           title="YouTube Money &"
           highlight="RPM Calculator"
-          description="Estimate daily, monthly, and annual creator revenue using 2026 niche RPM rates, country multipliers, and sponsorship ranges."
-          kicker="2026 Creator Revenue Simulator"
+          description="Estimate daily, monthly, and annual creator revenue using current niche RPM rates, country multipliers, and sponsorship ranges."
+          kicker="Creator Revenue Simulator"
         />
 
         {/* 1. Main Client Tool Cockpit */}
         <MoneyCalculatorClient />
 
-        {/* 2. 2026 Niche RPM Benchmark Table */}
+        {/* 2. Niche RPM Benchmark Table */}
         <MoneyNicheBenchmarkTable />
 
         {/* 3. YPP Thresholds & CPM vs RPM Guide */}
@@ -97,6 +99,10 @@ export default function YouTubeMoneyCalculatorPage() {
 
         {/* 5. FAQs Accordion */}
         <MoneyFaqSection />
+
+        {/* 6. Retention Funnels */}
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/youtube-money-calculator" />
       </main>
     </>
   );

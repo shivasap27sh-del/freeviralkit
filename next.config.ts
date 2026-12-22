@@ -45,6 +45,22 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // Permanent 308 redirects consolidate alias slugs, deleted legacy posts, and old paginated blog URLs
+  async redirects() {
+    return [
+      { source: '/blog/do-youtube-tags-still-work', destination: '/blog/best-youtube-tags-for-gaming', permanent: true },
+      { source: '/blog/increase-youtube-ctr', destination: '/blog/youtube-thumbnail-psychology', permanent: true },
+      { source: '/blog/youtube-keyword-research-guide', destination: '/blog/how-to-grow-youtube-channel-from-zero', permanent: true },
+      { source: '/blog/how-to-rank-on-youtube', destination: '/blog/youtube-seo-checklist-2026', permanent: true },
+      { source: '/blog/how-to-add-youtube-chapters', destination: '/blog/youtube-description-optimization', permanent: true },
+      { source: '/blog/freeviralkit-vs-vidiq', destination: '/blog/freeviralkit-vs-vidiq-tubebuddy', permanent: true },
+      { source: '/blog/freeviralkit-vs-tubebuddy', destination: '/blog/freeviralkit-vs-vidiq-tubebuddy', permanent: true },
+      { source: '/blog/freeviralkit-vs-vidiq-vs-tubebuddy', destination: '/blog/freeviralkit-vs-vidiq-tubebuddy', permanent: true },
+      { source: '/blog/freeviralkit-vs-chatgpt', destination: '/blog/freeviralkit-vs-chatgpt-youtube-seo', permanent: true },
+      { source: '/blog/page/:page', destination: '/blog', permanent: true },
+    ];
+  },
+
   // Serve modern image formats for smaller payloads
   images: {
     formats: ['image/avif', 'image/webp'],

@@ -2,45 +2,48 @@
 
 <a href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="200" height="54"></a>
 
-FreeViralKit is a massive, highly-authoritative YouTube SEO educational hub and utility platform built with Next.js 16 and multi-AI inference. It provides **33 completely unique, specialized YouTube growth tools** — each packed with **1,500+ words of deep-dive expert content** designed to pass Google AdSense's strict "Low Value Content" checks.
+FreeViralKit is a high-speed YouTube SEO educational hub and creator utility platform built with Next.js 16.5.1 and multi-AI inference. It provides **34 catalog tools across 35 flagship & niche creator routes** (16 core tools + homepage studio + 18 niche programmatic SEO pages) — each paired with deep-dive educational guides, interactive simulators, and zero paywalls.
 
 ## Key Features
-- **33 Specialized AI Tools:** From gaming channel name generators to A/B test pack creators to real-time movie title generators.
-- **Multi-AI Provider Fallback Pool:** Groq, Google Gemini, Cloudflare Workers AI, OpenRouter, Cerebras, and Together AI with automatic failover and circuit breaker protection.
-- **Multi-Tier Caching:** L1 in-memory + L2 Upstash Redis semantic caching with adaptive TTL for sub-100ms cache hits.
-- **GDPR-Compliant Consent System:** Three-category cookie consent (Essential / Analytics / Advertising) with `ConsentProvider` and `ConsentGatedScripts` gating GA4 behind user approval.
-- **Content Safety Filter:** Server-side AI output moderation (`content-safety.ts`) ensuring AdSense-compliant, family-friendly responses.
-- **Premium Hybrid Visuals:** High-quality images across the site combining custom 3D abstract illustrations and curated Unsplash photography.
-- **Lightning Fast Next.js Generation:** All 82 routes are statically generated (SSG) for instant load times and perfect Core Web Vitals.
-- **15 Masterclass Blog Posts:** Synced to Neon PostgreSQL with paginated blog system.
+- **34+ Specialized Creator Tools:** From 3-way A/B test pack generators and real-time movie/trend generators to zero-API 4K thumbnail extractors and RPM revenue calculators.
+- **4-Provider AI Fallback Pool:** Groq (multi-key 650ms hedged racing), Cloudflare Workers AI (5-model cascade), Google Gemini (`gemini-3.6-flash`), and OpenRouter (multi-key + 7-model free cascade).
+- **Live Context Grounding:** Tavily Search API (primary) → Wikipedia REST/Search → DuckDuckGo Instant Answer for real-time news, movies, and trending topics.
+- **Multi-Tier Semantic Caching:** L1 in-memory LRU + L2 Upstash Redis distributed cache with adaptive TTL and single-flight thundering-herd protection.
+- **Broadcast Studio Editorial UI:** Geist Sans & Geist Mono typography, obsidian glass dark/light theme, `HomeYouTubePreview` mobile/desktop feed simulator, `CreatorPipelineBar`, and live 500-char / 60-char Studio gauges.
+- **GDPR & AdSense Compliance Shield:** Three-category consent (`ConsentProvider` + `ConsentGatedScripts` gating GA4), server-side `content-safety.ts` moderation, null-rendering unconfigured `AdSense.tsx` units, and `not-found.tsx` AdSense request pausing (`pauseAdRequests = 1`).
+- **94+ Masterclass Blog Posts:** Neon PostgreSQL (`posts` table) seamlessly merged with 94 static fallback guides (`src/data/blogPosts.ts`), `SLUG_ALIASES`, visual HTML scorecard charts, and local `.webp` media.
+- **AI & Search Discovery:** Built-in `public/llms.txt`, Git-backed `source-history.ts` sitemap dates, and `/api/indexnow` Bing IndexNow endpoint across 45 App Router `page.tsx` routes (135+ rendered URLs).
 
 ## Local Development
 
 1. Setup environment variables:
    Create a `.env.local` file in the project root:
    ```bash
+   # AI Provider Pool (configure one or more; Groq supports multi-key hedging)
    GROQ_API_KEY=your_api_key_here
+   GROQ_API_KEY_2=optional_secondary_key
+   CLOUDFLARE_ACCOUNT_ID=your_cf_account_id
+   CLOUDFLARE_API_TOKEN=your_cf_api_token
    GEMINI_API_KEY=your_api_key_here
-   NVIDIA_API_KEY=your_api_key_here
-   CEREBRAS_API_KEY=your_api_key_here
-   TOGETHER_API_KEY=your_api_key_here
+   OPENROUTER_API_KEY=your_openrouter_key
 
+   # Live Web Search Context (Optional primary for Real-Time Generator)
+   TAVILY_API_KEY=your_tavily_key
+
+   # Distributed Cache, Rate Limiting & Blog Database
    UPSTASH_REDIS_REST_URL=your_upstash_url
    UPSTASH_REDIS_REST_TOKEN=your_upstash_token
    DATABASE_URL=your_neon_postgresql_url
 
+   # Site Config, SEO, Analytics & AdSense
    NEXT_PUBLIC_SITE_URL=https://freeviralkit.com
    NEXT_PUBLIC_TWITTER_HANDLE=@freeviralkit
    NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=your-google-verification-token
+   INDEXNOW_SECRET=your_indexnow_secret
    NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 
    NEXT_PUBLIC_ADSENSE_PUB_ID=ca-pub-xxxxxxxxxxxxxxxx
    NEXT_PUBLIC_ADSENSE_ACCOUNT_ID=pub-xxxxxxxxxxxxxxxx
-
-   # Optional: AdSense ad slot IDs (numbers only)
-   NEXT_PUBLIC_AD_SLOT_HOME_MID=
-   NEXT_PUBLIC_AD_SLOT_TITLE_BOTTOM=
-   # ... add other specific ad slots
    ```
 
 2. Install dependencies:
@@ -72,11 +75,13 @@ FreeViralKit is a massive, highly-authoritative YouTube SEO educational hub and 
 
 ## All Tool Pages
 
-**Core Flagship Tools (15):**
-- `/` (Full SEO Optimizer)
+**Core Flagship Tools (17 routes including `/`):**
+- `/` (All-in-One YouTube SEO Optimizer + Live Feed Preview)
 - `/youtube-ab-test-generator`
-- `/youtube-title-generator`
 - `/youtube-realtime-title-generator`
+- `/youtube-thumbnail-downloader`
+- `/youtube-money-calculator`
+- `/youtube-title-generator`
 - `/youtube-description-generator`
 - `/youtube-hashtag-generator`
 - `/youtube-tags-generator`
@@ -109,18 +114,17 @@ FreeViralKit is a massive, highly-authoritative YouTube SEO educational hub and 
 - `/tools/youtube-tags-generator-for-gaming`
 - `/tools/youtube-channel-name-generator-for-gaming`
 
-**Content & Legal Pages:**
+**Content, Legal & API Endpoints:**
 - `/about`
-- `/blog` (15 masterclass posts, paginated)
+- `/blog` (94+ masterclass posts, paginated at `/blog/page/[page]`)
 - `/tools` (tools directory)
 - `/creator-gear`
 - `/contact`
-- `/privacy-policy`
-- `/terms`
-- `/disclaimer`
+- `/privacy-policy`, `/terms`, `/disclaimer`
+- `/llms.txt`, `/ads.txt`, `/api/download-thumbnail`, `/api/indexnow`
 
 ## Production Notes
 
-- The ad UI renders reserved placeholders until valid AdSense pub ID and numeric ad slots are configured.
-- For optimal AdSense revenue, it is recommended to use **Google Auto Ads** to let Google automatically place high-converting ad units.
-- GA4 scripts are gated behind the GDPR consent system. AdSense auto-ads load unconditionally for Google reviewer verification.
+- `AdUnit`, `InContentAd`, and `BannerAd` return `null` until valid AdSense publisher/slot IDs and `advertising` consent are present (avoiding empty ad boxes).
+- `src/app/not-found.tsx` disables AdSense requests (`window.adsbygoogle.pauseAdRequests = 1`) and outputs `noindex` metadata for AdSense Value Inventory compliance.
+- GA4 scripts are gated behind the GDPR consent system (`ConsentGatedScripts.tsx`). AdSense auto-ads load in `layout.tsx` `<head>` for Google site verification.

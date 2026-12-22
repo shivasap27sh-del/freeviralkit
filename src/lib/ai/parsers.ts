@@ -19,7 +19,7 @@ export function safeParseJsonArray(text: unknown): string[] {
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed
           .map(String)
-          .map((s) => s.replace(/```[a-z]*/gi, '').replace(/```/g, '').trim())
+          .map((s) => s.replace(/```(?:json|text|md|markdown|txt)?/gi, '').trim())
           .filter((val) => val.length > 0 && !val.startsWith('{') && !val.startsWith('}'));
       }
     } catch {
@@ -69,7 +69,8 @@ export function safeParseChannelNames(text: string): ChannelNamesResult {
   const fallback: ChannelNamesResult = { catchy: [], seo: [], brandable: [], shorts: [] };
   if (!text) return fallback;
 
-  const clean = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+  // Keep fences intact during extraction; slicing JSON delimiters ignores outer markdown fences.
+  const clean = text.trim();
 
   const firstBrace = clean.indexOf('{');
   const lastBrace = clean.lastIndexOf('}');
@@ -125,7 +126,8 @@ export interface ShortsIdea {
 
 export function safeParseShortsIdeas(text: string): ShortsIdea[] {
   if (!text) return [];
-  const clean = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+  // Keep fences intact during extraction; slicing JSON delimiters ignores outer markdown fences.
+  const clean = text.trim();
 
   const firstBracket = clean.indexOf('[');
   const lastBracket = clean.lastIndexOf(']');
@@ -145,7 +147,8 @@ export function safeParseShortsIdeas(text: string): ShortsIdea[] {
 
 export function safeParseJsonObject<T = unknown>(text: string): T | null {
   if (!text) return null;
-  const clean = text.replace(/```json/gi, '').replace(/```/g, '').trim();
+  // Keep fences intact during extraction; slicing JSON delimiters ignores outer markdown fences.
+  const clean = text.trim();
 
   const firstBrace = clean.indexOf('{');
   const lastBrace = clean.lastIndexOf('}');

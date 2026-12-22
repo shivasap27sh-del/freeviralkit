@@ -10,17 +10,18 @@ import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI YouTube Tag Generator - 20+ Tags',
-    description: 'Generate 20+ relevant, SEO-optimized YouTube tags instantly with our free AI tag generator. Copy-paste ready for YouTube Studio.',
+    title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
+    description:
+      'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Free YouTube Tag Generator: 20+ SEO Tags',
+  title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
   description:
-    'Generate 20+ relevant, SEO-optimized YouTube tags instantly. Copy-paste ready under the 500-character YouTube Studio limit.',
+    'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
   openGraph: {
-    title: 'Free YouTube Tag Generator: Get 20+ SEO Tags Instantly',
+    title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
     description:
-      'Generate 20-25 highly relevant, SEO-optimized YouTube tags instantly. The best free YouTube tag generator tuned for YouTube Studio.',
+      'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
     url: buildAbsoluteUrl('/youtube-tags-generator'),
     type: 'website',
     images: [
@@ -108,6 +109,16 @@ const softwareJsonLd = {
   },
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+    { '@type': 'ListItem', position: 3, name: 'YouTube Tags Generator', item: buildAbsoluteUrl('/youtube-tags-generator') },
+  ],
+};
+
 interface PageProps {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
@@ -126,6 +137,10 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

@@ -59,20 +59,19 @@ export default function DisclaimerPage() {
       </h1>
       
       <div className="prose-custom space-y-6 text-slate-700 dark:text-slate-300">
-        <p><strong>Last Updated: May 2026</strong></p>
+        <p><strong>Last Updated: December 22, 2026</strong></p>
 
         <h2 className="font-display text-2xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">1. General Information</h2>
         <p>
           The information provided by FreeViralKit ("we," "us," or "our") on <Link href="/" className="text-red-600 dark:text-red-400 hover:underline">https://freeviralkit.com</Link> (the "Site") 
-          and our mobile application is for general informational and educational purposes only. All information on the Site and our mobile 
-          application is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the 
+          is for general informational and educational purposes only. All information on the Site is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the 
           accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.
         </p>
 
         <h2 className="font-display text-2xl font-bold mt-8 mb-4 text-slate-900 dark:text-white">2. Earnings and Results Disclaimer</h2>
         <p>
           FreeViralKit provides tools, guides, and educational content related to YouTube growth, SEO, and channel optimization. 
-          We **do not** guarantee that you will achieve specific results, gain a specific number of subscribers, or earn any specific 
+          We <strong>do not</strong> guarantee that you will achieve specific results, gain a specific number of subscribers, or earn any specific 
           amount of money using our tools or advice. 
         </p>
         <p>

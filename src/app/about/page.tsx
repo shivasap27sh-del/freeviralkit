@@ -8,7 +8,7 @@ import { AboutFaqSection } from '@/components/about/AboutFaqSection';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
-  title: 'About FreeViralKit - Our Mission',
+  title: 'About Us & Mission',
   description:
     'FreeViralKit is built by Shiva Srivastava, a CS engineer from India. Our mission: make pro YouTube SEO tools free for every creator.',
   twitter: {

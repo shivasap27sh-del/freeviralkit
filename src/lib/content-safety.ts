@@ -10,13 +10,13 @@ const BLOCKED_PATTERNS: { category: string; patterns: RegExp[] }[] = [
   {
     category: 'explicit_content',
     patterns: [
-      /\b(porn|pornograph|xxx|hentai|onlyfans\s+leak|nude|naked\s+video|sex\s+tape)\b/i,
+      /\b(porn|pornograph\w*|xxx|hentai|onlyfans\s+leak|nude|naked\s+video|sex\s+tape)\b/i,
     ],
   },
   {
     category: 'hate_speech',
     patterns: [
-      /\b(kill\s+all|death\s+to\s+all|ethnic\s+cleansing|white\s+supremac|nazi|holocaust\s+denial)\b/i,
+      /\b(kill\s+all|death\s+to\s+all|ethnic\s+cleansing|white\s+supremac\w*|nazi|holocaust\s+denial)\b/i,
     ],
   },
   {

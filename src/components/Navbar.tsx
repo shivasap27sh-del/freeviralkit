@@ -59,7 +59,7 @@ const toolsMegaMenu: Record<string, MegaMenuGroup> = {
     tools: [
       { href: '/youtube-thumbnail-downloader', label: 'Thumbnail Downloader', desc: '4K Ultra HD & hidden tag extractor', icon: ImageIcon },
       { href: '/youtube-money-calculator', label: 'Money / RPM Calculator', desc: 'Real 2026 niche revenue simulator', icon: DollarSign },
-      { href: '/youtube-ab-test-generator', label: '3-Way A/B Test Pack', desc: 'YouTube Studio test & compare variants', icon: Wand2, badge: 'PRO' },
+      { href: '/youtube-ab-test-generator', label: '3-Way A/B Test Pack', desc: 'YouTube Studio test & compare variants', icon: Wand2, badge: '3-WAY' },
       { href: '/youtube-realtime-title-generator', label: 'Real-Time Movie & Live AI', desc: 'Verified live facts & cast data', icon: Clapperboard, badge: 'LIVE' },
       { href: '/youtube-title-generator', label: 'Title Generator', desc: '10 high-CTR title formulas', icon: Wand2 },
       { href: '/youtube-tags-generator', label: 'Tags Generator', desc: 'Under 500 characters limit', icon: Tag },
@@ -119,6 +119,18 @@ export default function Navbar() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!toolsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+        setToolsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [toolsOpen]);
+
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
@@ -146,7 +158,7 @@ export default function Navbar() {
             return (
               <div
                 key={link.href}
-                className="relative"
+                className="relative h-16 flex items-center"
                 onMouseEnter={() => {
                   if (link.label === 'Tools') {
                     hoverTimeoutRef.current = setTimeout(() => setToolsOpen(true), 120);
@@ -158,10 +170,23 @@ export default function Navbar() {
                     setToolsOpen(false);
                   }
                 }}
+                onFocus={() => {
+                  if (link.label === 'Tools') setToolsOpen(true);
+                }}
+                onBlur={(e) => {
+                  if (link.label === 'Tools' && !e.currentTarget.contains(e.relatedTarget)) {
+                    setToolsOpen(false);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (link.label === 'Tools' && e.key === 'Escape') setToolsOpen(false);
+                }}
               >
                 <Link
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
+                  aria-expanded={link.label === 'Tools' ? toolsOpen : undefined}
+                  aria-haspopup={link.label === 'Tools' ? 'true' : undefined}
                   className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-1 active:scale-[0.97] ${
                     isActive
                       ? 'text-slate-950 dark:text-white bg-slate-100 dark:bg-white/[0.08]'
@@ -184,7 +209,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.99 }}
                         transition={{ type: 'spring', bounce: 0, duration: 0.22 }}
-                        className="absolute top-full -left-48 pt-2.5 w-[840px] z-50 pointer-events-auto"
+                        className="fixed top-16 left-1/2 -translate-x-1/2 pt-1.5 w-[min(840px,calc(100vw-2rem))] z-50 pointer-events-auto"
                       >
                         <div className="bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] rounded-2xl shadow-2xl dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_48px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col max-h-[82vh]">
                           <div className="p-6 grid grid-cols-3 gap-6 overflow-y-auto">
@@ -205,7 +230,7 @@ export default function Navbar() {
                                           key={t.href}
                                           href={t.href}
                                           onClick={() => setToolsOpen(false)}
-                                          className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] active:scale-[0.98] transition-all flex items-start gap-3 group/item border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08]"
+                                          className="p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] active:scale-[0.98] transition-[color,background-color,border-color,transform] flex items-start gap-3 group/item border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08]"
                                         >
                                           <div className="p-2 rounded-lg bg-slate-100 dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 group-hover/item:text-red-600 dark:group-hover/item:text-red-400 group-hover/item:bg-red-500/10 transition-colors shrink-0 mt-0.5 border border-slate-200/70 dark:border-white/[0.06]">
                                             <ToolIcon className="w-3.5 h-3.5" />
@@ -216,13 +241,13 @@ export default function Navbar() {
                                                 {t.label}
                                               </span>
                                               {t.badge && (
-                                                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 shrink-0">
+                                                <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 shrink-0">
                                                   {t.badge}
                                                 </span>
                                               )}
                                             </div>
                                             {t.desc && (
-                                              <p className="text-[11px] text-slate-600 dark:text-zinc-400 line-clamp-1 mt-0.5">
+                                              <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-1 mt-0.5">
                                                 {t.desc}
                                               </p>
                                             )}
@@ -261,7 +286,7 @@ export default function Navbar() {
             href="https://www.producthunt.com/products/freeviralkit?utm_source=badge-follow&utm_medium=badge&utm_campaign=badge-freeviralkit"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 hover:opacity-90 active:scale-[0.97] transition-all inline-flex items-center shrink-0"
+            className="ml-3 hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] inline-flex items-center shrink-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -270,13 +295,13 @@ export default function Navbar() {
               width="86"
               height="32"
               loading="lazy"
-              className="w-[86px] h-[32px]"
+              className="h-8 w-auto"
             />
           </a>
 
           <button
             onClick={toggleTheme}
-            className="ml-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-all text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-white flex items-center justify-center cursor-pointer"
+            className="ml-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-[background-color,color,transform] text-slate-600 hover:text-slate-950 dark:text-zinc-300 dark:hover:text-white flex items-center justify-center cursor-pointer"
             aria-label="Toggle Theme"
           >
             {!mounted ? (
@@ -293,7 +318,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1.5 md:hidden">
           <button
             onClick={toggleTheme}
-            className="p-2.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-all text-slate-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer"
+            className="p-2.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-[background-color,color,transform] text-slate-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer"
             aria-label="Toggle Theme"
           >
             {!mounted ? (
@@ -305,7 +330,7 @@ export default function Navbar() {
             )}
           </button>
           <button
-            className="p-2.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-all text-slate-700 dark:text-zinc-200 flex items-center justify-center cursor-pointer"
+            className="p-2.5 min-h-[44px] min-w-[44px] rounded-lg hover:bg-slate-100 dark:hover:bg-white/[0.08] active:scale-[0.94] transition-[background-color,color,transform] text-slate-700 dark:text-zinc-200 flex items-center justify-center cursor-pointer"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
@@ -383,7 +408,7 @@ export default function Navbar() {
                                           <span>{tool.label}</span>
                                         </div>
                                         {tool.badge && (
-                                          <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+                                          <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
                                             {tool.badge}
                                           </span>
                                         )}

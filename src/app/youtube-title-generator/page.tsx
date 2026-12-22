@@ -12,17 +12,18 @@ export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR 
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI YouTube Title Generator',
-    description: 'Generate 10 viral, SEO-optimized YouTube titles instantly with our free AI title generator. Boost CTR and rank higher - no signup required.',
+    title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
+    description:
+      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Free AI YouTube Title Generator',
+  title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
   description:
-    'Generate 10 viral, SEO-optimized YouTube titles instantly with our free AI title generator. Boost CTR and rank higher - no signup required.',
+    'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
   openGraph: {
-    title: 'Free YouTube Title Generator - AI Viral Titles',
+    title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
     description:
-      'Generate 10 viral, SEO-optimized YouTube titles instantly. Boost CTR, rank higher, and grow your channel - no signup required.',
+      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
     url: buildAbsoluteUrl('/youtube-title-generator'),
     type: 'website',
     images: [
@@ -116,6 +117,16 @@ const softwareJsonLd = {
   },
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+    { '@type': 'ListItem', position: 3, name: 'YouTube Title Generator', item: buildAbsoluteUrl('/youtube-title-generator') },
+  ],
+};
+
 interface PageProps {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
@@ -134,6 +145,10 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

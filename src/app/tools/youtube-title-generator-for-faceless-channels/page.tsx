@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const metadata: Metadata = {
   robots: {
@@ -12,20 +14,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Faceless Channels | FreeViralKit',
-    description: 'Free AI YouTube title generator for faceless automation channels. Create high-RPM titles for business, true crime, tech, and documentary essays.',
+    title: 'YouTube Title Generator for Faceless Channels',
+    description:
+      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Faceless Channels - High RPM Titles',
+  title: 'YouTube Title Generator for Faceless Channels',
   description:
-    'Free AI YouTube title generator for faceless channels. Create click-worthy documentary titles for business exposés, true crime mysteries, and tech video essays.',
+    'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-faceless-channels'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Faceless Channels | FreeViralKit',
+    title: 'YouTube Title Generator for Faceless Channels',
     description:
-      'Generate high-CTR, high-RPM YouTube titles for faceless automation channels and documentary creators. 100% free AI tool.',
+      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-faceless-channels'),
     images: [
@@ -74,7 +77,7 @@ const examplesByCategory = [
       'Why Taiwan’s Microchips are More Dangerous Than Oil',
       'How Nvidia Quietly Built a $3 Trillion AI Monopoly',
       'The Terrifying Truth About the Global Deep-Sea Cable Grid',
-      'Why China is Desperately Hoarding Gold in 2026',
+      'Why China is Quietly Hoarding Gold Right Now',
     ],
   },
   {
@@ -194,6 +197,16 @@ export default function FacelessTitleGeneratorPage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+      { '@type': 'ListItem', position: 3, name: 'Faceless Channel Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-faceless-channels') },
+    ],
+  };
+
   return (
     <>
       <script
@@ -203,6 +216,10 @@ export default function FacelessTitleGeneratorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
@@ -277,7 +294,7 @@ export default function FacelessTitleGeneratorPage() {
         {/* Best Practice Tips */}
         <section className="mb-16">
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            The 6 Rules for Faceless YouTube Automation in 2026
+            The 6 Rules for Faceless YouTube Automation
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {tips.map((tip, idx) => (
@@ -314,6 +331,10 @@ export default function FacelessTitleGeneratorPage() {
             ))}
           </div>
         </section>
+
+        {/* Funnels */}
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-title-generator-for-faceless-channels" />
 
         {/* Bottom CTA */}
         <section className="bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">

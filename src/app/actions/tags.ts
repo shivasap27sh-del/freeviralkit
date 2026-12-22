@@ -1,17 +1,58 @@
 'use server';
 
-import { executeAIGeneration, safeParseJsonArray } from './core';
+import { executeAIGeneration, safeParseJsonArray, sanitizeInput } from './core';
+import { enforceTagBudget, fetchYouTubeAutocomplete } from '@/lib/youtubeLiveIntel';
+
+export type TagsSource = 'live-youtube' | 'ai-fallback';
+
+export interface GenerateTagsResult {
+  success: boolean;
+  tags?: string[];
+  liveTags?: string[];
+  semanticTags?: string[];
+  source?: TagsSource;
+  error?: string;
+}
+
+const MAX_LIVE_TAGS_IN_BUDGET = 10;
 
 export async function generateTagsOnly(
   topic: string,
   excludeTags: string[] = [],
   niche?: string,
   webContext?: string
-) {
+): Promise<GenerateTagsResult> {
+  // Validate before hitting external YouTube suggest endpoint so unsafe/empty input fails fast
+  let cleanTopic: string;
+  try {
+    cleanTopic = sanitizeInput(topic, 250);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Invalid topic.';
+    return {
+      success: false,
+      source: 'ai-fallback',
+      error: message.startsWith('CONTENT_SAFETY:')
+        ? 'Your topic contains terms that violate content safety policies. Please try a different query.'
+        : message,
+    };
+  }
+
+  const excludedSet = new Set(excludeTags.map((t) => t.trim().toLowerCase()).filter(Boolean));
+  const rawLiveSuggestions = await fetchYouTubeAutocomplete(cleanTopic);
+  const candidateLiveTags = rawLiveSuggestions
+    .filter((tag) => !excludedSet.has(tag))
+    .slice(0, MAX_LIVE_TAGS_IN_BUDGET);
+
+  const liveContext =
+    rawLiveSuggestions.length > 0
+      ? `Real YouTube Search Autocomplete Queries:\n- ${rawLiveSuggestions.join('\n- ')}`
+      : '';
+  const combinedWebContext = [webContext?.trim(), liveContext].filter(Boolean).join('\n\n') || undefined;
+
   const result = await executeAIGeneration({
-    topic,
-    excludeItems: excludeTags,
-    overrideWebContext: webContext,
+    topic: cleanTopic,
+    excludeItems: [...excludeTags, ...candidateLiveTags],
+    overrideWebContext: combinedWebContext,
     systemPrompt: (context) => `<role>
 You are an expert YouTube metadata engineer who specializes in search optimization and suggested-video algorithm placement.
 You understand how YouTube's search neural network connects exact user queries, voice searches, and related ecosystem tags.
@@ -19,27 +60,27 @@ You understand how YouTube's search neural network connects exact user queries, 
 
 <context>
 ${niche ? `Niche Focus: "${niche}". Use genuine insider keywords and search phrases specific to ${niche}.` : 'General YouTube Audience.'}
-${(webContext ?? context) ? `Current Trending Context:\n${webContext ?? context}` : ''}
+${context ? `Current Trending & Live Search Context:\n${context}` : ''}
 </context>`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate 16-20 high-performing YouTube search tags for: "${topic}"
+    userPrompt: (_context, excludes) => `<instruction>
+Generate 14-18 complementary high-performing YouTube search tags for: "${cleanTopic}"
 </instruction>
 
 <tag_structure>
 Follow this 4-tier discovery structure:
-1. Tags 1-5 (EXACT SEARCH PHRASES): The highest-volume exact search terms people type for this video.
-2. Tags 6-10 (VOICE & QUESTION SEARCHES): Question queries matching voice search ("how to...", "why is...", "is it worth it...").
-3. Tags 11-15 (ADJACENT SUGGESTED TAGS): Broader category tags that place this video next to top competitor videos in the "Up Next" sidebar.
-4. Tags 16-20 (LONG-TAIL & MISSPELLINGS): Ultra-specific multi-word phrases and common keyword misspellings.
+1. Exact search phrases not already covered by the live autocomplete seed list.
+2. Voice & question searches ("how to...", "why is...", "is it worth it...").
+3. Adjacent suggested tags that place this video next to top competitor videos in the "Up Next" sidebar.
+4. Long-tail ultra-specific multi-word phrases and natural variations.
 </tag_structure>
 
 <strict_rules>
-- TOTAL CHARACTER LIMIT: The total length of ALL tags combined (including commas and spaces) MUST BE UNDER 480 CHARACTERS. (YouTube has a strict 500-character ceiling).
+- Keep tags concise and high-signal so the combined package fits under 485 characters (YouTube's hard ceiling is 500).
 - All lowercase. No # hashtag symbols.
 - BANNED FILLER: Never include useless spam tags like "viral", "trending", "fyp", "best video", "youtube".
 - Only include "shorts" if the topic specifically targets short-form content.
-${excludes.length > 0 ? `- DO NOT repeat any of these previously generated tags: ${JSON.stringify(excludes)}` : ''}
+${excludes.length > 0 ? `- DO NOT repeat any of these existing tags: ${JSON.stringify(excludes)}` : ''}
 </strict_rules>
 
 <output_format>
@@ -51,7 +92,23 @@ Return ONLY a valid JSON array of strings.
     parseResponse: safeParseJsonArray,
   });
 
-  return result.success && result.data
-    ? { success: true, tags: result.data }
-    : { success: false, error: result.error || 'Failed to generate tags.' };
+  if (!result.success || !result.data) {
+    return {
+      success: false,
+      tags: [],
+      liveTags: [],
+      semanticTags: [],
+      source: 'ai-fallback',
+      error: result.error || 'Failed to generate tags.',
+    };
+  }
+
+  const budgeted = enforceTagBudget(candidateLiveTags, result.data, 485);
+  return {
+    success: true,
+    tags: budgeted.allTags,
+    liveTags: budgeted.liveTags,
+    semanticTags: budgeted.semanticTags,
+    source: budgeted.liveTags.length > 0 ? 'live-youtube' : 'ai-fallback',
+  };
 }

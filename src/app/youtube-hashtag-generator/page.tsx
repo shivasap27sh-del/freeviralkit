@@ -10,17 +10,18 @@ import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI YouTube Hashtag Generator',
-    description: 'Generate trending YouTube hashtags instantly with our free AI hashtag generator. Get 15+ niche-specific hashtags ranked by traffic potential.',
+    title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
+    description:
+      'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Free AI YouTube Hashtag Generator',
+  title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
   description:
-    'Generate trending YouTube hashtags instantly with our free AI hashtag generator. Get 15+ niche-specific hashtags ranked by traffic potential.',
+    'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
   openGraph: {
-    title: 'Free YouTube Hashtag Generator - Trending Tags',
+    title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
     description:
-      'Generate trending YouTube hashtags instantly. Get 15+ niche-specific hashtags ranked by traffic potential - completely free.',
+      'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
     url: buildAbsoluteUrl('/youtube-hashtag-generator'),
     type: 'website',
     images: [
@@ -114,6 +115,16 @@ const softwareJsonLd = {
   },
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+    { '@type': 'ListItem', position: 3, name: 'YouTube Hashtag Generator', item: buildAbsoluteUrl('/youtube-hashtag-generator') },
+  ],
+};
+
 interface PageProps {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
@@ -133,6 +144,10 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
         <ToolPageHeader
@@ -148,7 +163,7 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
         <section className="mt-16 space-y-12">
           <div>
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-6 text-slate-900 dark:text-white">
-              Understanding YouTube Hashtags and Why They Matter in 2026
+              Understanding YouTube Hashtags and Why They Matter Today
             </h2>
             <div className="text-slate-600 dark:text-slate-400 leading-relaxed space-y-6 text-lg">
               <p>

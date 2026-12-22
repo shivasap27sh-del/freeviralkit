@@ -62,10 +62,10 @@ export function getSourceLastModifiedDates(sourceFiles: readonly string[]): Read
 
   const missingSourceFiles = normalizedFiles.filter((sourceFile) => !sourceDates.has(sourceFile));
   if (missingSourceFiles.length > 0) {
-    // Fallback to current date for newly created uncommitted files during local builds
-    const now = new Date();
+    // Use a stable baseline date on shallow CI clones so untouched URLs don't churn <lastmod> on every deploy
+    const fallbackDate = new Date('2026-12-08T00:00:00.000Z');
     for (const file of missingSourceFiles) {
-      sourceDates.set(file, now);
+      sourceDates.set(file, fallbackDate);
     }
   }
 

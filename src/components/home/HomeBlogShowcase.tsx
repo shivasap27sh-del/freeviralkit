@@ -1,10 +1,37 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getPublishedPosts } from '@/app/blog/data';
+import { getPublishedPosts, type BlogPost } from '@/app/blog/data';
+
+// Curate pillar guides across distinct topics on the homepage instead of repeating only the newest 5 uploads.
+const PILLAR_SLUGS = [
+  'youtube-packaging-truncation-benchmark-study-2027',
+  'best-youtube-tags-for-gaming',
+  'youtube-shorts-algorithm-explained-2026',
+  'youtube-shorts-vs-longform-rpm-benchmark-2027',
+  'how-to-write-youtube-titles-that-get-clicks',
+] as const;
+
+function pickShowcasePosts(allPosts: BlogPost[]): BlogPost[] {
+  const bySlug = new Map(allPosts.map((post) => [post.slug, post]));
+  const curated = PILLAR_SLUGS.map((slug) => bySlug.get(slug)).filter((p): p is BlogPost => Boolean(p));
+  if (curated.length >= 5) return curated.slice(0, 5);
+
+  const used = new Set(curated.map((p) => p.slug));
+  const seenCats = new Set(curated.map((p) => p.category));
+  for (const post of allPosts) {
+    if (curated.length >= 5) break;
+    if (!used.has(post.slug) && !seenCats.has(post.category)) {
+      curated.push(post);
+      used.add(post.slug);
+      seenCats.add(post.category);
+    }
+  }
+  return curated;
+}
 
 export async function HomeBlogShowcase() {
   const allPosts = await getPublishedPosts();
-  const [leadPost, ...restPosts] = allPosts.slice(0, 5);
+  const [leadPost, ...restPosts] = pickShowcasePosts(allPosts);
 
   return (
     <section className="space-y-8 border-t border-slate-200 dark:border-white/[0.08] pt-12">
@@ -14,24 +41,24 @@ export async function HomeBlogShowcase() {
             YouTube Growth Guides
           </h2>
           <p className="text-slate-600 dark:text-zinc-400 text-sm md:text-base mt-1 max-w-[60ch]">
-            Field guides on algorithm discovery, retention pacing, and YouTube SEO workflows.
+            Original packaging benchmarks, algorithm breakdowns, and monetization playbooks across {allPosts.length} field guides.
           </p>
         </div>
         <Link
           href="/blog"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 dark:text-red-400 hover:underline transition-colors group self-start sm:self-auto py-1"
         >
-          <span>Read all guides</span>
+          <span>Browse all {allPosts.length} guides</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>
 
-      {/* Editorial Lead + List Split (Breaks uniform 3-card row clones) */}
+      {/* Editorial Lead + List Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {leadPost && (
           <Link
             href={`/blog/${leadPost.slug}`}
-            className="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-white/[0.08] hover:border-red-500/40 transition-all duration-200 group flex flex-col justify-between"
+            className="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-7 border border-slate-200 dark:border-white/[0.08] hover:border-red-500/40 transition-colors group flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs font-mono">
@@ -48,9 +75,9 @@ export async function HomeBlogShowcase() {
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/[0.06] flex items-center justify-between text-xs font-mono font-medium text-slate-600 dark:text-zinc-400">
-              <span>Featured Study</span>
+              <span>Featured Benchmark</span>
               <span className="flex items-center gap-1 text-red-600 dark:text-red-400 group-hover:translate-x-0.5 transition-transform">
-                Read guide <ArrowRight className="w-3.5 h-3.5" />
+                Read study <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
           </Link>
@@ -76,7 +103,7 @@ export async function HomeBlogShowcase() {
                   {post.description}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0 hidden sm:block" />
+              <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-red-600 dark:group-hover:text-red-400 group-hover:translate-x-0.5 transition-transform shrink-0 hidden sm:block" />
             </Link>
           ))}
         </div>

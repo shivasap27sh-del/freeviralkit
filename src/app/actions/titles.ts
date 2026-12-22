@@ -12,6 +12,7 @@ interface NicheStrategy {
 
 function getNicheStrategy(niche?: string): NicheStrategy {
   const lowerNiche = (niche || '').toLowerCase();
+  const currentYear = new Date().getFullYear();
 
   // 1. BESPOKE STRATEGY: Anime & Manga
   if (lowerNiche.includes('anime') || lowerNiche.includes('manga')) {
@@ -21,7 +22,7 @@ function getNicheStrategy(niche?: string): NicheStrategy {
       archetypes: [
         `POWER SCALING & VS BATTLES (2 titles): "Could Gojo Defeat Sukuna Without 10 Shadows?", "Top 5 Characters Who Break Anime Logic"`,
         `MANGA LORE & "WHAT THE ANIME CUT" (2 titles): "The Dark One Piece Secret Episode 1120 Left Out", "Why Mappa Changed This Scene in Season 2"`,
-        `SEASONAL TIER LISTS & HOT TAKES (2 titles): "Ranking Every Winter 2026 Anime (Peak vs Trash)", "The 1 Overrated Anime Everyone is Hyping"`,
+        `SEASONAL TIER LISTS & HOT TAKES (2 titles): "Ranking Every Winter ${currentYear} Anime (Peak vs Trash)", "The 1 Overrated Anime Everyone is Hyping"`,
         `HIDDEN FORESHADOWING (2 titles): "The Attack on Titan Clue We All Missed for 10 Years", "Luffy's Real Dream Finally Confirmed by Oda"`,
         `CHARACTER PSYCHOLOGY (2 titles): "The Tragic Philosophy of Eren Yeager", "Why [Character] is the Best Written Villain in Anime"`
       ],
@@ -33,7 +34,7 @@ function getNicheStrategy(niche?: string): NicheStrategy {
       examples: [
         `Luffy's Gear 5 Explained: What the Anime Changed #OnePiece`,
         `Could Sukuna Beat Gojo in a Fair Fight? (Full Analysis)`,
-        `Ranking Every Winter 2026 Anime (Peak vs Trash) #Anime2026`
+        `Ranking Every Winter ${currentYear} Anime (Peak vs Trash) #Anime${currentYear}`
       ]
     };
   }
@@ -106,10 +107,10 @@ function getNicheStrategy(niche?: string): NicheStrategy {
       role: `You are an elite Wealth Strategist and Financial Media Director (in the style of Graham Stephan, Andrei Jikh, Ali Abdaal, and Meet Kevin). You know macroeconomic cycles, compounding math, asymmetrical risk/reward, and high-RPM YouTube finance audience psychology.`,
       framework: `Personal finance titles must lead with real dollar figures, asymmetrical math, wealth traps, or economic shifts to maximize ultra-high RPM ($15-$50+) advertiser placement.`,
       archetypes: [
-        `ASYMMETRICAL WEALTH & COMPOUNDING (2 titles): "How to Invest $1,000 in 2026 (The Compound Interest Math)", "The $10,000/mo Dividend Portfolio Blueprint"`,
+        `ASYMMETRICAL WEALTH & COMPOUNDING (2 titles): "How to Invest $1,000 in ${currentYear} (The Compound Interest Math)", "The $10,000/mo Dividend Portfolio Blueprint"`,
         `WEALTH TRAPS & MIDDLE-CLASS PENALTIES (2 titles): "The 5 Money Traps Keeping You Broke (Stop Buying These)", "Why Most People Go Broke Trying to Look Rich"`,
-        `MARKET CYCLES & ECONOMIC SHIFTS (2 titles): "What the 2026 Fed Rate Cut Means for Your Money", "The Real Estate Market is Shifting: What to Buy Now"`,
-        `PASSIVE INCOME & CASH FLOW SYSTEMS (2 titles): "7 Realistic Passive Income Streams to Build in 2026", "How I Built a $5,000/Month Cash Flow Engine"`,
+        `MARKET CYCLES & ECONOMIC SHIFTS (2 titles): "What the ${currentYear} Fed Rate Cut Means for Your Money", "The Real Estate Market is Shifting: What to Buy Now"`,
+        `PASSIVE INCOME & CASH FLOW SYSTEMS (2 titles): "7 Realistic Passive Income Streams to Build in ${currentYear}", "How I Built a $5,000/Month Cash Flow Engine"`,
         `BEHAVIORAL PSYCHOLOGY & HIGH-CONVICTION (2 titles): "The Psychology of Money: Habits That Build Real Wealth", "Why High Earners Still Live Paycheck to Paycheck"`
       ],
       rules: [
@@ -118,8 +119,8 @@ function getNicheStrategy(niche?: string): NicheStrategy {
         `Front-load high-commercial intent keywords: "Invest", "Passive Income", "Dividend", "Wealth", "Money".`
       ],
       examples: [
-        `How to Invest $1,000 in 2026 (Step-by-Step Blueprint) #Finance`,
-        `The 5 Money Traps Keeping the Middle Class Broke in 2026`,
+        `How to Invest $1,000 in ${currentYear} (Step-by-Step Blueprint) #Finance`,
+        `The 5 Money Traps Keeping the Middle Class Broke in ${currentYear}`,
         `How I Built a $10,000/Month Dividend Portfolio (The Math)`
       ]
     };
@@ -139,20 +140,20 @@ function getNicheStrategy(niche?: string): NicheStrategy {
       framework: `AI & Tech titles must emphasize concrete tool capability, speed benchmarks, autonomous workflows, or developer productivity shifts.`,
       archetypes: [
         `AUTONOMOUS AGENTS & WORKFLOWS (2 titles): "I Built an Autonomous AI Agent in 10 Minutes (No Code)", "How AI Agents Are Replacing Traditional SaaS Tools"`,
-        `ZERO-FLUFF BENCHMARK REVIEWS (2 titles): "OpenAI o3 vs DeepSeek R1 vs Claude 3.7: The Brutal Truth", "The Best Free AI Tools for Creators in 2026"`,
+        `ZERO-FLUFF BENCHMARK REVIEWS (2 titles): "Cursor AI vs Windsurf: Which Frontier Coding LLM Wins?", "The Best Free AI Tools for Creators in ${currentYear}"`,
         `PRODUCTIVITY & LEVERAGE BREAKTHROUGHS (2 titles): "How 1 Developer Built a $20k/mo App Using AI in 48 Hours", "The 5 AI Automation Workflows Every Solo Creator Needs"`,
         `CODING & DEV REVOLUTIONS (2 titles): "Why Cursor AI Changed Software Engineering Forever", "How to Build Full-Stack Web Apps with Agentic AI"`,
-        `FUTURE IMPACT & REALISTIC PROJECTIONS (2 titles): "The AI Shift That Will Kill Boring Work by 2027", "How to Future-Proof Your Tech Career Against AI"`
+        `FUTURE IMPACT & REALISTIC PROJECTIONS (2 titles): "The AI Shift That Will Kill Boring Work by ${currentYear + 1}", "How to Future-Proof Your Tech Career Against AI"`
       ],
       rules: [
-        `Mention the specific tool name or breakthrough model (e.g. Claude 3.7, DeepSeek, Cursor, OpenAI, Agentic AI) in the title.`,
+        `Mention the specific tool name or category (e.g. top reasoning models, frontier coding LLMs, Cursor AI, Windsurf, or Agentic AI) in the title.`,
         `Keep pacing punchy, fast, and high-density with zero boring corporate jargon.`,
         `Use active engineering verbs: "Built", "Replaced", "Benchmarked", "Automated", "Tested".`
       ],
       examples: [
         `I Built an Autonomous AI Agent in 10 Minutes (No Code) #AI`,
         `Cursor AI vs Windsurf: The Brutal Coding Benchmark Test`,
-        `The 7 Free AI Tools You Should Actually Be Using in 2026 #Tech`
+        `The 7 Free AI Tools You Should Actually Be Using in ${currentYear} #Tech`
       ]
     };
   }
@@ -175,7 +176,7 @@ function getNicheStrategy(niche?: string): NicheStrategy {
     examples: [
       `I Tested the Most Viral Productivity Hack for 30 Days`,
       `Why 90% of Creators Give Up in Month 1 (And How to Win)`,
-      `How to Build a Fast PC in 2026: Complete Beginner Guide #Tech`
+      `How to Build a Fast PC in ${currentYear}: Complete Beginner Guide #Tech`
     ]
   };
 }

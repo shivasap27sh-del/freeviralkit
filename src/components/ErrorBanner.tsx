@@ -145,7 +145,7 @@ export default function ErrorBanner({ error, onClear, onRetry, retryAfter = 5 }:
                 <h3 className="font-display text-base font-bold text-slate-950 dark:text-white tracking-tight">
                   {info.title}
                 </h3>
-                <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md border ${info.badgeColor}`}>
+                <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-md border ${info.badgeColor}`}>
                   {info.badge}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function ErrorBanner({ error, onClear, onRetry, retryAfter = 5 }:
                 type="button"
                 onClick={onRetry}
                 disabled={countdown !== null && countdown > 0}
-                className={`inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-[0.98] ${
+                className={`inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-xl text-xs font-bold transition-[background-color,border-color,color,transform] cursor-pointer active:scale-[0.98] ${
                   countdown !== null && countdown > 0
                     ? 'bg-slate-200 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-slate-300 dark:border-zinc-700 cursor-not-allowed'
                     : 'btn-primary'
@@ -225,7 +225,7 @@ export default function ErrorBanner({ error, onClear, onRetry, retryAfter = 5 }:
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mt-3 p-3.5 bg-slate-950 rounded-xl border border-red-500/20 text-[11px] font-mono text-red-300 whitespace-pre-wrap break-all leading-relaxed select-all"
+            className="mt-3 p-3.5 bg-slate-950 rounded-xl border border-red-500/20 text-xs font-mono text-red-300 whitespace-pre-wrap break-all leading-relaxed select-all"
           >
             {error}
           </motion.div>

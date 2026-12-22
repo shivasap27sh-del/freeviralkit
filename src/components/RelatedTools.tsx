@@ -2,6 +2,9 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { coreTools, nicheTools } from '@/data/toolsCatalog';
+
+const TOTAL_TOOLS_COUNT = coreTools.length + nicheTools.length;
 
 export interface RelatedToolsProps {
   currentToolPath?: string;
@@ -51,16 +54,16 @@ export default function RelatedTools({ currentToolPath, topic }: RelatedToolsPro
           <Link
             key={tool.href}
             href={getToolHref(tool.href)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200/90 dark:border-zinc-800 text-slate-700 dark:text-slate-300 hover:border-red-500/40 dark:hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-400 bg-white/90 dark:bg-zinc-900/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-spring"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200/90 dark:border-zinc-800 text-slate-700 dark:text-slate-300 hover:border-red-500/40 dark:hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-400 bg-white/90 dark:bg-zinc-900/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-spring"
           >
             {tool.label}
           </Link>
         ))}
         <Link
           href="/tools"
-          className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-2.5 text-sm font-semibold group hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-spring"
+          className="inline-flex items-center gap-2 btn-primary rounded-xl px-6 py-2.5 text-sm font-semibold group hover:-translate-y-0.5 active:translate-y-0 transition-[background-color,border-color,box-shadow,transform] duration-200 ease-spring"
         >
-          <span>View All 17 Tools</span>
+          <span>View All {TOTAL_TOOLS_COUNT} Tools</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>

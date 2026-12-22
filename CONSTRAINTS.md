@@ -6,9 +6,10 @@ This document defines the strict, non-negotiable boundaries, safety rules, and o
 
 ## 🚫 1. Deployment & AdSense Constraints (CRITICAL)
 
-* **Deployment Freeze**: AdSense approval is currently pending. **DO NOT** push to Git remote or deploy to Vercel unless Shiva explicitly requests it.
-* **Environment Synchronization**: When pushing changes in the future, ALWAYS remind Shiva to sync all `.env.local` variables (`QSTASH_*`, `UPSTASH_*`, `DATABASE_URL`, `GROQ_API_KEY`) into the Vercel Dashboard environment settings.
+* **Deployment Approval Gate**: Deployment is allowed (no blanket freeze), **but ALWAYS ask Shiva for explicit confirmation immediately before every Git push or Vercel deploy**.
+* **Environment Synchronization**: When pushing changes in the future, ALWAYS remind Shiva to sync all `.env.local` variables (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `DATABASE_URL`, `GROQ_API_KEY`, `GROQ_API_KEY_2`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `TAVILY_API_KEY`, `INDEXNOW_SECRET`, and `NEXT_PUBLIC_*`) into the Vercel Dashboard environment settings.
 * **Commit Exclusion Rule**: **NEVER** commit `.py` files or unverified backend scripts that could trigger indexing issues or violate Google AdSense policies. Keep all helper/testing scripts strictly inside the `scripts/` folder.
+* **Workspace Root Cleanliness**: Never write unscoped planning or task-tracking files (`task.md`, `plan.md`, `todo.md`) at the workspace root; store active session artifacts in the per-conversation artifact directory (`<appDataDir>/brain/<conversation-id>/`).
 
 ---
 
@@ -48,7 +49,7 @@ This document defines the strict, non-negotiable boundaries, safety rules, and o
 ## 🔐 6. GDPR & Consent Compliance
 
 * **GA4 Consent Gating**: Google Analytics scripts MUST only load when `consent.analytics === true` via `ConsentGatedScripts.tsx`.
-* **AdSense Exception**: AdSense auto-ads script loads unconditionally in `layout.tsx` `<head>` for Google reviewer site ownership verification. This is an intentional exception documented here.
+* **AdSense Exception & 404 Shield**: AdSense auto-ads script loads unconditionally in `layout.tsx` `<head>` for Google reviewer site ownership verification. `AdUnit`, `InContentAd`, and `BannerAd` return `null` when slots are unconfigured or advertising consent is denied (never rendering empty placeholder boxes). `src/app/not-found.tsx` MUST keep `window.adsbygoogle.pauseAdRequests = 1` and `noindex` metadata to satisfy Google's "Valuable Inventory" policy.
 * **Cookie Storage**: Consent state stored in `fvk_consent` cookie (365 days, `SameSite=Lax`) + localStorage for fast client reads.
 * **Banner Behavior**: Cookie banner MUST appear on first visit. Footer MUST include a "Cookie Settings" link to reopen the banner.
 
@@ -57,6 +58,6 @@ This document defines the strict, non-negotiable boundaries, safety rules, and o
 ## ⚡ 7. Multi-AI Provider Rules
 
 * **No Single-Provider Hardcoding**: All AI generation MUST go through `generateWithFallback()` in `src/lib/ai/providers.ts`. Never call a single provider directly from server actions.
-* **Circuit Breaker Protection**: Each provider has an independent circuit breaker. Failed providers are temporarily excluded from the fallback chain.
-* **Timeout Discipline**: Provider timeouts are configured at 3.5s–4.5s. Never increase beyond 5s without explicit justification.
-* **Cache-First**: Always check L1/L2 semantic cache before hitting the AI provider pool.
+* **Provider Order & Resilience**: Active failover order is `Groq` (dual-key 650ms hedged racing) → `Cloudflare Workers AI` (5-model cascade) → `Google Gemini` (`gemini-3.6-flash`) → `OpenRouter` (multi-key + 7-model free cascade).
+* **Timeout Discipline**: Provider timeouts in `src/lib/ai/providers/*.ts` are currently configured at `12000ms` (12s) to accommodate multi-model cascades without premature abort. Keep `withTimeout()` bounded and avoid blocking serverless limits.
+* **Cache-First**: Always check L1/L2 semantic cache (`src/lib/ai/cache.ts`) before hitting the AI provider pool.

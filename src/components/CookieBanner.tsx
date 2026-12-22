@@ -18,7 +18,7 @@ export default function CookieBanner() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 p-2 sm:p-3 z-[100] transition-all duration-300 ease-out">
+    <div className="fixed bottom-0 left-0 right-0 p-2 sm:p-3 z-[100] transition-[transform,opacity] duration-300 ease-out">
       <div className="container mx-auto max-w-4xl relative">
         <div className="glass-card bg-white/95 dark:bg-[#121216]/95 backdrop-blur-xl border border-slate-200/80 dark:border-zinc-800 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden p-3 sm:p-4">
           {!showPreferences ? (
@@ -51,7 +51,7 @@ export default function CookieBanner() {
             <div className="flex flex-col gap-6">
               <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Cookie Preferences</h3>
-                <button onClick={() => setShowPreferences(false)} className="text-slate-500 hover:text-slate-700 dark:text-slate-300 text-sm font-medium">Back</button>
+                <button onClick={() => setShowPreferences(false)} className="text-slate-500 hover:text-slate-700 dark:text-slate-300 text-sm font-medium cursor-pointer">Back</button>
               </div>
               
               <div className="space-y-4">
@@ -72,7 +72,7 @@ export default function CookieBanner() {
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
                     <input type="checkbox" className="sr-only peer" checked={prefs.analytics} onChange={(e) => setPrefs(p => ({ ...p, analytics: e.target.checked }))} />
-                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-950 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-red-600"></div>
+                    <div className="w-11 h-6 bg-slate-200 peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white dark:peer-focus-visible:ring-offset-[#121216] rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-transform dark:border-gray-600 peer-checked:bg-red-600"></div>
                   </label>
                 </div>
 
@@ -84,7 +84,7 @@ export default function CookieBanner() {
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0">
                     <input type="checkbox" className="sr-only peer" checked={prefs.advertising} onChange={(e) => setPrefs(p => ({ ...p, advertising: e.target.checked }))} />
-                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-950 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-red-600"></div>
+                    <div className="w-11 h-6 bg-slate-200 peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white dark:peer-focus-visible:ring-offset-[#121216] rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-transform dark:border-gray-600 peer-checked:bg-red-600"></div>
                   </label>
                 </div>
               </div>

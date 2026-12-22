@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { generateTitles } from '@/app/actions/titles';
 import { generateDetails } from '@/app/actions/details';
 import { Loader2, Zap, X, ArrowDown } from 'lucide-react';
@@ -9,6 +9,7 @@ import { HomeTitleList } from './home/HomeTitleList';
 import { HomeDetailsPackage, type DetailsData } from './home/HomeDetailsPackage';
 import { HomeYouTubePreview } from './home/HomeYouTubePreview';
 import { useToast } from '@/components/ToastProvider';
+import { saveCreatorVaultPatch } from '@/lib/creator-vault';
 import CreatorPipelineBar from './CreatorPipelineBar';
 
 export default function HomePageClient() {
@@ -21,6 +22,11 @@ export default function HomePageClient() {
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
   const [error, setError] = useState<string | null>(null);
   const detailsSectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('topic')?.trim();
+    if (param) setTopic(param.slice(0, 200));
+  }, []);
 
   const handleGenerateTitles = async (isRegenerate = false, overrideTopic?: string) => {
     const query = (overrideTopic !== undefined ? overrideTopic : topic).trim();
@@ -36,14 +42,15 @@ export default function HomePageClient() {
     const result = await generateTitles(query, exclude);
     if (result.success && result.titles && result.titles.length > 0) {
       setTitles(result.titles);
-      handleSelectTitle(result.titles[0], false);
+      saveCreatorVaultPatch({ activeTopic: query, selectedTitle: result.titles[0] });
+      handleSelectTitle(result.titles[0], false, query);
     } else {
       setError(result.error || 'Failed to generate titles');
     }
     setIsGeneratingTitles(false);
   };
 
-  const handleSelectTitle = async (title: string, shouldScroll = true) => {
+  const handleSelectTitle = async (title: string, shouldScroll = true, sourceTopic?: string) => {
     setSelectedTitle(title);
     setIsGeneratingDetails(true);
     setError(null);
@@ -62,6 +69,12 @@ export default function HomePageClient() {
     const result = await generateDetails(title);
     if (result.success && result.details) {
       setDetails(result.details);
+      saveCreatorVaultPatch({
+        activeTopic: (sourceTopic ?? topic).trim() || title,
+        selectedTitle: title,
+        tags: result.details.tags,
+        description: result.details.description,
+      });
     } else {
       setError(result.error || 'Failed to generate details');
     }

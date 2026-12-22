@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedPostBySlug, getPostBySlug, getAllSlugs, getRelatedPosts } from '../data';
 import { buildAbsoluteUrl } from '@/lib/site';
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, User } from 'lucide-react';
+import BlogToolLauncher from '@/components/BlogToolLauncher';
 
 export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR background revalidation
 export const dynamicParams = false; // Return a real HTTP 404 for any slug not present in the database
@@ -33,20 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       url: buildAbsoluteUrl(`/blog/${post.slug}`),
       tags: post.tags,
-      images: [
-        {
-          url: `https://og.tailgraph.com/og?fontFamily=Inter&title=${encodeURIComponent(post.title)}&text=${encodeURIComponent(post.description.substring(0, 120) + '...')}&bg=1e293b&titleColor=ffffff&textColor=cbd5e1`,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: [`https://og.tailgraph.com/og?fontFamily=Inter&title=${encodeURIComponent(post.title)}&text=${encodeURIComponent(post.description.substring(0, 120) + '...')}&bg=1e293b&titleColor=ffffff&textColor=cbd5e1`],
     },
     alternates: {
       canonical: buildAbsoluteUrl(`/blog/${post.slug}`),
@@ -443,23 +435,8 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Contextual Action Banner */}
-        <div className="mt-12 rounded-2xl p-8 md:p-10 bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <h3 className="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Put These Insights Into Action
-            </h3>
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-              Generate calibrated titles, tags, and descriptions for your next upload.
-            </p>
-          </div>
-          <Link
-            href="/"
-            className="btn-primary inline-flex items-center gap-2 py-3 px-6 min-h-[44px] rounded-xl font-bold text-sm shrink-0"
-          >
-            Open Free YouTube Studio <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {/* Contextual Blog-to-Tool Conversion Launcher */}
+        <BlogToolLauncher category={post.category} title={post.title} slug={post.slug} />
 
         {/* Related Articles Matrix */}
         <div className="mt-12 space-y-4">

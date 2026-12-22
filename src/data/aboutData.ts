@@ -19,7 +19,7 @@ export const aboutStats = [
   { value: 'Growing', label: 'Creator Community' },
   { value: '100%', label: 'Free: No Signup Required' },
   { value: '<5s', label: 'Generation Speed' },
-  { value: '11+', label: 'SEO Tools in One Place' },
+  { value: '34', label: 'SEO Tools in One Place' },
 ];
 
 export const aboutValues: ValueCardItem[] = [

@@ -22,39 +22,71 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body
-        style={{
-          margin: 0,
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          background: 'linear-gradient(135deg, #090d16 0%, #1e1b4b 100%)',
-          color: '#f8fafc',
-          padding: '1.5rem',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '28rem',
-            width: '100%',
-            textAlign: 'center',
-            background: 'rgba(15, 23, 42, 0.85)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '1.5rem',
-            padding: '3rem 2rem',
-          }}
-        >
+      <head>
+        <style>{`
+          .fvk-ge-body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #09090b;
+            color: #f8fafc;
+            padding: 1.5rem;
+          }
+          .fvk-ge-card {
+            max-width: 28rem;
+            width: 100%;
+            text-align: center;
+            background: #121216;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+          }
+          .fvk-ge-btn {
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 0.75rem;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+          }
+          .fvk-ge-btn:hover { background: #ef4444; }
+          .fvk-ge-btn:active { transform: scale(0.98); }
+          .fvk-ge-btn:focus-visible,
+          .fvk-ge-link:focus-visible {
+            outline: 2px solid #ef4444;
+            outline-offset: 2px;
+          }
+          .fvk-ge-link {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+          }
+          .fvk-ge-digest {
+            margin-top: 2rem;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+          }
+        `}</style>
+      </head>
+      <body className="fvk-ge-body">
+        <div className="fvk-ge-card">
           {/* Error icon */}
           <div
             style={{
-              width: '4rem',
-              height: '4rem',
+              width: '3.5rem',
+              height: '3.5rem',
               borderRadius: '1rem',
-              background: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid rgba(239, 68, 68, 0.2)',
+              background: 'rgba(239, 68, 68, 0.12)',
+              border: '1px solid rgba(239, 68, 68, 0.25)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -82,7 +114,7 @@ export default function GlobalError({
 
           <p
             style={{
-              color: '#94a3b8',
+              color: '#a1a1aa',
               fontSize: '0.875rem',
               lineHeight: 1.6,
               marginBottom: '2rem',
@@ -92,51 +124,16 @@ export default function GlobalError({
           </p>
 
           {/* Retry button */}
-          <button
-            onClick={reset}
-            style={{
-              background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-              color: 'white',
-              border: 'none',
-              padding: '0.75rem 2rem',
-              borderRadius: '0.75rem',
-              fontSize: '0.875rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              marginRight: '0.75rem',
-              transition: 'opacity 0.2s',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
-          >
+          <button type="button" onClick={reset} className="fvk-ge-btn">
             Try Again
           </button>
 
           {/* Home link */}
-          <Link
-            href="/"
-            style={{
-              color: '#94a3b8',
-              fontSize: '0.875rem',
-              textDecoration: 'underline',
-              textUnderlineOffset: '3px',
-            }}
-          >
+          <Link href="/" className="fvk-ge-link">
             Go to Homepage
           </Link>
 
-          {error.digest && (
-            <p
-              style={{
-                marginTop: '2rem',
-                color: '#475569',
-                fontSize: '0.75rem',
-                fontFamily: 'monospace',
-              }}
-            >
-              Error ID: {error.digest}
-            </p>
-          )}
+          {error.digest && <p className="fvk-ge-digest">Error ID: {error.digest}</p>}
         </div>
       </body>
     </html>

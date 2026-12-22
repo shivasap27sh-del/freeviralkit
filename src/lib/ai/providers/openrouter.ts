@@ -27,7 +27,7 @@ const fallbackModels: string[] = [
   'liquid/lfm-2.5-2.6b:free',
   'meta-llama/llama-3.2-3b-instruct:free',
   'mistralai/mistral-7b-instruct:free',
-  'google/gemini-2.0-flash-exp:free',
+  'meta-llama/llama-3.3-70b-instruct:free',
 ];
 
 export const openRouterProvider: AIProvider = {

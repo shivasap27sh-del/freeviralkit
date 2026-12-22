@@ -108,12 +108,12 @@ export const gearCategories: GearCategory[] = [
         rating: '4.8/5',
       },
       {
-        id: 'canon-m50',
-        name: 'Canon EOS M50 Mark II Content Creator Kit',
-        desc: 'Beginner-friendly mirrorless camera featuring Canon\'s legendary Dual Pixel autofocus, beautiful color science, and a fully articulating flip-out screen.',
-        link: 'https://www.amazon.com/s?k=Canon+EOS+M50+Mark+II+Content+Creator+Kit',
+        id: 'canon-r50',
+        name: 'Canon EOS R50 Content Creator Kit',
+        desc: 'Successor to the M50 series on Canon\'s RF mount, featuring Dual Pixel CMOS AF II, uncropped 4K30 oversampled from 6K, and a fully articulating screen.',
+        link: 'https://www.amazon.com/s?k=Canon+EOS+R50+Content+Creator+Kit',
         price: '$$$',
-        tag: 'Classic Pick',
+        tag: 'Beginner Mirrorless Pick',
         rating: '4.7/5',
       },
       {

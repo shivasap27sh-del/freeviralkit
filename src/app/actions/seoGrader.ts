@@ -20,6 +20,7 @@ export async function gradeVideoSEO(title: string, description: string, tags: st
   }
 
   const topicSeed = cleanTitle || (cleanDesc ? cleanDesc.slice(0, 60) : 'YouTube Video SEO');
+  const currentYear = new Date().getFullYear();
 
   const result = await executeAIGeneration({
     topic: topicSeed,
@@ -59,7 +60,7 @@ Return ONLY a valid JSON object matching this schema:
     "Missing timestamp chapters for Google Key Moments."
   ],
   "recommendations": [
-    "Shorten title to: 'How to Build a Fast PC in 2026 (Beginner Guide)'",
+    "Shorten title to: 'How to Build a Fast PC in ${currentYear} (Beginner Guide)'",
     "Add 4-5 chapter timestamps starting with 00:00 Intro."
   ]
 }

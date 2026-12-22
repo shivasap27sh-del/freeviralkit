@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -11,20 +13,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Music',
-    description: 'Free AI YouTube title generator for music channels. Viral titles for covers, beat making, album reviews, and music production.',
+    title: 'YouTube Title Generator for Music, Covers & Beats',
+    description:
+      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Music',
+  title: 'YouTube Title Generator for Music, Covers & Beats',
   description:
-    'Free AI YouTube title generator for music channels. Viral titles for covers, beat making, album reviews, and music production.',
+    'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-music'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Music',
+    title: 'YouTube Title Generator for Music, Covers & Beats',
     description:
-      'Generate music YouTube titles that improve CTR and discoverability. Free AI tool for musicians and music creators.',
+      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-music'),
     images: [
@@ -166,6 +169,14 @@ const pageJsonLd = {
         price: '0',
         priceCurrency: 'USD',
       },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+        { '@type': 'ListItem', position: 3, name: 'Music Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-music') },
+      ],
     },
   ],
 };
@@ -311,7 +322,7 @@ export default function MusicTitleLandingPage() {
           <div className="mt-6">
             <Link
               href="/youtube-title-generator"
-              className="btn-primary inline-flex rounded-xl px-5 py-3 font-semibold"
+              className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-5 py-3 font-semibold"
             >
               Open Full Title Generator
             </Link>
@@ -339,21 +350,21 @@ export default function MusicTitleLandingPage() {
           <div className="space-y-3">
             <Link
               href="/tools/youtube-title-generator-for-gaming"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Gaming</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create click-worthy titles for gameplay walkthroughs, challenges, and reviews.</p>
             </Link>
             <Link
               href="/tools/youtube-title-generator-for-cooking"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">Title Generator for Cooking</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate appetizing titles for recipe tutorials and food content.</p>
             </Link>
             <Link
               href="/youtube-hashtag-generator"
-              className="block p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 transition-all"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
               <span className="font-semibold text-slate-900 dark:text-slate-50">YouTube Hashtag Generator</span>
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate trending hashtags for your music videos to maximize reach and discoverability.</p>
@@ -386,6 +397,8 @@ export default function MusicTitleLandingPage() {
             </Link>
           </div>
         </section>
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-title-generator-for-music" />
       </main>
     </>
   );

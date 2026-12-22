@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Lightbulb,
@@ -10,8 +10,14 @@ import {
   DollarSign,
   Check,
   ArrowRight,
+  X,
   type LucideIcon,
 } from 'lucide-react';
+import {
+  clearCreatorVault,
+  loadCreatorVault,
+  saveCreatorVaultPatch,
+} from '@/lib/creator-vault';
 
 export type PipelineStep =
   | 'ideation'
@@ -188,6 +194,26 @@ export function CreatorPipelineBar({
   topic = '',
   className = '',
 }: CreatorPipelineBarProps) {
+  const [savedTopic, setSavedTopic] = useState('');
+  const trimmedTopic = topic.trim();
+
+  // Hydrate or persist the active project topic client-side to avoid SSR mismatches.
+  useEffect(() => {
+    if (trimmedTopic) {
+      saveCreatorVaultPatch({ activeTopic: trimmedTopic });
+      setSavedTopic(trimmedTopic);
+      return;
+    }
+    setSavedTopic(loadCreatorVault()?.activeTopic ?? '');
+  }, [trimmedTopic]);
+
+  const activeTopic = trimmedTopic || savedTopic;
+
+  const handleClearSavedProject = () => {
+    clearCreatorVault();
+    setSavedTopic('');
+  };
+
   const stepIndex = PIPELINE_STAGES.findIndex((s) => s.id === currentStep);
   const activeIndex = stepIndex >= 0 ? stepIndex : 0;
   const currentStage = PIPELINE_STAGES[activeIndex];
@@ -283,16 +309,33 @@ export function CreatorPipelineBar({
 
       {/* Contextual Next Step Action Buttons */}
       <div className="mt-4 pt-3.5 border-t border-slate-200/70 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 shrink-0">
             Next Step
           </span>
+          {savedTopic && (
+            <span className="inline-flex items-center gap-1.5 max-w-[220px] sm:max-w-[280px] pl-2.5 pr-1 py-1 rounded-full text-[11px] font-medium bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              <span className="truncate" title={savedTopic}>
+                Saved project
+              </span>
+              <button
+                type="button"
+                onClick={handleClearSavedProject}
+                aria-label="Clear saved project"
+                title="Clear saved project"
+                className="p-0.5 rounded-full hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </span>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
           {primaryRec && (
             <Link
-              href={buildToolUrl(primaryRec.slug, topic)}
+              href={buildToolUrl(primaryRec.slug, activeTopic)}
               className="btn-primary rounded-xl px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98] transition-transform"
             >
               <span>{primaryRec.label}</span>
@@ -302,7 +345,7 @@ export function CreatorPipelineBar({
 
           {secondaryRec && (
             <Link
-              href={buildToolUrl(secondaryRec.slug, topic)}
+              href={buildToolUrl(secondaryRec.slug, activeTopic)}
               className="rounded-xl px-4 py-2 sm:px-5 sm:py-2.5 text-sm font-medium border border-slate-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/60 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
             >
               <span>{secondaryRec.label}</span>

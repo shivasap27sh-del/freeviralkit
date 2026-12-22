@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const metadata: Metadata = {
   robots: {
@@ -12,20 +14,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for ASMR Channels | FreeViralKit',
-    description: 'Free AI YouTube title generator for ASMR artists. Generate high-retention titles with sensory trigger tags, sleep keywords, and binaural audio formatting.',
+    title: 'YouTube Title Generator for ASMR & Sleep Triggers',
+    description:
+      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for ASMR Channels - Sensory & Sleep Titles',
+  title: 'YouTube Title Generator for ASMR & Sleep Triggers',
   description:
-    'Free AI YouTube title generator for ASMR creators. Create click-worthy titles for whispering, tapping, cranial nerve exams, and deep sleep triggers.',
+    'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-asmr'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for ASMR Channels | FreeViralKit',
+    title: 'YouTube Title Generator for ASMR & Sleep Triggers',
     description:
-      'Generate soothing, high-CTR ASMR YouTube titles. Free AI tool for ASMRtists, roleplay creators, and relaxation channels.',
+      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-asmr'),
     images: [
@@ -194,6 +197,16 @@ export default function ASMRTitleGeneratorPage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+      { '@type': 'ListItem', position: 3, name: 'ASMR Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-asmr') },
+    ],
+  };
+
   return (
     <>
       <script
@@ -203,6 +216,10 @@ export default function ASMRTitleGeneratorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
@@ -277,7 +294,7 @@ export default function ASMRTitleGeneratorPage() {
         {/* Best Practice Tips */}
         <section className="mb-16">
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">
-            The 6 Pillars of ASMR YouTube SEO in 2026
+            The 6 Pillars of ASMR YouTube SEO
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {tips.map((tip, idx) => (
@@ -314,6 +331,10 @@ export default function ASMRTitleGeneratorPage() {
             ))}
           </div>
         </section>
+
+        {/* Funnels */}
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/tools/youtube-title-generator-for-asmr" />
 
         {/* Bottom CTA */}
         <section className="bg-slate-950 dark:bg-[#121216] text-white border border-slate-800 dark:border-white/[0.1] rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">

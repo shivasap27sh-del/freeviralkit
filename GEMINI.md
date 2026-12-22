@@ -10,6 +10,7 @@
 
 ## 🚀 FreeViralKit Project Rules
 - **Repository Remote:** Commit and push to `https://github.com/shivasap27sh-del/freeviralkit`.
-- **Deployment Freeze:** AdSense approval is pending. Do NOT deploy or push to Git/Vercel without explicit user request. Remind Shiva to sync `.env.local` variables into the Vercel Dashboard whenever deploying.
+- **Deployment Approval Gate:** Deployment is allowed (no blanket freeze), **but ALWAYS ask Shiva for explicit confirmation before every Git push or Vercel deploy**. Remind Shiva to sync `.env.local` variables into the Vercel Dashboard whenever deploying.
 - **YouTube API & UX:** Adhere strictly to `youtube-studio-ux` and `api-rate-limit-resilience` for YouTube quota efficiency and UI character gauges.
-- **Security & Safety:** Validate all Server Actions with Zod schemas, prevent SSRF/XSS, and maintain AdSense compliance.
+- **Security & Safety:** Validate inputs and Server Actions (`src/lib/ai/validation.ts`, `src/lib/content-safety.ts`, and Zod schemas where applicable), prevent SSRF/XSS, and maintain AdSense compliance (including 404 ad-request pausing and consent-gated GA4).
+- **Root Documentation & Graph Sync:** Keep root `.md` architecture/handover docs accurate after major milestones, and run `graphify update .` after code changes.

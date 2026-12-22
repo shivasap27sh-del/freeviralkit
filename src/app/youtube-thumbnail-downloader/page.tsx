@@ -8,6 +8,8 @@ import { ThumbnailMasterclassSection } from '@/components/tools/thumbnail-downlo
 import { ThumbnailFaqSection } from '@/components/tools/thumbnail-downloader/ThumbnailFaqSection';
 import { thumbnailFaqs } from '@/data/thumbnailDownloaderData';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const revalidate = 3600;
 
@@ -101,6 +103,10 @@ export default function YouTubeThumbnailDownloaderPage() {
 
         {/* 6. Structured FAQs Accordion */}
         <ThumbnailFaqSection />
+
+        {/* 7. Retention Funnels */}
+        <LatestBlogPosts />
+        <RelatedTools currentToolPath="/youtube-thumbnail-downloader" />
       </main>
     </>
   );

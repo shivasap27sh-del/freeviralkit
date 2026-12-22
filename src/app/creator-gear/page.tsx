@@ -7,16 +7,16 @@ import { GearFaqSection } from '@/components/gear/GearFaqSection';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
-  title: 'YouTube Creator Gear & Setup Guide (2026)',
+  title: 'YouTube Creator Gear & Setup Guide',
   description: 'Best microphones, cameras, lighting, and software for YouTube creators. Tested gear for vlogging, streaming, and studio setups.',
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Creator Gear & Setup Guide (2026)',
+    title: 'YouTube Creator Gear & Setup Guide',
     description: 'Best microphones, cameras, lighting, and software for YouTube creators. Tested gear for vlogging, streaming, and studio setups.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   openGraph: {
-    title: 'YouTube Creator Gear & Setup Guide (2026)',
+    title: 'YouTube Creator Gear & Setup Guide',
     description: 'Best microphones, cameras, lighting, and software for YouTube creators. Tested gear for vlogging and streaming.',
     url: buildAbsoluteUrl('/creator-gear'),
     type: 'website',

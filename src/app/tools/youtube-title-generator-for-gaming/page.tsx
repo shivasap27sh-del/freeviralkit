@@ -4,6 +4,8 @@ import { buildAbsoluteUrl } from '@/lib/site';
 import TitleGeneratorClient from '@/components/tools/TitleGeneratorClient';
 import NicheHubSwitcher from '@/components/tools/niche/NicheHubSwitcher';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   robots: {
     index: true,
@@ -11,20 +13,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Gaming',
-    description: 'Free AI YouTube title generator for gaming. Create click-worthy titles for walkthroughs, reviews, Minecraft, GTA, and more.',
+    title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
+    description:
+      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Gaming',
+  title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
   description:
-    'Free AI YouTube title generator for gaming. Create click-worthy titles for walkthroughs, reviews, Minecraft, GTA, and more.',
+    'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-gaming'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Gaming',
+    title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
     description:
-      'Generate gaming YouTube titles that improve CTR and discoverability. Free AI tool for gaming creators.',
+      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-gaming'),
     images: [
@@ -167,6 +170,14 @@ const pageJsonLd = {
         priceCurrency: 'USD',
       },
     },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+        { '@type': 'ListItem', position: 3, name: 'Gaming Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-gaming') },
+      ],
+    },
   ],
 };
 export default function GamingTitleLandingPage() {
@@ -275,7 +286,7 @@ export default function GamingTitleLandingPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {tips.map((tip, i) => (
-                <div key={tip.title} className="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800">
+                <div key={tip.title} className="bg-white dark:bg-[#121216] rounded-xl p-5 border border-slate-200 dark:border-white/[0.08]">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50 mb-2">
                     {i + 1}. {tip.title}
                   </h3>
@@ -290,21 +301,21 @@ export default function GamingTitleLandingPage() {
               How Our Gaming Title Generator Works
             </h2>
             <ol className="space-y-4 text-slate-600 dark:text-slate-400 mb-8">
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">1</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Enter your gaming topic</strong>
                   <p className="text-sm">Type in your game name and the specific action, challenge, or tutorial you are uploading.</p>
                 </div>
               </li>
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">2</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">AI generates 10 titles</strong>
                   <p className="text-sm">The engine analyzes current gaming metas to provide high-CTR, dramatic, and searchable titles.</p>
                 </div>
               </li>
-              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950">
+              <li className="flex items-start gap-4 p-4 rounded-xl bg-slate-100/80 dark:bg-[#121216] border border-slate-200/70 dark:border-white/[0.08]">
                 <span className="w-8 h-8 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-sm font-bold text-red-600 dark:text-red-400 shrink-0">3</span>
                 <div>
                   <strong className="text-slate-900 dark:text-slate-50 block mb-1">Copy and use</strong>
@@ -315,7 +326,7 @@ export default function GamingTitleLandingPage() {
             <div className="text-center md:text-left">
               <Link
                 href="/youtube-title-generator"
-                className="btn-primary inline-flex rounded-xl px-6 py-3.5 font-semibold text-lg"
+                className="btn-primary inline-flex items-center min-h-[44px] rounded-xl px-6 py-3.5 font-semibold text-lg"
               >
                 Open Full Title Generator
               </Link>
@@ -328,7 +339,7 @@ export default function GamingTitleLandingPage() {
             </h2>
             <div className="space-y-6">
               {faqs.map((faq) => (
-                <div key={faq.question} className="border-b border-slate-100 dark:border-slate-800 last:border-0 pb-6 last:pb-0">
+                <div key={faq.question} className="border-b border-slate-200 dark:border-white/[0.08] last:border-0 pb-6 last:pb-0">
                   <h3 className="font-semibold text-slate-900 dark:text-slate-50 mb-2 text-lg">{faq.question}</h3>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{faq.answer}</p>
                 </div>
@@ -343,28 +354,28 @@ export default function GamingTitleLandingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/tools/youtube-title-generator-for-vlogs"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Vlogs</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
               </Link>
               <Link
                 href="/tools/youtube-description-generator-for-education"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Description Generator for Education</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Write structured educational descriptions with learning outcomes and CTAs.</p>
               </Link>
               <Link
                 href="/youtube-tags-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">YouTube Tags Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Generate optimized tags for your gaming videos to boost discoverability.</p>
               </Link>
               <Link
                 href="/youtube-shorts-idea-generator"
-                className="block p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 hover:border-red-500/30 hover:shadow-md transition-all"
+                className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
                 <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Shorts Idea Generator</span>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Get viral Shorts ideas for your gaming channel to build a massive audience quickly.</p>
@@ -399,6 +410,8 @@ export default function GamingTitleLandingPage() {
               </Link>
             </div>
           </div>
+          <LatestBlogPosts />
+          <RelatedTools currentToolPath="/tools/youtube-title-generator-for-gaming" />
         </section>
       </main>
     </>

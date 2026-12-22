@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import NicheStudioLayout, { type NicheFramework, type NicheCaseStudy, type NicheFAQ } from '@/components/tools/niche/NicheStudioLayout';
 import AITechStudioClient from '@/components/tools/niche/AITechStudioClient';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const metadata: Metadata = {
   robots: {
@@ -10,20 +11,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for AI Tools & Tech Creators | FreeViralKit',
-    description: 'Free AI YouTube Title Generator for AI agents, developer tools, coding tutorials, and tech reviews. Generate high-CTR titles with live CTR analysis.',
+    title: 'YouTube Title Generator for AI & Tech Channels',
+    description:
+      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for AI Tools & Tech Channels | FreeViralKit',
+  title: 'YouTube Title Generator for AI & Tech Channels',
   description:
-    'Free AI YouTube Title Generator for AI & Tech Creators. Create high-CTR, zero-fluff video titles for LLMs, agentic workflows, Cursor/coding tutorials, and software reviews.',
+    'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-ai-and-tech'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for AI Tools & Tech Channels',
+    title: 'YouTube Title Generator for AI & Tech Channels',
     description:
-      'Engineered for AI researchers, software engineers, and tech reviewers. Generate high-CTR titles designed for modern high-velocity tech audiences.',
+      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-ai-and-tech'),
     images: [
@@ -73,7 +75,7 @@ const aiFrameworks: NicheFramework[] = [
     archetype: 'The Future Career Shift & Reality Check',
     strategy: 'Explores how automated workflows and new model architectures are restructuring software engineering.',
     formula: 'Why [AI Breakthrough] Changes [Industry/Skill] Forever (What to Do)',
-    example: 'Why Agentic AI Changes Software Engineering Forever in 2026',
+    example: 'Why Agentic AI Changes Software Engineering Forever',
     badge: 'High Discussion',
   },
 ];
@@ -100,7 +102,7 @@ const faqs: NicheFAQ[] = [
   {
     question: 'Why are specific tool names critical in AI video titles?',
     answer:
-      'Tech and developer audiences search for specific model names (e.g., "DeepSeek R1", "Claude 3.7", "Cursor AI", "OpenAI o3"). Front-loading the exact model name within the first 3 words dramatically increases search rankings on both YouTube and Google Search.',
+      'Tech and developer audiences search for exact tool and model names (e.g., "frontier coding models", "leading reasoning LLMs", "Cursor AI", "Windsurf"). Front-loading the exact product name within the first 3 words dramatically increases search rankings on both YouTube and Google Search.',
   },
   {
     question: 'How do I avoid AI hype fatigue in my tech titles?',
@@ -148,6 +150,16 @@ export default function AITitleGeneratorPage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+      { '@type': 'ListItem', position: 3, name: 'AI & Tech Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-ai-and-tech') },
+    ],
+  };
+
   return (
     <>
       <script
@@ -158,9 +170,13 @@ export default function AITitleGeneratorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <NicheStudioLayout
-        badgeText="AI & Tech Creator Studio (2026 Trend)"
+        badgeText="AI & Tech Creator Studio"
         badgeColorClass="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20"
         titlePrefix="YouTube Title Generator for"
         titleHighlight="AI & Tech Channels"
@@ -174,6 +190,7 @@ export default function AITitleGeneratorPage() {
         caseStudiesTitle="Case Studies: How Elite Tech Creators Package Videos"
         caseStudies={caseStudies}
         faqs={faqs}
+        afterRelatedTools={<LatestBlogPosts />}
       />
     </>
   );

@@ -201,15 +201,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       </head>
-      <body className="antialiased overflow-x-hidden">
+      <body className="antialiased overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-red-600 focus:text-white focus:rounded-xl focus:shadow-2xl focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white/80"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2.5 focus:bg-red-600 focus:text-white focus:rounded-xl focus:shadow-2xl focus:font-semibold focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
         >
           Skip to main content
         </a>
         <noscript>
-          <div style={{ padding: '2rem', textAlign: 'center', fontFamily: 'sans-serif', background: '#09090b', color: '#f8fafc', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="p-8 text-center font-sans bg-zinc-950 text-slate-50 min-h-screen flex items-center justify-center">
             <div>
               <p className="text-xl font-bold tracking-tight">FreeViralKit</p>
               <p>Please enable JavaScript in your browser to use FreeViralKit&apos;s YouTube SEO tools.</p>

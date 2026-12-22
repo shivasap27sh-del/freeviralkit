@@ -10,17 +10,18 @@ import RelatedTools from '@/components/RelatedTools';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI YouTube Description Generator',
-    description: 'Generate SEO-optimized YouTube descriptions with keyword placement, timestamps, and CTAs instantly. Free AI description generator.',
+    title: 'YouTube Description Generator — Hooks, Chapters & SEO',
+    description:
+      'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Free AI YouTube Description Generator',
+  title: 'YouTube Description Generator — Hooks, Chapters & SEO',
   description:
-    'Generate SEO-optimized YouTube descriptions with keyword placement, timestamps, and CTAs instantly. Free AI description generator.',
+    'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
   openGraph: {
-    title: 'Free YouTube Description Generator - AI SEO Tool',
+    title: 'YouTube Description Generator — Hooks, Chapters & SEO',
     description:
-      'Generate SEO-optimized YouTube descriptions with proper keyword placement, timestamps, and calls-to-action instantly.',
+      'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
     url: buildAbsoluteUrl('/youtube-description-generator'),
     type: 'website',
     images: [
@@ -109,6 +110,16 @@ const softwareJsonLd = {
   },
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+    { '@type': 'ListItem', position: 3, name: 'YouTube Description Generator', item: buildAbsoluteUrl('/youtube-description-generator') },
+  ],
+};
+
 interface PageProps {
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
@@ -127,6 +138,10 @@ export default async function DescriptionGeneratorPage({ searchParams }: PagePro
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

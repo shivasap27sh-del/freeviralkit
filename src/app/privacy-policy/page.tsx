@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
       <main id="main-content" className="container mx-auto px-6 py-16 max-w-4xl min-h-screen">
       <div className="mb-12">
         <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Privacy Policy</h1>
-        <p className="text-slate-500 dark:text-slate-400">Last Updated: June 4, 2026</p>
+        <p className="text-slate-500 dark:text-slate-400">Last Updated: December 22, 2026</p>
       </div>
 
       <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-red-600 hover:prose-a:text-red-700 prose-p:text-slate-600 dark:text-slate-400 dark:prose-p:text-slate-400 leading-loose">
@@ -70,7 +70,7 @@ export default function PrivacyPolicyPage() {
         
         <h3>1.1 Information You Provide to Us</h3>
         <ul>
-          <li><strong>Input Data:</strong> When you use our tools, you enter text prompts, video topics, channel niches, and keywords. We process this input data in real-time through our AI integration (such as Groq or OpenAI APIs) to generate your requested output. We do not permanently store your specific queries associated with any personal identifier.</li>
+          <li><strong>Input Data:</strong> When you use our tools, you enter text prompts, video topics, channel niches, and keywords. We process this input data in real-time through our AI integration (such as Groq, Cloudflare Workers AI, Google Gemini, and OpenRouter) to generate your requested output. We do not permanently store your specific queries associated with any personal identifier.</li>
           <li><strong>Communications:</strong> If you contact us directly via email for support, business inquiries, or feedback, we will collect your name, email address, the contents of your message, and any attachments you provide.</li>
         </ul>
 
@@ -104,7 +104,7 @@ export default function PrivacyPolicyPage() {
           We may share your information with third parties that perform services for us or on our behalf. This is necessary to operate the Site. These providers include:
         </p>
         <ul>
-          <li><strong>AI and API Providers:</strong> We use third-party API providers (such as Groq Inc. or OpenAI) to process your input and generate the AI responses. The text you input is transmitted to these providers for processing. Please refer to their respective privacy policies to understand how they handle data.</li>
+          <li><strong>AI and API Providers:</strong> We use third-party API providers (such as Groq, Cloudflare Workers AI, Google Gemini, and OpenRouter) to process your input and generate the AI responses. The text you input is transmitted to these providers for processing. Please refer to their respective privacy policies to understand how they handle data.</li>
           <li><strong>Hosting and Infrastructure:</strong> Our Site is hosted on platforms like Vercel. These providers may have access to raw server logs and IP addresses as part of providing their infrastructure services.</li>
           <li><strong>Analytics Providers:</strong> We share aggregated, anonymized usage data with analytics partners to help us understand Site traffic and usage.</li>
         </ul>
@@ -192,7 +192,7 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           <strong>Email:</strong> shivasap27sh@gmail.com<br />
-          <strong>Website:</strong> www.freeviralkit.com/contact
+          <strong>Website:</strong> <a href="https://freeviralkit.com/contact">https://freeviralkit.com/contact</a>
         </p>
       </div>
     </main>

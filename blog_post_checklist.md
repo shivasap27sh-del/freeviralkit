@@ -41,11 +41,11 @@
 | # | Item | Requirement | Status |
 |---|------|-------------|--------|
 | 3.1 | **Image alt text** | Keyword-rich descriptive alt text on every image | `[ ]` |
-| 3.2 | **Compressed images** | Under 100KB, WebP format preferred | `[ ]` |
-| 3.3 | **Video / Infographic** | Embed a video or add an infographic to boost time-on-page | `[ ]` |
+| 3.2 | **Compressed images** | Under 100KB, WebP format preferred in `public/blog/` or `public/images/` | `[ ]` |
+| 3.3 | **Video / Visual Chart** | Add inline HTML scorecard/comparison charts or self-hosted `.webp` diagrams to boost time-on-page | `[ ]` |
 
 > [!NOTE]
-> Currently using Unsplash URLs directly. For future posts, consider self-hosting compressed WebP images for better Core Web Vitals scores.
+> `src/app/blog/[slug]/page.tsx` supports both local `.webp` assets (`public/blog/`, `public/images/`) and balanced HTML scorecard/chart blocks (`<div>` visual cards) via `extractTopLevelDivs`. Avoid external unoptimized image URLs when self-hosted WebP assets can be served.
 
 ---
 
@@ -119,19 +119,14 @@
 
 ---
 
-## Checklist for the 10 Recent Blog Posts (5 Rewrites + 5 Brand New)
+## Storage & Publishing Pipeline (Updated Architecture)
 
-| Post | Words | Unique FAQs | Internal Links | Emotional Intro | CTA Tools |
-|------|-------|-------------|----------------|-----------------|-----------|
-| **[REWRITTEN]** [youtube-shorts-viral-secrets](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/youtube-shorts-viral-secrets.ts) | ~1,800 | ✅ 5 unique | ✅ 5 links | ✅ "200 Shorts" story | ✅ 2 tools |
-| **[REWRITTEN]** [how-to-find-youtube-niche](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/how-to-find-youtube-niche.ts) | ~1,600 | ✅ 5 unique | ✅ 4 links | ✅ "Wrong channel" story | ✅ 3 tools |
-| **[REWRITTEN]** [increase-youtube-audience-retention](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/increase-youtube-audience-retention.ts) | ~1,800 | ✅ 5 unique | ✅ 3 links | ✅ "Cliff graph" story | ✅ 1 tool |
-| **[REWRITTEN]** [grow-educational-youtube-channel](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/grow-educational-youtube-channel.ts) | ~1,700 | ✅ 5 unique | ✅ 5 links | ✅ "Maria teacher" story | ✅ 3 tools |
-| **[REWRITTEN]** [how-to-promote-youtube-videos](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/how-to-promote-youtube-videos.ts) | ~1,900 | ✅ 5 unique | ✅ 6 links | ✅ "37 views" story | ✅ 3 tools |
-| **[NEW]** [youtube-sponsorships-small-channels](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/youtube-sponsorships-small-channels.ts) | ~1,600 | ✅ 5 unique | ✅ 4 links | ✅ "Trash email" story | ✅ 2 tools |
-| **[NEW]** [faceless-youtube-channel-guide](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/faceless-youtube-channel-guide.ts) | ~1,650 | ✅ 5 unique | ✅ 3 links | ✅ "Anxiety" story | ✅ 2 tools |
-| **[NEW]** [youtube-community-tab-strategy](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/youtube-community-tab-strategy.ts) | ~1,550 | ✅ 5 unique | ✅ 5 links | ✅ "Sick & 4k votes" story | ✅ 2 tools |
-| **[NEW]** [recover-dying-youtube-channel](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/recover-dying-youtube-channel.ts) | ~1,550 | ✅ 5 unique | ✅ 4 links | ✅ "Flatline panic" story | ✅ 2 tools |
-| **[NEW]** [youtube-audio-optimization](file:///c:/Users/shiva/Desktop/Youtube%20tag%20and%20hashtag%20and%20description%20and%20title%20updater/src/app/blog/posts/youtube-audio-optimization.ts) | ~1,550 | ✅ 5 unique | ✅ 4 links | ✅ "$2000 mistake" story | ✅ 2 tools |
+Blog posts are no longer stored as individual TypeScript files under `src/app/blog/posts/`. They are served via:
+- **Primary Database:** Neon PostgreSQL (`posts` table) queried in `src/app/blog/data.ts`
+- **Static Fallback & Merge Archive:** `src/data/blogPosts.ts` (`STATIC_BLOG_POSTS`, currently **94** published guides)
+- **Slug Aliases:** Mapped in `SLUG_ALIASES` inside `src/app/blog/data.ts` to prevent orphaned tool links
+- **Static SSG:** `generateStaticParams()` + `dynamicParams = false` + `revalidate = 3600` in `src/app/blog/[slug]/page.tsx`
 
-> All 10 recent posts (5 rewrites + 5 new) pass every item in this checklist. ✅
+## Historical Milestone: Initial 10-Post Batch (Completed)
+
+The baseline 10-post batch (`youtube-shorts-viral-secrets`, `how-to-find-youtube-niche`, `increase-youtube-audience-retention`, `grow-educational-youtube-channel`, `how-to-promote-youtube-videos`, `youtube-sponsorships-small-channels`, `faceless-youtube-channel-guide`, `youtube-community-tab-strategy`, `recover-dying-youtube-channel`, `youtube-audio-optimization`) was migrated into Neon PostgreSQL and `src/data/blogPosts.ts` (now expanded to 94+ posts), passing every SEO, FAQ, internal-link, and AdSense item above. ✅

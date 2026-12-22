@@ -39,18 +39,18 @@ Immutable log recording every major technical and architectural decision made fo
 ---
 
 ### 005 - AI Collaboration Guardrail Documentation Protocol
-* **Date**: 2026-08-11
-* **Context**: Adopting the 15-habit system from the *AI Collaboration Field Guide* to guarantee traceabilty, safety, and continuity across AI development sessions.
-* **Decision**: Maintain `ARCHITECTURE.md`, `CONSTRAINTS.md`, `DECISIONS.md`, `HANDOVER.md`, and `task.md` at root.
-* **Rationale**: Prevents session amnesia, enforces strict pre-execution guardrails, and keeps a clear audit trail of all code changes and rationale.
+* **Date**: 2026-08-11 (Updated 2026-12-18)
+* **Context**: Adopting structured engineering protocols to guarantee traceability, safety, and continuity across AI development sessions while enforcing multi-chat workspace isolation.
+* **Decision**: Maintain `ARCHITECTURE.md`, `CONSTRAINTS.md`, `DECISIONS.md`, and `HANDOVER.md` at project root, while keeping active `task.md` / planning artifacts isolated inside each conversation's private artifact directory (older root tracking archived in `.tasks_archive/task.md`).
+* **Rationale**: Prevents session amnesia and cross-chat file collisions while keeping repository roots clean.
 
 ---
 
 ### 006 - Multi-AI Provider Fallback Pool
-* **Date**: 2026-08-15
-* **Context**: Groq API alone had occasional rate-limit errors and downtime windows. Needed zero-downtime AI generation.
-* **Decision**: Build a multi-provider fallback chain (Groq → Gemini → Cloudflare Workers AI → OpenRouter → Cerebras → Together) with per-provider circuit breakers and configurable timeouts.
-* **Rationale**: Eliminates single-provider dependency. Circuit breaker prevents cascading failures. Provider pool is ordered by speed and cost efficiency.
+* **Date**: 2026-08-15 (Updated 2026-12-18)
+* **Context**: Single-provider inference suffered occasional rate-limit errors and latency spikes. Needed zero-downtime AI generation.
+* **Decision**: Build a 4-provider fallback chain in `src/lib/ai/providers.ts`: `Groq` (dual-key 650ms hedged racing across Qwen 3.8 27B & GPT-OSS models) → `Cloudflare Workers AI` (5-model cascade) → `Google Gemini` (`gemini-3.6-flash` REST) → `OpenRouter` (multi-key + 7-model free cascade), each bounded by `12000ms` timeout and post-output `filterAIOutput()`.
+* **Rationale**: Eliminates single-provider dependency, slashes tail latency via hedged Groq requests, and keeps inference costs minimal.
 
 ---
 
@@ -78,11 +78,11 @@ Immutable log recording every major technical and architectural decision made fo
 
 ---
 
-### 010 - Neon PostgreSQL Blog System
-* **Date**: 2026-08-22
-* **Context**: Blog posts were originally defined as static data in code files, making content updates require code deploys.
-* **Decision**: Migrate 15 masterclass blog posts to Neon PostgreSQL database. `src/app/blog/data.ts` queries the database with a static fallback safety layer for build-time SSG.
-* **Rationale**: Decouples content from code. Enables future CMS integration. Pagination handled via `generateStaticParams` with ISR revalidation.
+### 010 - Neon PostgreSQL Blog System + Static Masterclass Archive
+* **Date**: 2026-08-22 (Updated 2026-12-18)
+* **Context**: Needed fast SSG/ISR blog scaling decoupled from code deploys while maintaining zero-DB-failure resiliency and rich visual charts.
+* **Decision**: Combine Neon PostgreSQL (`posts` table) with a 94-post static fallback/merge layer (`src/data/blogPosts.ts`) in `src/app/blog/data.ts`, `SLUG_ALIASES` redirect/resolution mapping, `dynamicParams = false`, and inline HTML scorecard/chart extraction in `src/app/blog/[slug]/page.tsx`.
+* **Rationale**: Guarantees 94+ rich articles render reliably even during DB hiccups, eliminates orphan 404 blog links, and unlocks visual benchmark cards inside articles.
 
 ---
 
@@ -99,3 +99,27 @@ Immutable log recording every major technical and architectural decision made fo
 * **Context**: YouTube Studio's native "Test & Compare" feature lets creators test up to 3 thumbnail/title variants. No free tool existed to generate strategic variant packs.
 * **Decision**: Create `/youtube-ab-test-generator` with `ABTestGeneratorClient.tsx` and `abTest.ts` server action. Generates 3 differentiated packaging variants (Title + Thumbnail Text) using distinct psychological frameworks.
 * **Rationale**: Fills an unserved market gap. Zero-competition SEO keyword. Directly integrates with YouTube Studio's built-in testing workflow.
+
+---
+
+### 013 - Zero-Cost Client Utility Pillars (Thumbnail Downloader & Money/RPM Calculator)
+* **Date**: 2026-09-25
+* **Context**: High-intent creator searches like thumbnail extraction and YouTube RPM estimation attract massive organic traffic with zero LLM API cost.
+* **Decision**: Launch `/youtube-thumbnail-downloader` (`extractTags.ts` + `/api/download-thumbnail`) and `/youtube-money-calculator` (`MoneyCalculatorClient.tsx`) as zero-AI-quota flagship tools.
+* **Rationale**: Increases organic retention, lowers per-session inference cost, and complements AI packaging tools.
+
+---
+
+### 014 - Broadcast Studio Editorial Redesign & Live Preview Simulators
+* **Date**: 2026-12-08
+* **Context**: Needed to eliminate repetitive generic AI SaaS layout patterns and unify the site around tactile creator tooling.
+* **Decision**: Refactor UI (`a718402`, `f9891b6`) under the **Broadcast Studio Editorial** design system (Geist Sans + Geist Mono, obsidian glass cards, asymmetric editorial bento grids, `HomeYouTubePreview`, `MobileFeedSimulator`, `HookTeleprompterModal`, `CreatorPipelineBar`, `CharacterLimitGauge`, and `ToastProvider`).
+* **Rationale**: Prevents banner blindness, establishes authentic studio credibility, and gives creators immediate visual feedback on mobile title truncation and 500-character tag ceilings.
+
+---
+
+### 015 - AdSense Value-Inventory Shield & AI Search Readiness
+* **Date**: 2026-12-05
+* **Context**: Google AdSense rejects sites that serve ad requests on 404 pages, render empty ad boxes, or fail to disclose affiliate links, while AI assistants increasingly cite `llms.txt`.
+* **Decision**: Pause AdSense requests on `src/app/not-found.tsx` (`pauseAdRequests = 1` + `noindex`), return `null` from `AdSense.tsx` components when unconfigured or denied, add disclosures to `/creator-gear`, publish `public/llms.txt`, and wire `/api/indexnow` + Tavily primary context search in `liveSearchContext.ts`.
+* **Rationale**: Protects AdSense standing and makes FreeViralKit discoverable across both traditional search engines and AI crawlers.

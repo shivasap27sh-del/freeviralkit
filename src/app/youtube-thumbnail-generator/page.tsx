@@ -6,19 +6,23 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import RelatedTools from '@/components/RelatedTools';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Free YouTube Thumbnail Text & Concept Generator (High-CTR)',
-    description: 'Free YouTube thumbnail text and concept generator. Generate punchy 2-4 word high-CTR text overlays and visual composition layouts to maximize clicks.',
+    title: 'YouTube Thumbnail Text Generator & CTR Concepts',
+    description:
+      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Free YouTube Thumbnail Text & Concept Generator (High-CTR)',
-  description: 'Free YouTube thumbnail text and concept generator. Generate punchy 2-4 word high-CTR text overlays and visual composition layouts to maximize clicks.',
+  title: 'YouTube Thumbnail Text Generator & CTR Concepts',
+  description:
+    'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
   openGraph: {
-    title: 'Free YouTube Thumbnail Text & Concept Generator (High-CTR)',
-    description: 'Generate 3 high-converting 2-4 word thumbnail text hooks and visual concepts based on psychology and contrast to maximize clicks.',
+    title: 'YouTube Thumbnail Text Generator & CTR Concepts',
+    description:
+      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
     type: 'website',
     url: buildAbsoluteUrl('/youtube-thumbnail-generator'),
     images: [
@@ -92,12 +96,26 @@ const pageJsonLd = {
   })),
 };
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+    { '@type': 'ListItem', position: 3, name: 'Thumbnail Text Generator', item: buildAbsoluteUrl('/youtube-thumbnail-generator') },
+  ],
+};
+
 export default function ThumbnailGeneratorPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
         <ToolPageHeader
@@ -268,10 +286,13 @@ export default function ThumbnailGeneratorPage() {
                 Generate 10 high-CTR title angles that complement your visual hook without duplicating it.
               </p>
             </div>
-            <Link href="/youtube-title-generator" className="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold shrink-0">
+            <Link href="/youtube-title-generator" className="btn-primary rounded-xl px-5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-semibold shrink-0">
               Title Generator
             </Link>
           </div>
+
+          <LatestBlogPosts />
+          <RelatedTools currentToolPath="/youtube-thumbnail-generator" />
         </section>
       </main>
     </>

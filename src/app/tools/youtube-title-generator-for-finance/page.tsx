@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
 import NicheStudioLayout, { type NicheFramework, type NicheCaseStudy, type NicheFAQ } from '@/components/tools/niche/NicheStudioLayout';
 import FinanceStudioClient from '@/components/tools/niche/FinanceStudioClient';
+import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 export const metadata: Metadata = {
   robots: {
@@ -10,20 +11,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Personal Finance | FreeViralKit',
-    description: 'Generate high-RPM, click-worthy YouTube titles for personal finance, investing, crypto, dividend portfolios, and side hustles. 100% free with live CTR grading.',
+    title: 'YouTube Title Generator for Finance & Investing',
+    description:
+      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Personal Finance | FreeViralKit',
+  title: 'YouTube Title Generator for Finance & Investing',
   description:
-    'Free AI YouTube Title Generator for Personal Finance & Wealth. Generate high-CTR, high-RPM titles for investing, real estate, and financial channels.',
+    'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-finance'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Personal Finance | FreeViralKit',
+    title: 'YouTube Title Generator for Finance & Investing',
     description:
-      'Engineered for personal finance, investing, real estate, and passive income creators. Generate high-CTR titles designed for $15-$50+ AdSense RPM.',
+      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-finance'),
     images: [
@@ -52,7 +54,7 @@ const financialFrameworks: NicheFramework[] = [
     archetype: 'The Asymmetrical Compounding Angle',
     strategy: 'Anchors a small, realistic starting dollar amount against an exponential long-term mathematical payoff.',
     formula: 'How to Invest $[Amount] in [Year] (The Step-by-Step Compounding Blueprint)',
-    example: 'How to Invest $1,000 in 2026 (The Compound Interest Math)',
+    example: 'How to Invest $1,000 Today (The Compound Interest Math)',
     badge: '$22 – $48 RPM',
   },
   {
@@ -66,7 +68,7 @@ const financialFrameworks: NicheFramework[] = [
     archetype: 'The Macroeconomic Cycle & Shift',
     strategy: 'Connects central bank policy, interest rates, or market corrections directly to the viewer’s checking and portfolio balance.',
     formula: 'What the [Year] [Economic Event] Really Means for Your Money',
-    example: 'What the 2026 Fed Rate Cut Means for Your Cash & Portfolio',
+    example: 'What the Next Fed Rate Cut Means for Your Cash & Portfolio',
     badge: '$25 – $50+ RPM',
   },
   {
@@ -148,6 +150,16 @@ export default function FinanceTitleGeneratorPage() {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: buildAbsoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: buildAbsoluteUrl('/tools') },
+      { '@type': 'ListItem', position: 3, name: 'Finance Title Generator', item: buildAbsoluteUrl('/tools/youtube-title-generator-for-finance') },
+    ],
+  };
+
   return (
     <>
       <script
@@ -157,6 +169,10 @@ export default function FinanceTitleGeneratorPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <NicheStudioLayout
@@ -174,6 +190,7 @@ export default function FinanceTitleGeneratorPage() {
         caseStudiesTitle="Case Studies: How the Top Finance Channels Package Content"
         caseStudies={caseStudies}
         faqs={faqs}
+        afterRelatedTools={<LatestBlogPosts />}
       />
     </>
   );

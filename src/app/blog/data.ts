@@ -18,7 +18,7 @@ export interface BlogPost {
  * Slug alias lookup map ensuring all tool page links resolve cleanly
  * to their primary canonical database article without any 404 errors.
  */
-const SLUG_ALIASES: Record<string, string> = {
+export const SLUG_ALIASES: Record<string, string> = {
   'do-youtube-tags-still-work': 'best-youtube-tags-for-gaming',
   'increase-youtube-ctr': 'youtube-thumbnail-psychology',
   'youtube-keyword-research-guide': 'how-to-grow-youtube-channel-from-zero',
@@ -87,6 +87,15 @@ function mapRowToBlogPost(row: Record<string, unknown>): BlogPost {
 
 // --- Cached data functions querying Neon PostgreSQL database with resilient static fallbacks ---
 
+const staticPostsBySlug = new Map<string, BlogPost>(STATIC_BLOG_POSTS.map((post) => [post.slug, post]));
+
+// When a bundled static masterclass is expanded beyond the DB row, serve the richer version immediately.
+function pickAuthoritativePost(dbPost: BlogPost): BlogPost {
+  const staticMatch = staticPostsBySlug.get(dbPost.slug);
+  if (!staticMatch) return dbPost;
+  return staticMatch.content.length > dbPost.content.length ? staticMatch : dbPost;
+}
+
 const _getPublishedPosts = async (): Promise<BlogPost[]> => {
   if (!pool) return STATIC_BLOG_POSTS;
   try {
@@ -96,7 +105,7 @@ const _getPublishedPosts = async (): Promise<BlogPost[]> => {
       ORDER BY date DESC 
       LIMIT 1000;
     `);
-    const dbPosts = rows.map(mapRowToBlogPost);
+    const dbPosts = rows.map((row) => pickAuthoritativePost(mapRowToBlogPost(row)));
     if (dbPosts.length === 0) return STATIC_BLOG_POSTS;
     
     // Merge DB posts with any static posts not yet in DB to guarantee maximum rich content
@@ -111,7 +120,7 @@ const _getPublishedPosts = async (): Promise<BlogPost[]> => {
 
 export const getPublishedPosts = unstable_cache(
   _getPublishedPosts,
-  ['blog-published-posts-v14'],
+  ['blog-published-posts-v15'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -126,7 +135,7 @@ const _getPublishedPostBySlug = async (rawSlug: string): Promise<BlogPost | unde
         AND (publish_date IS NULL OR publish_date <= NOW())
         LIMIT 1;
       `, [canonicalSlug, rawSlug]);
-      if (rows.length > 0) return mapRowToBlogPost(rows[0]);
+      if (rows.length > 0) return pickAuthoritativePost(mapRowToBlogPost(rows[0]));
     } catch (error) {
       console.warn('getPublishedPostBySlug DB fallback:', error instanceof Error ? error.message : String(error));
     }
@@ -138,7 +147,7 @@ const _getPublishedPostBySlug = async (rawSlug: string): Promise<BlogPost | unde
 
 export const getPublishedPostBySlug = unstable_cache(
   _getPublishedPostBySlug,
-  ['blog-published-post-by-slug-v14'],
+  ['blog-published-post-by-slug-v15'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -147,7 +156,7 @@ const _getPostBySlug = async (rawSlug: string): Promise<BlogPost | undefined> =>
   if (pool) {
     try {
       const { rows } = await pool.query('SELECT * FROM posts WHERE slug = $1 OR slug = $2 LIMIT 1;', [canonicalSlug, rawSlug]);
-      if (rows.length > 0) return mapRowToBlogPost(rows[0]);
+      if (rows.length > 0) return pickAuthoritativePost(mapRowToBlogPost(rows[0]));
     } catch (error) {
       console.warn('getPostBySlug DB fallback:', error instanceof Error ? error.message : String(error));
     }
@@ -158,51 +167,51 @@ const _getPostBySlug = async (rawSlug: string): Promise<BlogPost | undefined> =>
 
 export const getPostBySlug = unstable_cache(
   _getPostBySlug,
-  ['blog-post-by-slug-v14'],
+  ['blog-post-by-slug-v15'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
 const _getAllSlugs = async (): Promise<string[]> => {
   const staticSlugs = STATIC_BLOG_POSTS.map((p) => p.slug);
-  const aliasSlugs = Object.keys(SLUG_ALIASES);
-  if (!pool) return Array.from(new Set([...staticSlugs, ...aliasSlugs]));
+  const aliasSet = new Set(Object.keys(SLUG_ALIASES));
+  if (!pool) return Array.from(new Set(staticSlugs));
   try {
     const { rows } = await pool.query('SELECT slug FROM posts LIMIT 1000;');
-    const dbSlugs = rows.map((r) => r.slug as string);
-    return Array.from(new Set([...dbSlugs, ...staticSlugs, ...aliasSlugs]));
+    const dbSlugs = rows.map((r) => r.slug as string).filter((s) => !aliasSet.has(s));
+    return Array.from(new Set([...dbSlugs, ...staticSlugs]));
   } catch (error) {
     console.warn('getAllSlugs DB fallback:', error instanceof Error ? error.message : String(error));
-    return Array.from(new Set([...staticSlugs, ...aliasSlugs]));
+    return Array.from(new Set(staticSlugs));
   }
 };
 
 export const getAllSlugs = unstable_cache(
   _getAllSlugs,
-  ['blog-all-slugs-v14'],
+  ['blog-all-slugs-v15'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
 const _getPublishedSlugs = async (): Promise<string[]> => {
   const staticSlugs = STATIC_BLOG_POSTS.map((p) => p.slug);
-  const aliasSlugs = Object.keys(SLUG_ALIASES);
-  if (!pool) return Array.from(new Set([...staticSlugs, ...aliasSlugs]));
+  const aliasSet = new Set(Object.keys(SLUG_ALIASES));
+  if (!pool) return Array.from(new Set(staticSlugs));
   try {
     const { rows } = await pool.query(`
       SELECT slug FROM posts 
       WHERE publish_date IS NULL OR publish_date <= NOW()
       LIMIT 1000;
     `);
-    const dbSlugs = rows.map((r) => r.slug as string);
-    return Array.from(new Set([...dbSlugs, ...staticSlugs, ...aliasSlugs]));
+    const dbSlugs = rows.map((r) => r.slug as string).filter((s) => !aliasSet.has(s));
+    return Array.from(new Set([...dbSlugs, ...staticSlugs]));
   } catch (error) {
     console.warn('getPublishedSlugs DB fallback:', error instanceof Error ? error.message : String(error));
-    return Array.from(new Set([...staticSlugs, ...aliasSlugs]));
+    return Array.from(new Set(staticSlugs));
   }
 };
 
 export const getPublishedSlugs = unstable_cache(
   _getPublishedSlugs,
-  ['blog-published-slugs-v14'],
+  ['blog-published-slugs-v15'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
