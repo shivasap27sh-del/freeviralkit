@@ -28,7 +28,7 @@ const inFlightRequests = new Map<string, Promise<string>>();
 const NOISE_WORDS = new Set([
   'give', 'me', 'can', 'you', 'generate', 'create', 'write', 'make', 'best', 'top',
   'viral', 'ideas', 'idea', 'tips', 'tip', 'for', 'about', 'a', 'an', 'the', 'please',
-  'and', 'or', 'in', 'on', 'with', 'to', 'of', 'how', 'what', 'why', '2024', '2025', '2026'
+  'and', 'or', 'in', 'on', 'with', 'to', 'of', 'how', 'what', 'why', '2024', '2025', '2026', '2027'
 ]);
 
 // Periodic cleanup of expired entries in local memory
@@ -85,9 +85,15 @@ export function generateSemanticCacheKey(
   topic = ''
 ): string {
   const normalizedTopic = normalizeSemanticQuery(topic || userPrompt);
+  // Include normalized userPrompt (minus volatile Variation Seed) so distinct modes/options never collide.
+  const stableUserPrompt = userPrompt
+    .replace(/\[Variation Seed:[^\]]*\]/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
   const hash = crypto
     .createHash('sha256')
-    .update(`${systemPrompt}||${normalizedTopic}`)
+    .update(`${systemPrompt}||${normalizedTopic}||${stableUserPrompt}`)
     .digest('hex')
     .slice(0, 32);
 

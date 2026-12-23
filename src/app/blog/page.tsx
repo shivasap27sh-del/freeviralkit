@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getPublishedPosts, type BlogPost } from './data';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 
 export const revalidate = 3600;
 
@@ -72,7 +73,11 @@ export default async function BlogPage() {
     <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-6xl relative z-10 min-h-screen space-y-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])) }}
       />
 
       <ToolPageHeader

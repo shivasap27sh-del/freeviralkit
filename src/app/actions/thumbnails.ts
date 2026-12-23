@@ -16,8 +16,8 @@ You are a world-class YouTube thumbnail artist and visual CTR psychologist.
 You know that thumbnails are a 16:9 storytelling canvas where clarity, high contrast, and curiosity loops beat cluttered graphics every single time.
 </role>`,
 
-    userPrompt: () => `<instruction>
-Generate 3 high-converting 16:9 thumbnail concepts for the video topic: "${topic}"
+    userPrompt: (_ctx, _excludes, sanitizedTopic) => `<instruction>
+Generate 3 high-converting 16:9 thumbnail concepts for the video topic: "${sanitizedTopic}"
 </instruction>
 
 <concept_framework>
@@ -41,12 +41,15 @@ For each of the 3 concepts, provide:
     "whyItWorks": "Creates immediate urgency and FOMO by signaling an impending risk to the viewer."
   }
 ]
-</example_output>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</example_output>`,
     options: { temperature: 0.75, maxTokens: 800 },
     parseResponse: (text) => {
-      const clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-      const parsed = JSON.parse(clean);
+      const firstBracket = text.indexOf('[');
+      const lastBracket = text.lastIndexOf(']');
+      if (firstBracket === -1 || lastBracket <= firstBracket) {
+        throw new Error('AI returned empty or malformed thumbnail concepts.');
+      }
+      const parsed = JSON.parse(text.slice(firstBracket, lastBracket + 1));
       if (!Array.isArray(parsed) || parsed.length === 0) {
         throw new Error('AI returned empty or malformed thumbnail concepts.');
       }

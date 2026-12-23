@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { aboutStats, aboutFaqs } from '@/data/aboutData';
 import { AboutFounderCard } from '@/components/about/AboutFounderCard';
 import { AboutValuesGrid } from '@/components/about/AboutValuesGrid';
@@ -96,7 +97,11 @@ export default function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-4xl relative z-10 min-h-screen">

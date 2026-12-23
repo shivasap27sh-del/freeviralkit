@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { MoneyCalculatorClient } from '@/components/tools/money-calculator/MoneyCalculatorClient';
 import { MoneyNicheBenchmarkTable } from '@/components/tools/money-calculator/MoneyNicheBenchmarkTable';
 import { MoneyMonetizationGuide } from '@/components/tools/money-calculator/MoneyMonetizationGuide';
@@ -29,6 +30,14 @@ export const metadata: Metadata = {
       'Estimate your daily, monthly, and annual YouTube AdSense and sponsorship income with real niche RPM benchmarks.',
     url: buildAbsoluteUrl('/youtube-money-calculator'),
     type: 'website',
+    images: [
+      {
+        url: buildAbsoluteUrl('/banner.png'),
+        width: 1200,
+        height: 630,
+        alt: 'FreeViralKit YouTube Money & RPM Revenue Calculator',
+      },
+    ],
   },
   alternates: {
     canonical: buildAbsoluteUrl('/youtube-money-calculator'),
@@ -68,13 +77,27 @@ export default function YouTubeMoneyCalculatorPage() {
         id="schema-money-calc"
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         id="schema-money-faq"
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+      />
+      <script
+        id="schema-money-breadcrumb"
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Tools', path: '/tools' },
+              { name: 'YouTube Money Calculator', path: '/youtube-money-calculator' },
+            ])
+          ),
+        }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl space-y-16">

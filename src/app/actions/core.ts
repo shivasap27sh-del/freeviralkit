@@ -53,10 +53,13 @@ export interface ExecuteAIOptions<T> {
   topic: string;
   excludeItems?: string[];
   systemPrompt: string | ((webContext: string) => string);
-  userPrompt: string | ((webContext: string, excludes: string[]) => string);
+  userPrompt: string | ((webContext: string, excludes: string[], sanitizedTopic: string) => string);
   options?: { temperature: number; maxTokens: number };
   parseResponse: (text: string) => T;
   overrideWebContext?: string;
+  skipRateLimit?: boolean;
+  bypassCache?: boolean;
+  rateLimitBucket?: string;
 }
 
 export type ExecuteAIResult<T> =
@@ -75,6 +78,9 @@ export async function executeAIGeneration<T>({
   options = { temperature: 0.8, maxTokens: 800 },
   parseResponse,
   overrideWebContext,
+  skipRateLimit = false,
+  bypassCache = false,
+  rateLimitBucket = 'default',
 }: ExecuteAIOptions<T>): Promise<ExecuteAIResult<T>> {
   const startTime = Date.now();
 
@@ -83,14 +89,16 @@ export async function executeAIGeneration<T>({
     const sanitizedTopic = sanitizeAndValidateInput(topic, 250, 'Topic');
     const sanitizedExcludes = sanitizeStringArray(excludeItems, 50, 150);
 
-    // 2. Distributed Sliding-Window Rate Limit Check
-    const rateLimit = await checkRateLimit();
-    if (!rateLimit.allowed) {
-      return {
-        success: false,
-        error: `Rate limit reached. Please wait ${rateLimit.retryAfter} seconds.`,
-        retryAfter: rateLimit.retryAfter,
-      };
+    // 2. Distributed Sliding-Window Rate Limit Check (skipped only for internal sub-calls already gated by a parent action)
+    if (!skipRateLimit) {
+      const rateLimit = await checkRateLimit(undefined, undefined, rateLimitBucket);
+      if (!rateLimit.allowed) {
+        return {
+          success: false,
+          error: `Rate limit reached. Please wait ${rateLimit.retryAfter} seconds.`,
+          retryAfter: rateLimit.retryAfter,
+        };
+      }
     }
 
     // 3. Resolve prompts and web context
@@ -98,11 +106,14 @@ export async function executeAIGeneration<T>({
     const finalSystemPrompt =
       typeof systemPrompt === 'function' ? systemPrompt(webContext) : systemPrompt;
     const finalUserPrompt =
-      typeof userPrompt === 'function' ? userPrompt(webContext, sanitizedExcludes) : userPrompt;
+      typeof userPrompt === 'function'
+        ? userPrompt(webContext, sanitizedExcludes, sanitizedTopic)
+        : userPrompt;
 
-    // 4. Multi-Tier Semantic Cache Check (L1 Memory + L2 Redis)
+    // 4. Multi-Tier Semantic Cache Check (bypassed on explicit regeneration/excludes so users get fresh results)
+    const shouldBypassCache = bypassCache || sanitizedExcludes.length > 0;
     const cacheKey = generateSemanticCacheKey(finalSystemPrompt, finalUserPrompt, sanitizedTopic);
-    const cachedResponse = await getCachedAIResponse(cacheKey);
+    const cachedResponse = shouldBypassCache ? null : await getCachedAIResponse(cacheKey);
 
     if (cachedResponse) {
       log(`[Orchestrator] ⚡ Multi-Tier Semantic Cache HIT (${Date.now() - startTime}ms)`);
@@ -117,7 +128,7 @@ export async function executeAIGeneration<T>({
 
     // 5. Live Multi-Provider AI Inference with Single-Flight Mutex (Thundering Herd Guard)
     log('[Orchestrator] ❄️ Cache Miss. Executing Single-Flight multi-AI inference pool...');
-    const responseText = await executeSingleFlight(cacheKey, async () => {
+    const runInference = async () => {
       const generated = await generateWithFallback(
         [
           { role: 'system', content: finalSystemPrompt },
@@ -126,14 +137,18 @@ export async function executeAIGeneration<T>({
         options
       );
 
-      // Asynchronous Cache Population with Adaptive TTL
-      const ttlSeconds = calculateAdaptiveTTL(sanitizedTopic, overrideWebContext !== undefined);
-      setCachedAIResponse(cacheKey, generated, ttlSeconds).catch((err) => {
-        console.warn('[Orchestrator] Cache write error:', err?.message || err);
-      });
+      if (!shouldBypassCache) {
+        const ttlSeconds = calculateAdaptiveTTL(sanitizedTopic, overrideWebContext !== undefined);
+        setCachedAIResponse(cacheKey, generated, ttlSeconds).catch((err) => {
+          console.warn('[Orchestrator] Cache write error:', err?.message || err);
+        });
+      }
 
       return generated;
-    });
+    };
+    const responseText = shouldBypassCache
+      ? await runInference()
+      : await executeSingleFlight(cacheKey, runInference);
 
     const parsed = parseResponse(responseText);
     return {
@@ -153,9 +168,17 @@ export async function executeAIGeneration<T>({
       };
     }
 
+    if (
+      message.includes('cannot be empty') ||
+      message.includes('valid text string') ||
+      message.includes('invalid characters')
+    ) {
+      return { success: false, error: message };
+    }
+
     return {
       success: false,
-      error: message,
+      error: 'AI generation is temporarily busy. Please wait a moment and try again.',
     };
   }
 }

@@ -15,9 +15,9 @@ export async function generateChapters(script: string) {
 You are an expert YouTube metadata specialist who structures video timestamps for maximum retention and Google "Key Moments" video search indexing.
 </role>`,
 
-    userPrompt: () => `<instruction>
+    userPrompt: (_ctx, _excludes, sanitizedTopic) => `<instruction>
 Generate a clean, chronological list of YouTube video chapters (timestamps) based on the following script or outline:
-"${script}"
+"${sanitizedTopic}"
 </instruction>
 
 <youtube_chapter_rules>
@@ -36,15 +36,17 @@ Return ONLY a valid JSON array of objects with "timestamp" (string) and "title" 
   { "timestamp": "07:45", "title": "Final Testing & Results" },
   { "timestamp": "09:30", "title": "Next Steps & Resources" }
 ]
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.5, maxTokens: 800 },
     parseResponse: (text) => {
       try {
-        const clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        const parsed = JSON.parse(clean);
-        if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].timestamp && parsed[0].title) {
-          return parsed as Chapter[];
+        const firstBracket = text.indexOf('[');
+        const lastBracket = text.lastIndexOf(']');
+        if (firstBracket !== -1 && lastBracket > firstBracket) {
+          const parsed = JSON.parse(text.slice(firstBracket, lastBracket + 1));
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]?.timestamp && parsed[0]?.title) {
+            return parsed as Chapter[];
+          }
         }
       } catch {
         // Regex fallback

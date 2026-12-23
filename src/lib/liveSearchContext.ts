@@ -26,10 +26,9 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
   // 1. Try Tavily Search API (If TAVILY_API_KEY is configured in .env.local / Vercel)
   const tavilyApiKey = process.env.TAVILY_API_KEY;
   if (tavilyApiKey) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 6000);
-
       const response = await fetch('https://api.tavily.com/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -43,8 +42,6 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
         signal: controller.signal,
         cache: 'no-store',
       });
-
-      clearTimeout(timeout);
 
       if (response.ok) {
         const data = (await response.json()) as { answer?: string; results?: Array<{ content?: string; url?: string }> };
@@ -61,6 +58,8 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
       }
     } catch (err) {
       console.warn('[LiveContext] Tavily lookup failed, falling back to Wikipedia:', err);
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
@@ -68,6 +67,7 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
   try {
     const wikiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanQuery.replace(/\s+/g, '_'))}`;
     const res = await fetch(wikiUrl, {
+      signal: AbortSignal.timeout(3500),
       headers: { 'User-Agent': 'FreeViralKit/1.0 (https://freeviralkit.com)' },
       next: { revalidate: 3600 }, // Cache response for 1 hour
     });
@@ -92,6 +92,7 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
   try {
     const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery)}&format=json&origin=*`;
     const searchRes = await fetch(searchUrl, {
+      signal: AbortSignal.timeout(3500),
       headers: { 'User-Agent': 'FreeViralKit/1.0 (https://freeviralkit.com)' },
       next: { revalidate: 3600 },
     });
@@ -102,6 +103,7 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
       if (topResult?.title) {
         const pageSummaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topResult.title.replace(/\s+/g, '_'))}`;
         const pageRes = await fetch(pageSummaryUrl, {
+          signal: AbortSignal.timeout(3500),
           headers: { 'User-Agent': 'FreeViralKit/1.0 (https://freeviralkit.com)' },
           next: { revalidate: 3600 },
         });
@@ -128,6 +130,7 @@ export async function fetchRealTimeContext(query: string): Promise<RealTimeConte
   try {
     const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQuery)}&format=json&no_html=1&skip_disambig=1`;
     const ddgRes = await fetch(ddgUrl, {
+      signal: AbortSignal.timeout(3500),
       next: { revalidate: 3600 },
     });
 

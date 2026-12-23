@@ -37,7 +37,12 @@ export default function Footer() {
   const [currentTheme, setCurrentTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
-    setCurrentTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    const syncTheme = () =>
+      setCurrentTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
   }, []);
 
   return (

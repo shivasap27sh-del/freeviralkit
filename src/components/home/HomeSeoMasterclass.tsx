@@ -74,7 +74,7 @@ export function HomeSeoMasterclass() {
             id="masterclass-heading"
             className="font-display text-2xl sm:text-3xl font-black text-slate-950 dark:text-white tracking-tight"
           >
-            How YouTube Discovery Ranks Videos in 2026
+            How YouTube Discovery Ranks Videos Today
           </h2>
           <p className="text-slate-600 dark:text-zinc-400 text-sm md:text-base leading-relaxed">
             Uploading without calibrated metadata hides strong videos from test cohorts. Two core signals govern browse and search reach.

@@ -58,7 +58,8 @@ const toolsMegaMenu: Record<string, MegaMenuGroup> = {
     icon: Sparkles,
     tools: [
       { href: '/youtube-thumbnail-downloader', label: 'Thumbnail Downloader', desc: '4K Ultra HD & hidden tag extractor', icon: ImageIcon },
-      { href: '/youtube-money-calculator', label: 'Money / RPM Calculator', desc: 'Real 2026 niche revenue simulator', icon: DollarSign },
+      { href: '/youtube-thumbnail-generator', label: 'Thumbnail Text & Vision AI', desc: 'Overlay text + live CTR critique', icon: ImageIcon, badge: 'AI' },
+      { href: '/youtube-money-calculator', label: 'Money / RPM Calculator', desc: 'Live niche revenue simulator', icon: DollarSign },
       { href: '/youtube-ab-test-generator', label: '3-Way A/B Test Pack', desc: 'YouTube Studio test & compare variants', icon: Wand2, badge: '3-WAY' },
       { href: '/youtube-realtime-title-generator', label: 'Real-Time Movie & Live AI', desc: 'Verified live facts & cast data', icon: Clapperboard, badge: 'LIVE' },
       { href: '/youtube-title-generator', label: 'Title Generator', desc: '10 high-CTR title formulas', icon: Wand2 },
@@ -108,15 +109,17 @@ export default function Navbar() {
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    } else {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(prefersDark ? 'dark' : 'light');
-      document.documentElement.classList.toggle('dark', prefersDark);
-    }
+    try {
+      const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
+      if (savedTheme) {
+        setTheme(savedTheme);
+        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+      } else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark ? 'dark' : 'light');
+        document.documentElement.classList.toggle('dark', prefersDark);
+      }
+    } catch { /* ignore restricted storage */ }
   }, []);
 
   useEffect(() => {

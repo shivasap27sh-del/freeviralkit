@@ -10,16 +10,16 @@ import RelatedTools from '@/components/RelatedTools';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Description Generator — Hooks, Chapters & SEO',
+    title: 'YouTube Description Generator (SEO)',
     description:
       'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Description Generator — Hooks, Chapters & SEO',
+  title: 'YouTube Description Generator (SEO)',
   description:
     'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
   openGraph: {
-    title: 'YouTube Description Generator — Hooks, Chapters & SEO',
+    title: 'YouTube Description Generator (SEO)',
     description:
       'Write SEO YouTube descriptions with a front-loaded first-3-line hook, 0:00 chapter timestamps, links, and CTAs up to 5,000 chars. 100% free, no signup.',
     url: buildAbsoluteUrl('/youtube-description-generator'),
@@ -133,15 +133,15 @@ export default async function DescriptionGeneratorPage({ searchParams }: PagePro
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

@@ -1,6 +1,6 @@
 'use server';
 
-import { executeAIGeneration, safeParseJsonArray, sanitizeInput } from './core';
+import { checkRateLimit, executeAIGeneration, safeParseJsonArray, sanitizeInput } from './core';
 import { enforceTagBudget, fetchYouTubeAutocomplete } from '@/lib/youtubeLiveIntel';
 
 export type TagsSource = 'live-youtube' | 'ai-fallback';
@@ -20,7 +20,8 @@ export async function generateTagsOnly(
   topic: string,
   excludeTags: string[] = [],
   niche?: string,
-  webContext?: string
+  webContext?: string,
+  skipRateLimit = false
 ): Promise<GenerateTagsResult> {
   // Validate before hitting external YouTube suggest endpoint so unsafe/empty input fails fast
   let cleanTopic: string;
@@ -35,6 +36,17 @@ export async function generateTagsOnly(
         ? 'Your topic contains terms that violate content safety policies. Please try a different query.'
         : message,
     };
+  }
+
+  if (!skipRateLimit) {
+    const rateLimit = await checkRateLimit(10, 60 * 1000, 'tags');
+    if (!rateLimit.allowed) {
+      return {
+        success: false,
+        source: 'ai-fallback',
+        error: `Rate limit reached. Please wait ${rateLimit.retryAfter} seconds.`,
+      };
+    }
   }
 
   const excludedSet = new Set(excludeTags.map((t) => t.trim().toLowerCase()).filter(Boolean));
@@ -53,6 +65,8 @@ export async function generateTagsOnly(
     topic: cleanTopic,
     excludeItems: [...excludeTags, ...candidateLiveTags],
     overrideWebContext: combinedWebContext,
+    skipRateLimit: true,
+    bypassCache: excludeTags.length > 0,
     systemPrompt: (context) => `<role>
 You are an expert YouTube metadata engineer who specializes in search optimization and suggested-video algorithm placement.
 You understand how YouTube's search neural network connects exact user queries, voice searches, and related ecosystem tags.

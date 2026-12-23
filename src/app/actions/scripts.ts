@@ -1,6 +1,6 @@
 'use server';
 
-import { executeAIGeneration } from './core';
+import { executeAIGeneration, safeParseJsonObject } from './core';
 
 export async function generateScriptOutline(
   title: string,
@@ -17,9 +17,9 @@ You design high-retention video outlines with visual B-roll cues, dynamic camera
 </role>
 ${niche ? `Niche Focus: "${niche}". Write with insider vocabulary and styling appropriate for ${niche} fans.` : ''}`,
 
-    userPrompt: () => `<instruction>
+    userPrompt: (_ctx, _excludes, sanitizedTopic) => `<instruction>
 Create a production-grade YouTube video script outline and storyboard for:
-- Video Title: "${title}"
+- Video Title: "${sanitizedTopic}"
 - Target Tone: ${tone}
 - Target Duration: ${duration}
 </instruction>
@@ -46,14 +46,14 @@ Return ONLY a valid JSON object matching this schema:
   "cta": "Drop your current build specs below - I'll personally review the top 5 in the next video.",
   "outro": "Now that you have fixed this bottleneck, watch THIS video on screen to double your speed next."
 }
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.8, maxTokens: 900 },
     parseResponse: (text) => {
-      try {
-        const clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        return JSON.parse(clean);
-      } catch {
+      const parsed = safeParseJsonObject<Record<string, unknown>>(text);
+      if (parsed && (typeof parsed.hook === 'string' || Array.isArray(parsed.body))) {
+        return parsed;
+      }
+      {
         const hookMatch = text.match(/"hook"\s*:\s*"(.*?)"/i);
         const ctaMatch = text.match(/"cta"\s*:\s*"(.*?)"/i);
         const outroMatch = text.match(/"outro"\s*:\s*"(.*?)"/i);

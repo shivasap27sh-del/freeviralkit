@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import ABTestGeneratorClient from '@/components/tools/ABTestGeneratorClient';
 import RelatedTools from '@/components/RelatedTools';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   },
   title: 'YouTube 3-Way A/B Test Pack Generator',
   description:
-    'Free AI YouTube A/B Test Pack Generator. Create 3 strategic title & thumbnail combinations for YouTube Studio Test & Compare with live mobile feed simulation.',
+    'Create 3 title and thumbnail variants for YouTube Studio Test & Compare with live mobile feed previews. 100% free, no signup required.',
   alternates: {
     canonical: buildAbsoluteUrl('/youtube-ab-test-generator'),
   },
@@ -148,11 +149,23 @@ export default function ABTestGeneratorPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Tools', path: '/tools' },
+              { name: 'A/B Test Pack Generator', path: '/youtube-ab-test-generator' },
+            ])
+          ),
+        }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

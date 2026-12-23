@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail, ArrowRight } from 'lucide-react';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 
 export const metadata: Metadata = {
@@ -69,7 +70,11 @@ export default function ContactPage() {
     <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(pageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])) }}
       />
 
       <ToolPageHeader

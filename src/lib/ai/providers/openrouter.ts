@@ -33,55 +33,71 @@ const fallbackModels: string[] = [
 export const openRouterProvider: AIProvider = {
   name: 'OpenRouter',
   isConfigured: openRouterKeys.length > 0,
-  timeoutMs: 12000,
-  async generate(messages: ChatMessage[], options: GenerateOptions): Promise<string> {
+  timeoutMs: 9000,
+  async generate(messages: ChatMessage[], options: GenerateOptions, signal?: AbortSignal): Promise<string> {
     if (openRouterKeys.length === 0) throw new Error('OpenRouter not configured');
 
-    const apiKey = openRouterKeys[globalOpenRouterIndex % openRouterKeys.length];
+    const startKeyIndex = globalOpenRouterIndex % openRouterKeys.length;
     globalOpenRouterIndex++;
 
     let lastErr = '';
 
-    for (const model of fallbackModels) {
-      try {
-        const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${apiKey}`,
-            'HTTP-Referer': 'https://freeviralkit.com',
-            'X-Title': 'FreeViralKit YouTube SEO',
-          },
-          body: JSON.stringify({
-            model,
-            messages,
-            temperature: options.temperature,
-            max_tokens: options.maxTokens,
-          }),
-        });
+    for (let keyOffset = 0; keyOffset < openRouterKeys.length; keyOffset++) {
+      const apiKey = openRouterKeys[(startKeyIndex + keyOffset) % openRouterKeys.length];
+      let rotateKey = false;
 
-        if (!response.ok) {
-          const errText = await response.text().catch(() => response.statusText);
-          lastErr = `Model ${model} failed (${response.status}): ${errText}`;
-          continue;
+      for (const model of fallbackModels) {
+        if (signal?.aborted) break;
+        try {
+          const timeoutSignal = AbortSignal.timeout(4000);
+          const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+          const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${apiKey}`,
+              'HTTP-Referer': 'https://freeviralkit.com',
+              'X-Title': 'FreeViralKit YouTube SEO',
+            },
+            signal: requestSignal,
+            body: JSON.stringify({
+              model,
+              messages,
+              temperature: options.temperature,
+              max_tokens: options.maxTokens,
+            }),
+          });
+
+          if (!response.ok) {
+            const errText = await response.text().catch(() => response.statusText);
+            lastErr = `Model ${model} failed (${response.status}): ${errText}`;
+            if (response.status === 401 || response.status === 403 || response.status === 429) {
+              rotateKey = true;
+              break;
+            }
+            continue;
+          }
+
+          const data = await response.json();
+          const choice = data.choices?.[0]?.message;
+          // Never fall back to internal reasoning fields so chain-of-thought never leaks to users.
+          let content = typeof choice?.content === 'string' ? choice.content : '';
+
+          if (content.includes('</think>')) {
+            content = content.split('</think>')[1].trim();
+          }
+
+          if (content.trim()) {
+            return content.trim();
+          }
+
+          lastErr = `Model ${model} returned empty content`;
+        } catch (err: unknown) {
+          lastErr = err instanceof Error ? err.message : String(err);
         }
-
-        const data = await response.json();
-        const choice = data.choices?.[0]?.message;
-        let content = choice?.content || choice?.reasoning || choice?.reasoning_content || '';
-
-        if (content.includes('</think>')) {
-          content = content.split('</think>')[1].trim();
-        }
-
-        if (content.trim()) {
-          return content.trim();
-        }
-
-        lastErr = `Model ${model} returned empty content`;
-      } catch (err: unknown) {
-        lastErr = err instanceof Error ? err.message : String(err);
       }
+
+      if (!rotateKey || signal?.aborted) break;
     }
 
     throw new Error(`OpenRouter all fallback models failed: ${lastErr}`);

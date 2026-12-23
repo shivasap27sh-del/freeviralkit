@@ -18,22 +18,22 @@ export const providers: AIProvider[] = [
   openRouterProvider,
 ];
 
-function withTimeout<T>(promise: Promise<T>, ms: number, providerName: string): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => {
-      reject(new Error(`${providerName} timed out after ${ms}ms`));
-    }, ms);
+async function runWithAbortTimeout(provider: AIProvider, messages: ChatMessage[], options: GenerateOptions): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => {
+    controller.abort(new Error(`${provider.name} timed out after ${provider.timeoutMs}ms`));
+  }, provider.timeoutMs);
 
-    promise
-      .then((res) => {
-        clearTimeout(timer);
-        resolve(res);
-      })
-      .catch((err) => {
-        clearTimeout(timer);
-        reject(err);
-      });
-  });
+  try {
+    return await provider.generate(messages, options, controller.signal);
+  } catch (err) {
+    if (controller.signal.aborted) {
+      throw new Error(`${provider.name} timed out after ${provider.timeoutMs}ms`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function generateWithFallback(
@@ -56,11 +56,7 @@ export async function generateWithFallback(
   for (const provider of configuredProviders) {
     try {
       log(`[AI] Routing request to ${provider.name}...`);
-      const rawOutput = await withTimeout(
-        provider.generate(safeMessages, options),
-        provider.timeoutMs,
-        provider.name
-      );
+      const rawOutput = await runWithAbortTimeout(provider, safeMessages, options);
 
       const safetyResult = filterAIOutput(rawOutput);
       if (!safetyResult.safe) {

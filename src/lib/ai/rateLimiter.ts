@@ -15,13 +15,16 @@ const RATE_LIMIT_MAX_SIZE = 10000;
 
 // Periodic cleanup of expired rate limit entries in memory
 if (typeof setInterval !== 'undefined') {
-  setInterval(() => {
+  const cleanupTimer = setInterval(() => {
     const now = Date.now();
     for (const [key, val] of rateLimitStore) {
       if (now > val.resetTime) rateLimitStore.delete(key);
     }
     if (rateLimitStore.size > RATE_LIMIT_MAX_SIZE) rateLimitStore.clear();
   }, 60_000);
+  if (typeof cleanupTimer.unref === 'function') {
+    cleanupTimer.unref();
+  }
 }
 
 const isDev = process.env.NODE_ENV === 'development';
@@ -55,7 +58,8 @@ export function getRedisClient(): Redis | null {
 export async function checkRedisRateLimit(
   ip: string,
   limit: number,
-  windowMs: number
+  windowMs: number,
+  bucket = 'default'
 ): Promise<RateLimitResult | null> {
   try {
     const redis = getRedisClient();
@@ -65,10 +69,11 @@ export async function checkRedisRateLimit(
     const currentWindow = Math.floor(now / windowMs) * windowMs;
     const previousWindow = currentWindow - windowMs;
 
-    const currentKey = `ratelimit:${ip}:${currentWindow}`;
-    const previousKey = `ratelimit:${ip}:${previousWindow}`;
+    const currentKey = `ratelimit:${bucket}:${ip}:${currentWindow}`;
+    const previousKey = `ratelimit:${bucket}:${ip}:${previousWindow}`;
+    const ttlSeconds = Math.max(2, Math.ceil(windowMs / 1000) * 2);
 
-    // Race Redis commands with a 250ms network timeout
+    // Race Redis commands with a bounded network timeout
     const timeoutPromise = new Promise<never>((_, reject) =>
       setTimeout(() => reject(new Error('Redis timeout')), rateLimitTimeoutMs)
     );
@@ -90,9 +95,12 @@ export async function checkRedisRateLimit(
       return { allowed: false, retryAfter: Math.ceil((currentWindow + windowMs - now) / 1000) };
     }
 
-    // Increment current usage
-    const incrPromise = redis.incr(currentKey);
-    await Promise.race([incrPromise, timeoutPromise]).catch(() => {});
+    // Increment current usage and always set a bounded TTL so Redis never leaks expired window keys
+    const incrWithTtl = Promise.all([
+      redis.incr(currentKey),
+      redis.expire(currentKey, ttlSeconds),
+    ]);
+    await Promise.race([incrWithTtl, timeoutPromise]).catch(() => {});
 
     return { allowed: true };
   } catch (error) {
@@ -112,13 +120,15 @@ export async function checkRedisRateLimit(
 export function checkLocalRateLimit(
   ip: string,
   limit: number,
-  windowMs: number
+  windowMs: number,
+  bucket = 'default'
 ): RateLimitResult {
   const now = Date.now();
-  const record = rateLimitStore.get(ip);
+  const key = `${bucket}:${ip}`;
+  const record = rateLimitStore.get(key);
 
   if (!record || now > record.resetTime) {
-    rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
+    rateLimitStore.set(key, { count: 1, resetTime: now + windowMs });
     return { allowed: true };
   }
 
@@ -132,7 +142,8 @@ export function checkLocalRateLimit(
 
 export async function checkRateLimit(
   limit = 10,
-  windowMs = 60 * 1000
+  windowMs = 60 * 1000,
+  bucket = 'default'
 ): Promise<RateLimitResult> {
   let ip = '127.0.0.1';
   try {
@@ -144,7 +155,7 @@ export async function checkRateLimit(
   }
 
   try {
-    const redisResult = await checkRedisRateLimit(ip, limit, windowMs);
+    const redisResult = await checkRedisRateLimit(ip, limit, windowMs, bucket);
     if (redisResult !== null) {
       return redisResult;
     }
@@ -152,5 +163,5 @@ export async function checkRateLimit(
     console.error('[RateLimit] Distributed rate limit error, falling back:', e);
   }
 
-  return checkLocalRateLimit(ip, limit, windowMs);
+  return checkLocalRateLimit(ip, limit, windowMs, bucket);
 }

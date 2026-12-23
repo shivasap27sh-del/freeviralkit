@@ -46,12 +46,12 @@ export default function PrivacyPolicyPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-6 py-16 max-w-4xl min-h-screen">
       <div className="mb-12">
         <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Privacy Policy</h1>
-        <p className="text-slate-500 dark:text-slate-400">Last Updated: December 22, 2026</p>
+        <p className="text-slate-500 dark:text-slate-400">Last Updated: December 23, 2026</p>
       </div>
 
       <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-red-600 hover:prose-a:text-red-700 prose-p:text-slate-600 dark:text-slate-400 dark:prose-p:text-slate-400 leading-loose">
@@ -71,7 +71,9 @@ export default function PrivacyPolicyPage() {
         <h3>1.1 Information You Provide to Us</h3>
         <ul>
           <li><strong>Input Data:</strong> When you use our tools, you enter text prompts, video topics, channel niches, and keywords. We process this input data in real-time through our AI integration (such as Groq, Cloudflare Workers AI, Google Gemini, and OpenRouter) to generate your requested output. We do not permanently store your specific queries associated with any personal identifier.</li>
-          <li><strong>Communications:</strong> If you contact us directly via email for support, business inquiries, or feedback, we will collect your name, email address, the contents of your message, and any attachments you provide.</li>
+          <li><strong>Thumbnail Image Uploads (Vision Critique):</strong> When you optionally upload a thumbnail image in the A/B Test or Thumbnail tools, the image is resized client-side in your browser, validated in memory on our server (up to 1.5 MB PNG, JPEG, or WebP), and transmitted securely to Google Gemini solely to return your packaging critique. Uploaded images are not stored in our database or written to disk.</li>
+          <li><strong>Local Browser Storage (Creator Vault):</strong> To let you continue a project across tools without creating an account, your active topic, selected title, hooks, tags, description, and up to 5 recent topics are stored strictly on your own device in browser <code>localStorage</code> under <code>fvk_creator_vault_v1</code>. You can clear it at any time from the project bar or your browser settings.</li>
+          <li><strong>Communications:</strong> If you contact us directly via email or through our contact form (processed by Web3Forms), we collect your name, email address, the contents of your message, and any attachments you provide.</li>
         </ul>
 
         <h3>1.2 Information Collected Automatically</h3>
@@ -105,7 +107,9 @@ export default function PrivacyPolicyPage() {
         </p>
         <ul>
           <li><strong>AI and API Providers:</strong> We use third-party API providers (such as Groq, Cloudflare Workers AI, Google Gemini, and OpenRouter) to process your input and generate the AI responses. The text you input is transmitted to these providers for processing. Please refer to their respective privacy policies to understand how they handle data.</li>
-          <li><strong>Hosting and Infrastructure:</strong> Our Site is hosted on platforms like Vercel. These providers may have access to raw server logs and IP addresses as part of providing their infrastructure services.</li>
+          <li><strong>Hosting, Database &amp; Caching Infrastructure:</strong> Our Site is hosted on Vercel, stores editorial blog guides in Neon PostgreSQL, and uses Upstash Redis for short-lived distributed rate limiting (hashed/windowed IP keys with automatic expiry) and temporary AI response caching (1–24 hours).</li>
+          <li><strong>Public Search &amp; Context Lookups:</strong> When you run keyword, live-topic, or competitor-tag tools, public queries or video IDs may be fetched from YouTube public autocomplete/watch pages, Tavily, Wikipedia, or DuckDuckGo Instant Answer APIs without attaching personal identifiers.</li>
+          <li><strong>Contact Form Processing:</strong> Submissions from our <code>/contact</code> form are routed through Web3Forms to deliver your message to our support inbox.</li>
           <li><strong>Analytics Providers:</strong> We share aggregated, anonymized usage data with analytics partners to help us understand Site traffic and usage.</li>
         </ul>
 

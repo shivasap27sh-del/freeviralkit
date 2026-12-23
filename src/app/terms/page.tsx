@@ -46,7 +46,7 @@ export default function TermsOfServicePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-6 py-16 max-w-4xl min-h-screen">
       <div className="mb-12">

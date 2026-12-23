@@ -124,7 +124,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
   const { score, checks } = description ? analyzeDescription(description) : { score: 0, checks: null };
   const getExamples = () => {
     if (niche === 'education') return ['Photosynthesis Explained', 'How to Write an Essay', 'History of Rome', 'Math Shortcuts'];
-    if (niche === 'tech') return ['iPhone 16 Review', 'Best Laptops 2026', 'Mechanical Keyboard Build', 'Programming Setup'];
+    if (niche === 'tech') return ['Flagship Phone Review', 'Best Creator Laptops', 'Mechanical Keyboard Build', 'Programming Setup'];
     return ['How To Bake Cake', 'iPhone 16 Review', 'Learn Piano Free', 'Paris Travel Guide'];
   };
 
@@ -132,7 +132,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
   const [showFullWatchDesc, setShowFullWatchDesc] = useState(false);
 
   const TRENDING_CHIPS = [
-    'AI Agents in 2026',
+    'AI Agents Workflow Guide',
     'Minecraft 100 Days Hardcore',
     '10-Minute High-Protein Meals',
     '24 Hours in Tokyo Solo',
@@ -497,7 +497,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
                         {score >= 80 ? 'Strong Description Layout' : score >= 65 ? 'Solid Structure' : 'Needs More Sections'}
                       </div>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Tested against 2026 YouTube crawl &amp; indexing rules.
+                        Tested against current YouTube crawl &amp; indexing rules.
                       </p>
                     </div>
                   </div>

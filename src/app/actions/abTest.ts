@@ -105,8 +105,8 @@ You engineer 3 completely distinct, masterclass-level packaging combinations (Ti
 </strict_rules>
 ${webContext ? `<context>\n${webContext}\n</context>` : ''}`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Engineer a 3-Way YouTube Studio A/B Test Pack for this topic: "${topic}"
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Engineer a 3-Way YouTube Studio A/B Test Pack for this topic: "${sanitizedTopic}"
 </instruction>
 
 <output_format>
@@ -135,8 +135,7 @@ Return ONLY a valid JSON array of 3 variant objects matching this exact structur
   }
 ]
 </output_format>
-${excludes.length > 0 ? `DO NOT repeat these titles: ${JSON.stringify(excludes)}` : ''}
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+${excludes.length > 0 ? `DO NOT repeat these titles: ${JSON.stringify(excludes)}` : ''}`,
     options: { temperature: 0.85, maxTokens: 900 },
     parseResponse: parseABTestResponse,
   });

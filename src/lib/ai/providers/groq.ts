@@ -29,8 +29,8 @@ const groqClients = groqApiKeys.map(
 export const groqProvider: AIProvider = {
   name: 'Groq',
   isConfigured: groqClients.length > 0,
-  timeoutMs: 12000,
-  async generate(messages: ChatMessage[], options: GenerateOptions): Promise<string> {
+  timeoutMs: 9000,
+  async generate(messages: ChatMessage[], options: GenerateOptions, signal?: AbortSignal): Promise<string> {
     if (groqClients.length === 0) throw new Error('Groq not configured');
 
     const startIndex = globalGroqIndex % groqClients.length;
@@ -42,13 +42,19 @@ export const groqProvider: AIProvider = {
       let lastErr = '';
 
       for (const model of models) {
+        if (signal?.aborted) break;
         try {
-          const completion = await client.chat.completions.create({
-            messages,
-            model,
-            temperature: options.temperature,
-            max_completion_tokens: options.maxTokens,
-          });
+          const timeoutSignal = AbortSignal.timeout(4500);
+          const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+          const completion = await client.chat.completions.create(
+            {
+              messages,
+              model,
+              temperature: options.temperature,
+              max_completion_tokens: options.maxTokens,
+            },
+            { signal: requestSignal }
+          );
           const text = completion.choices[0]?.message?.content || '';
           if (text) return text;
         } catch (mErr: unknown) {
@@ -58,16 +64,21 @@ export const groqProvider: AIProvider = {
       throw new Error(lastErr || `Groq key #${clientIndex} all models failed`);
     };
 
-    // Hedged Request: launch backup on secondary key if primary takes > 650ms
+    // Hedged Request: launch backup key once after 1500ms or immediately on primary failure
     if (groqClients.length > 1) {
       const primaryIndex = startIndex;
       const secondaryIndex = (startIndex + 1) % groqClients.length;
       const primaryPromise = tryClient(primaryIndex);
+      let backupPromise: Promise<string> | null = null;
+      const launchBackup = () => {
+        if (!backupPromise) backupPromise = tryClient(secondaryIndex);
+        return backupPromise;
+      };
 
       const hedgedPromise = new Promise<string>((resolve, reject) => {
         const timer = setTimeout(() => {
-          tryClient(secondaryIndex).then(resolve).catch(reject);
-        }, 650);
+          launchBackup().then(resolve).catch(reject);
+        }, 1500);
 
         primaryPromise
           .then((res) => {
@@ -76,7 +87,7 @@ export const groqProvider: AIProvider = {
           })
           .catch(() => {
             clearTimeout(timer);
-            tryClient(secondaryIndex).then(resolve).catch(reject);
+            launchBackup().then(resolve).catch(reject);
           });
       });
 

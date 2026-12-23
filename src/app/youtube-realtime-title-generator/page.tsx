@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import RealTimeGeneratorClient from '@/components/tools/RealTimeGeneratorClient';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import RelatedTools from '@/components/RelatedTools';
@@ -10,18 +11,18 @@ export const revalidate = 3600; // Cache on Edge CDN with SWR background revalid
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'Real-Time Movie & Live Topic YouTube Title Generator',
+    title: 'Real-Time YouTube Title Generator',
     description:
-      'Generate accurate, high-CTR YouTube titles, search tags, hashtags, and descriptions for real-world movies, trailers, pop culture news, and live events.',
+      'Generate high-CTR YouTube titles, tags, hashtags, and descriptions for movies, trailers, news, and trending topics using live web facts.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'Real-Time Movie & Live Topic YouTube Title Generator - Free AI Tool',
+  title: 'Real-Time YouTube Title Generator',
   description:
-    'Generate accurate, high-CTR YouTube titles, search tags, hashtags, and descriptions for real-world movies, trailers, pop culture news, and live events with live fact fetching.',
+    'Generate high-CTR YouTube titles, tags, hashtags, and descriptions for movies, trailers, news, and trending topics using live web facts.',
   openGraph: {
-    title: 'Real-Time Movie & Live Topic YouTube Title Generator - Free AI Tool',
+    title: 'Real-Time YouTube Title Generator',
     description:
-      'Generate accurate, high-CTR YouTube titles, search tags, hashtags, and descriptions for real-world movies, trailers, pop culture news, and live events.',
+      'Generate high-CTR YouTube titles, tags, hashtags, and descriptions for movies, trailers, news, and trending topics using live web facts.',
     url: buildAbsoluteUrl('/youtube-realtime-title-generator'),
     type: 'website',
     images: [
@@ -99,8 +100,20 @@ const softwareJsonLd = {
 export default function RealTimeTitleGeneratorPage() {
   return (
     <main id="main-content" className="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(softwareJsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Tools', path: '/tools' },
+              { name: 'Real-Time Title Generator', path: '/youtube-realtime-title-generator' },
+            ])
+          ),
+        }}
+      />
 
       <div className="max-w-5xl mx-auto space-y-12">
         <ToolPageHeader

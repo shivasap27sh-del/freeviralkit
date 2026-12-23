@@ -12,5 +12,5 @@ export interface AIProvider {
   name: string;
   isConfigured: boolean;
   timeoutMs: number;
-  generate(messages: ChatMessage[], options: GenerateOptions): Promise<string>;
+  generate(messages: ChatMessage[], options: GenerateOptions, signal?: AbortSignal): Promise<string>;
 }

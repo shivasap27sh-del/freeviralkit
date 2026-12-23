@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPublishedPostBySlug, getPostBySlug, getAllSlugs, getRelatedPosts } from '../data';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag, User } from 'lucide-react';
+import { extractTopLevelDivs, sanitizeBlogHtml, sanitizeHref, sanitizeImgSrc } from '@/lib/blogSanitize';
 import BlogToolLauncher from '@/components/BlogToolLauncher';
 
 export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR background revalidation
-export const dynamicParams = false; // Return a real HTTP 404 for any slug not present in the database
+export const dynamicParams = true; // Allow newly published DB posts to render on-demand (unknown slugs still return HTTP 404 via notFound())
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -54,50 +56,22 @@ export default async function BlogPostPage({ params }: Props) {
 
   const formatInlineMarkdown = (raw: string, codeClass = 'bg-slate-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded text-red-600 dark:text-red-400 text-xs font-mono') =>
     raw
-      .replace(/!\[(.*?)\]\((.*?)\)/g, '<img src="$2" alt="$1" width="1200" height="630" loading="lazy" decoding="async" class="rounded-2xl my-6 w-full max-h-[440px] object-cover border border-slate-200 dark:border-white/[0.08] block shadow-lg" />')
+      .replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, src: string) => {
+        const safeSrc = sanitizeImgSrc(src);
+        if (!safeSrc) return '';
+        return `<img src="${safeSrc}" alt="${alt.replace(/"/g, '&quot;')}" width="1200" height="630" loading="lazy" decoding="async" class="rounded-2xl my-6 w-full max-h-[440px] object-cover border border-slate-200 dark:border-white/[0.08] block shadow-lg" />`;
+      })
       .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-950 dark:text-white font-bold">$1</strong>')
       .replace(/\*([^*\n]+)\*/g, '<em class="italic">$1</em>')
-      .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-red-600 dark:text-red-400 font-semibold hover:underline">$1</a>')
+      .replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, href: string) => {
+        const safeHref = sanitizeHref(href);
+        return `<a href="${safeHref}" class="text-red-600 dark:text-red-400 font-semibold hover:underline">${label}</a>`;
+      })
       .replace(/`(.*?)`/g, `<code class="${codeClass}">$1</code>`);
-
-  // Balanced tag extractor for top-level HTML divs
-  const extractTopLevelDivs = (str: string): { text: string; blocks: string[] } => {
-    const blocks: string[] = [];
-    let result = '';
-    let i = 0;
-    while (i < str.length) {
-      if (str.slice(i, i + 4).toLowerCase() === '<div') {
-        let depth = 0;
-        const start = i;
-        while (i < str.length) {
-          if (str.slice(i, i + 4).toLowerCase() === '<div') {
-            depth++;
-            i += 4;
-          } else if (str.slice(i, i + 6).toLowerCase() === '</div>') {
-            depth--;
-            i += 6;
-            if (depth === 0) {
-              const blockHtml = str.substring(start, i);
-              const placeholder = `\n\n__HTML_BLOCK_${blocks.length}__\n\n`;
-              blocks.push(blockHtml);
-              result += placeholder;
-              break;
-            }
-          } else {
-            i++;
-          }
-        }
-      } else {
-        result += str[i];
-        i++;
-      }
-    }
-    return { text: result, blocks };
-  };
 
   // Pixel-perfect markdown-to-HTML parser with full table, alert callout, and divider support
   const renderContent = (content: string) => {
-    // 1. Extract and protect top-level HTML blocks
+    // 1. Extract and sanitize top-level HTML blocks without dropping trailing content on unclosed divs
     const { text: safeContent, blocks: htmlBlocks } = extractTopLevelDivs(content.replace(/\r\n/g, '\n'));
 
     // 2. Normalize markdown headers & dividers
@@ -115,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
       if (trimmed.includes('__HTML_BLOCK_')) {
         const match = trimmed.match(/__HTML_BLOCK_(\d+)__/);
         if (match) {
-          const rawHtml = htmlBlocks[parseInt(match[1], 10)];
+          const rawHtml = sanitizeBlogHtml(htmlBlocks[parseInt(match[1], 10)] || '');
           return (
             <div
               key={i}
@@ -329,7 +303,21 @@ export default async function BlogPostPage({ params }: Props) {
         id="schema-blog-post"
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <script
+        id="schema-blog-breadcrumb"
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: post.title, path: `/blog/${post.slug}` },
+            ])
+          ),
+        }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 py-10 max-w-4xl relative z-10 min-h-screen">
@@ -419,7 +407,7 @@ export default async function BlogPostPage({ params }: Props) {
               B.Tech Computer Science · FreeViralKit
             </p>
             <p className="text-slate-600 dark:text-zinc-300 text-sm leading-relaxed max-w-[65ch]">
-              Shiva is a software engineer and YouTube growth researcher who built FreeViralKit to keep metadata and SEO workflows open and free. Every guide is verified against current 2026 YouTube Studio specifications.
+              Shiva is a software engineer and YouTube growth researcher who built FreeViralKit to keep metadata and SEO workflows open and free. Every guide is verified against current YouTube Studio specifications.
             </p>
             <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-600 dark:text-zinc-400 pt-1">
               <Link href="/about" className="text-red-600 dark:text-red-400 hover:underline inline-flex items-center gap-1">

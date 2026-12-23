@@ -40,20 +40,21 @@ function readConsent(): ConsentState | null {
   }
 
   // Fallback: legacy localStorage key from old banner
-  const legacy = localStorage.getItem('cookie-consent');
-  if (legacy === 'accepted') {
-    // Migrate: old banner accepted = accept all
-    const state: ConsentState = { essential: true, analytics: true, advertising: true };
-    writeConsent(state);
-    localStorage.removeItem('cookie-consent');
-    return state;
-  }
-  if (legacy === 'declined') {
-    const state: ConsentState = { essential: true, analytics: false, advertising: false };
-    writeConsent(state);
-    localStorage.removeItem('cookie-consent');
-    return state;
-  }
+  try {
+    const legacy = localStorage.getItem('cookie-consent');
+    if (legacy === 'accepted') {
+      const state: ConsentState = { essential: true, analytics: true, advertising: true };
+      writeConsent(state);
+      localStorage.removeItem('cookie-consent');
+      return state;
+    }
+    if (legacy === 'declined') {
+      const state: ConsentState = { essential: true, analytics: false, advertising: false };
+      writeConsent(state);
+      localStorage.removeItem('cookie-consent');
+      return state;
+    }
+  } catch { /* ignore storage errors in restricted private/iframe contexts */ }
 
   return null;
 }
@@ -61,9 +62,13 @@ function readConsent(): ConsentState | null {
 /** Write consent to cookie + localStorage */
 function writeConsent(state: ConsentState): void {
   const value = encodeURIComponent(JSON.stringify({ analytics: state.analytics, advertising: state.advertising }));
-  document.cookie = `${CONSENT_COOKIE}=${value};path=/;max-age=${CONSENT_MAX_AGE};SameSite=Lax`;
-  localStorage.setItem(CONSENT_COOKIE, JSON.stringify(state));
-  // Emit event so ConsentGatedScripts can react
+  const secureFlag = window.location.protocol === 'https:' ? ';Secure' : '';
+  try {
+    document.cookie = `${CONSENT_COOKIE}=${value};path=/;max-age=${CONSENT_MAX_AGE};SameSite=Lax${secureFlag}`;
+  } catch { /* ignore cookie write restrictions */ }
+  try {
+    localStorage.setItem(CONSENT_COOKIE, JSON.stringify(state));
+  } catch { /* ignore localStorage restrictions */ }
   window.dispatchEvent(new CustomEvent('consent-updated', { detail: state }));
 }
 
@@ -102,18 +107,16 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateConsent = useCallback((partial: Partial<Omit<ConsentState, 'essential'>>) => {
-    setConsent((prev) => {
-      const updated: ConsentState = {
-        essential: true,
-        analytics: partial.analytics ?? prev?.analytics ?? false,
-        advertising: partial.advertising ?? prev?.advertising ?? false,
-      };
-      writeConsent(updated);
-      setHasDecided(true);
-      setIsBannerOpen(false);
-      return updated;
-    });
-  }, []);
+    const updated: ConsentState = {
+      essential: true,
+      analytics: partial.analytics ?? consent?.analytics ?? false,
+      advertising: partial.advertising ?? consent?.advertising ?? false,
+    };
+    writeConsent(updated);
+    setConsent(updated);
+    setHasDecided(true);
+    setIsBannerOpen(false);
+  }, [consent?.analytics, consent?.advertising]);
 
   const openBanner = useCallback(() => {
     setIsBannerOpen(true);

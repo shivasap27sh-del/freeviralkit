@@ -165,6 +165,39 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head suppressHydrationWarning>
+        {/* Initialize Google Consent Mode v2 + pause AdSense requests synchronously before adsbygoogle.js loads (protects 404s & EEA/UK consent) */}
+        <script
+          id="consent-mode-init"
+          type="text/javascript"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+                var analyticsGranted = false;
+                var adsGranted = false;
+                try {
+                  var m = document.cookie.match(/(?:^|;\\s*)fvk_consent=([^;]*)/);
+                  if (m) {
+                    var parsed = JSON.parse(decodeURIComponent(m[1]));
+                    analyticsGranted = !!parsed.analytics;
+                    adsGranted = !!parsed.advertising;
+                  }
+                } catch (e) {}
+                window.gtag('consent', 'default', {
+                  analytics_storage: analyticsGranted ? 'granted' : 'denied',
+                  ad_storage: adsGranted ? 'granted' : 'denied',
+                  ad_user_data: adsGranted ? 'granted' : 'denied',
+                  ad_personalization: adsGranted ? 'granted' : 'denied',
+                  wait_for_update: 500
+                });
+                window.adsbygoogle = window.adsbygoogle || [];
+                window.adsbygoogle.pauseAdRequests = 1;
+              })();
+            `,
+          }}
+        />
         {/* Google AdSense Official Site Verification & Auto-Ads Tag */}
         <script
           async

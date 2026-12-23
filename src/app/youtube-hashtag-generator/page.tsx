@@ -10,16 +10,16 @@ import LatestBlogPosts from '@/components/LatestBlogPosts';
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
+    title: 'YouTube Hashtag Generator (Shorts & SEO)',
     description:
       'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
+  title: 'YouTube Hashtag Generator (Shorts & SEO)',
   description:
     'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
   openGraph: {
-    title: 'YouTube Hashtag Generator — Top-3 & Shorts Discovery',
+    title: 'YouTube Hashtag Generator (Shorts & SEO)',
     description:
       'Generate 15+ niche YouTube hashtags and surface the top 3 above-the-title links for long-form & Shorts discovery. Stay under the 15-tag limit free.',
     url: buildAbsoluteUrl('/youtube-hashtag-generator'),
@@ -138,15 +138,15 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">

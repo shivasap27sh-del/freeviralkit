@@ -6,8 +6,8 @@ const cfApiToken = (process.env.CLOUDFLARE_API_TOKEN || '').replace(/['"]/g, '')
 export const cloudflareProvider: AIProvider = {
   name: 'Cloudflare Workers AI',
   isConfigured: Boolean(cfAccountId && cfApiToken),
-  timeoutMs: 12000,
-  async generate(messages: ChatMessage[], options: GenerateOptions): Promise<string> {
+  timeoutMs: 9000,
+  async generate(messages: ChatMessage[], options: GenerateOptions, signal?: AbortSignal): Promise<string> {
     if (!cfAccountId || !cfApiToken) throw new Error('Cloudflare Workers AI not configured');
 
     const models = [
@@ -20,7 +20,10 @@ export const cloudflareProvider: AIProvider = {
 
     let lastErr = '';
     for (const model of models) {
+      if (signal?.aborted) break;
       try {
+        const timeoutSignal = AbortSignal.timeout(4000);
+        const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
         const response = await fetch(
           `https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai/v1/chat/completions`,
           {
@@ -29,6 +32,7 @@ export const cloudflareProvider: AIProvider = {
               'Content-Type': 'application/json',
               Authorization: `Bearer ${cfApiToken}`,
             },
+            signal: requestSignal,
             body: JSON.stringify({
               model,
               messages,
@@ -41,13 +45,15 @@ export const cloudflareProvider: AIProvider = {
         if (response.ok) {
           const data = await response.json();
           const choice = data.choices?.[0]?.message;
-          let content = choice?.content || choice?.reasoning_content || choice?.reasoning || '';
+          // Never fall back to internal reasoning fields so chain-of-thought never leaks to users.
+          let content = typeof choice?.content === 'string' ? choice.content : '';
           if (content.includes('</think>')) {
             content = content.split('</think>')[1].trim();
           }
           if (content.trim()) return content.trim();
+          lastErr = `Model ${model} returned empty content`;
         } else {
-          lastErr = await response.text();
+          lastErr = await response.text().catch(() => response.statusText);
         }
       } catch (err: unknown) {
         lastErr = err instanceof Error ? err.message : String(err);

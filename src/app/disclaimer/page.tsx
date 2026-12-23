@@ -51,7 +51,7 @@ export default function DisclaimerPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-6 py-12 max-w-3xl relative z-10 min-h-screen">
       <h1 className="font-display text-4xl font-extrabold mb-8 text-slate-900 dark:text-white">

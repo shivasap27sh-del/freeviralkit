@@ -1,5 +1,6 @@
 'use server';
 
+import { checkRateLimit } from '@/lib/ai/rateLimiter';
 import {
   decodeHtmlEntities,
   extractJsonObjectAfterMarker,
@@ -67,6 +68,14 @@ export async function extractYouTubeTagsAction(urlOrId: string): Promise<Extract
     return {
       success: false,
       error: 'Please enter a valid youtube.com / youtu.be URL or 11-character Video ID',
+    };
+  }
+
+  const rateLimit = await checkRateLimit(15, 60 * 1000, 'extract');
+  if (!rateLimit.allowed) {
+    return {
+      success: false,
+      error: `Rate limit reached. Please wait ${rateLimit.retryAfter} seconds before inspecting another video.`,
     };
   }
 
@@ -140,8 +149,12 @@ export async function extractYouTubeTagsAction(urlOrId: string): Promise<Extract
     };
   } catch (err) {
     const isTimeout = err instanceof Error && err.name === 'AbortError';
-    const msg = isTimeout ? 'Request timed out. Please try again.' : err instanceof Error ? err.message : String(err);
-    return { success: false, error: `Failed to inspect tags: ${msg}` };
+    return {
+      success: false,
+      error: isTimeout
+        ? 'Request timed out. Please try again.'
+        : 'Unable to inspect tags for this video right now. Please try again.',
+    };
   } finally {
     clearTimeout(timer);
   }

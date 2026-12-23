@@ -79,7 +79,7 @@ export default function HomePage() {
         id="homepage-jsonld"
         type="application/ld+json"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
 
       {/* Flagship Editorial Split Hero */}

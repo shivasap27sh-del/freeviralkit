@@ -6,12 +6,14 @@ export async function generateDescriptionOnly(
   topic: string,
   excludeDescription = '',
   niche?: string,
-  webContext?: string
+  webContext?: string,
+  skipRateLimit = false
 ) {
   const result = await executeAIGeneration({
     topic,
     excludeItems: excludeDescription ? [excludeDescription] : [],
     overrideWebContext: webContext,
+    skipRateLimit,
     systemPrompt: (context) => `<role>
 You are an expert YouTube SEO copywriter who structures descriptions for top creators.
 You understand that YouTube descriptions serve two masters:

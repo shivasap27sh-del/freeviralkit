@@ -45,7 +45,7 @@ export async function auditThumbnailAndTitleAction(
       return { status: 'error', message: imageCheck.error };
     }
 
-    const rateLimit = await checkRateLimit(8, 60 * 1000);
+    const rateLimit = await checkRateLimit(8, 60 * 1000, 'vision');
     if (!rateLimit.allowed) {
       return {
         status: 'error',

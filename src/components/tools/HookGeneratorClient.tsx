@@ -13,7 +13,7 @@ import { Loader2, Sparkles, RotateCcw, X, Target } from 'lucide-react';
 import CreatorPipelineBar from './CreatorPipelineBar';
 
 const TRENDING_CHIPS = [
-  'Building an AI App in 2026',
+  'Building an AI App From Scratch',
   'Quit My 9-to-5 at 24',
   'Minecraft 100 Days in Hardcore',
   'The 10-Minute Morning Routine',

@@ -25,9 +25,9 @@ interface HashtagGeneratorClientProps {
 }
 
 const TRENDING_CHIPS = [
-  'Viral Shorts 2026',
+  'Viral Shorts Strategy',
   'Minecraft Hardcore Tips',
-  'Tech Reviews 2026',
+  'Tech Reviews Guide',
   'Travel Vlog Japan',
   'Personal Finance Growth',
   'Fitness & Gym Motivation',
@@ -101,7 +101,7 @@ export default function HashtagGeneratorClient({ niche, initialTopic }: HashtagG
             placeholder={
               niche
                 ? `Enter your ${niche} video topic or hashtag theme...`
-                : 'e.g., Minecraft 100 Days Survival, AI Coding in 2026, Tokyo Food Tour...'
+                : 'e.g., Minecraft 100 Days Survival, AI Coding Guide, Tokyo Food Tour...'
             }
             className="w-full pl-5 pr-12 py-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-[#09090b] text-slate-900 dark:text-slate-100 placeholder:text-slate-500 text-base md:text-lg focus:ring-2 focus:ring-red-500/40 focus:border-red-500/60 dark:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] outline-none transition-all font-sans"
           />

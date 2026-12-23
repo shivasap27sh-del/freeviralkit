@@ -1,6 +1,6 @@
 'use server';
 
-import { executeAIGeneration, sanitizeInput } from './core';
+import { executeAIGeneration, safeParseJsonObject, sanitizeInput } from './core';
 
 export interface SEOResult {
   score: number;
@@ -11,9 +11,22 @@ export interface SEOResult {
 }
 
 export async function gradeVideoSEO(title: string, description: string, tags: string) {
-  const cleanTitle = (title || '').trim();
-  const cleanDesc = description && description.trim() ? sanitizeInput(description, 5000) : '';
-  const cleanTags = tags && tags.trim() ? sanitizeInput(tags, 1000) : '';
+  let cleanTitle = '';
+  let cleanDesc = '';
+  let cleanTags = '';
+  try {
+    cleanTitle = (title || '').trim() ? sanitizeInput(title, 200) : '';
+    cleanDesc = description && description.trim() ? sanitizeInput(description, 5000) : '';
+    cleanTags = tags && tags.trim() ? sanitizeInput(tags, 1000) : '';
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Invalid input.';
+    return {
+      success: false,
+      error: message.startsWith('CONTENT_SAFETY:')
+        ? 'Your metadata contains terms that violate content safety policies. Please revise and try again.'
+        : message,
+    };
+  }
 
   if (!cleanTitle && !cleanDesc) {
     return { success: false, error: 'Please enter at least a video title or description to audit.' };
@@ -35,7 +48,7 @@ You evaluate Video Metadata across 4 critical ranking factors:
 
     userPrompt: () => `<instruction>
 Audit and grade the following YouTube video metadata package:
-Title: "${title}"
+Title: "${cleanTitle || '(None provided)'}"
 Description: "${cleanDesc || '(None provided)'}"
 Tags: "${cleanTags || '(None provided)'}"
 </instruction>
@@ -64,21 +77,14 @@ Return ONLY a valid JSON object matching this schema:
     "Add 4-5 chapter timestamps starting with 00:00 Intro."
   ]
 }
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.2, maxTokens: 800 },
     parseResponse: (text) => {
-      let clean = text.replace(/```json/g, '').replace(/```/g, '').trim();
-      const firstBrace = clean.indexOf('{');
-      const lastBrace = clean.lastIndexOf('}');
-      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-        clean = clean.substring(firstBrace, lastBrace + 1);
-      }
-      const parsed = JSON.parse(clean);
+      const parsed = safeParseJsonObject<SEOResult>(text);
       if (!parsed || typeof parsed.score !== 'number') {
         throw new Error('Failed to parse SEO grade.');
       }
-      return parsed as SEOResult;
+      return parsed;
     },
   });
 

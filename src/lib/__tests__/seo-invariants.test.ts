@@ -98,4 +98,21 @@ describe('FreeViralKit SEO & Content Invariants', () => {
     expect(pubIcon).toContain('#dc2626');
     expect(pubIcon).not.toContain('#7c3aed');
   });
+
+  it('includes openGraph.images on every static page that declares openGraph metadata', () => {
+    const pages = walkFiles(path.join(repoRoot, 'src/app'), (f) => f.endsWith('page.tsx'));
+    const offenders: string[] = [];
+
+    for (const file of pages) {
+      const txt = fs.readFileSync(file, 'utf8');
+      if (txt.includes('generateMetadata') || !txt.includes('openGraph:')) continue;
+      const ogStart = txt.indexOf('openGraph:');
+      const ogSlice = txt.slice(ogStart, txt.indexOf('alternates:', ogStart) !== -1 ? txt.indexOf('alternates:', ogStart) : ogStart + 800);
+      if (!ogSlice.includes('images:')) {
+        offenders.push(path.relative(repoRoot, file));
+      }
+    }
+
+    expect(offenders).toEqual([]);
+  });
 });

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildAbsoluteUrl } from '@/lib/site';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { coreTools, nicheTools } from '@/data/toolsCatalog';
 import { ToolsCategoryGrid } from '@/components/tools-hub/ToolsCategoryGrid';
 import { ToolsFaqAccordion } from '@/components/tools-hub/ToolsFaqAccordion';
@@ -56,7 +57,11 @@ export default function ToolsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }])) }}
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 max-w-6xl space-y-16 pt-8 pb-16">

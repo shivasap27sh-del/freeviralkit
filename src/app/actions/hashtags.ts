@@ -6,12 +6,14 @@ export async function generateHashtagsOnly(
   topic: string,
   excludeHashtags: string[] = [],
   niche?: string,
-  webContext?: string
+  webContext?: string,
+  skipRateLimit = false
 ) {
   const result = await executeAIGeneration({
     topic,
     excludeItems: excludeHashtags,
     overrideWebContext: webContext,
+    skipRateLimit,
     systemPrompt: (context) => `<role>
 You are a YouTube discovery strategist who understands how YouTube's hashtag taxonomy functions.
 You know that YouTube highlights the FIRST 3 HASHTAGS directly above the title on mobile feeds, making those 3 the most critical discovery anchors for the video.
