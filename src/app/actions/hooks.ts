@@ -39,8 +39,8 @@ Every 30-second hook must be broken into 4 chronological beats:
 4. Beat 4 (0:25 - 0:30) - The Content Bridge: Seamless transition directly into step 1 with zero dead air.
 </framework>`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate 3 distinct, high-retention 30-second Hook Packages for the YouTube video topic: "${cleanTopic}"${cleanAngle ? ` using the psychological angle: "${cleanAngle}"` : ''}.
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Generate 3 distinct, high-retention 30-second Hook Packages for the YouTube video topic: "${sanitizedTopic}".
 </instruction>
 
 <strict_rules>
@@ -96,8 +96,7 @@ Return ONLY a valid JSON object matching this schema:
     }
   ]
 }
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.85, maxTokens: 2500 },
     parseResponse: (text: string): GenerateHooksResponse =>
       safeParseJsonObject<GenerateHooksResponse>(text) || { packages: [] },

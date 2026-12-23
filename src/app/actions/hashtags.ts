@@ -24,8 +24,8 @@ ${niche ? `Niche Focus: "${niche}". Target the exact community hashtags used by 
 ${(webContext ?? context) ? `Current Trending Terms:\n${webContext ?? context}` : ''}
 </context>`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate 10-12 high-intent YouTube hashtags for: "${topic}"
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Generate 10-12 high-intent YouTube hashtags for: "${sanitizedTopic}"
 </instruction>
 
 <hashtag_structure>
@@ -46,8 +46,7 @@ ${excludes.length > 0 ? `- DO NOT repeat previous hashtags: ${JSON.stringify(exc
 <output_format>
 Return ONLY a valid JSON array of hashtag strings.
 ["#MainTopic", "#SubNiche", "#CreatorCommunity"]
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.8, maxTokens: 400 },
     parseResponse: safeParseJsonArray,
   });

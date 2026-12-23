@@ -17,10 +17,24 @@ export interface ABTestResult {
 
 function parseABTestResponse(rawText: string): ABTestVariant[] {
   try {
-    const jsonMatch = rawText.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) throw new Error('No JSON array found in response');
-
-    const parsed = JSON.parse(jsonMatch[0]);
+    let parsed: unknown = null;
+    // Scan candidate '[' positions so leading prose like "[Note] [...]" never breaks JSON array extraction.
+    let searchFrom = 0;
+    const lastBracket = rawText.lastIndexOf(']');
+    while (lastBracket !== -1) {
+      const start = rawText.indexOf('[', searchFrom);
+      if (start === -1 || start >= lastBracket) break;
+      try {
+        const candidate = JSON.parse(rawText.slice(start, lastBracket + 1));
+        if (Array.isArray(candidate) && candidate.length > 0 && typeof candidate[0] === 'object') {
+          parsed = candidate;
+          break;
+        }
+      } catch {
+        // Keep scanning next '['
+      }
+      searchFrom = start + 1;
+    }
     if (!Array.isArray(parsed)) throw new Error('Parsed response is not an array');
 
     const accents: ('indigo' | 'rose' | 'emerald')[] = ['indigo', 'rose', 'emerald'];

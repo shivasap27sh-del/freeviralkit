@@ -1,40 +1,87 @@
 /**
  * Zero-dependency sanitizers for blog markdown links, images, and DB HTML blocks.
- * Blocks script injection, inline event handlers, and unsafe URL schemes while
- * preserving trusted styling divs and trailing text on malformed/unclosed HTML.
+ * Blocks script injection, inline event handlers (quoted, unquoted, or slash-separated),
+ * nested tag reassembly, and unsafe URL schemes while preserving trusted styling divs
+ * and trailing text on malformed/unclosed HTML.
  */
 
 const SAFE_HREF_SCHEME = /^(https?:|mailto:|\/|#)/i;
 const SAFE_IMG_SCHEME = /^(https?:|\/)/i;
-const FORBIDDEN_TAG_BLOCK = /<(script|iframe|object|embed|style|svg|math|form|textarea|template)\b[\s\S]*?<\/\1>/gi;
-const FORBIDDEN_TAG_SINGLE = /<\/?(script|iframe|object|embed|style|link|meta|base|input|button|form|textarea|template)\b[^>]*>/gi;
+const FORBIDDEN_TAG_NAMES =
+  'script|iframe|object|embed|applet|style|svg|math|video|audio|source|noscript|link|meta|base|input|button|form|textarea|template';
+const FORBIDDEN_TAG_BLOCK = new RegExp(`<(${FORBIDDEN_TAG_NAMES})(?=[\\s/>])[\\s\\S]*?<\\/\\1\\s*>`, 'gi');
+const FORBIDDEN_TAG_SINGLE = new RegExp(`<\\/?(${FORBIDDEN_TAG_NAMES})(?=[\\s/>])[^>]*>`, 'gi');
+const INLINE_HANDLER_ATTR = /(?:\s|\/)on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi;
+const URL_ATTR_QUOTED = /\b(href|src|srcset|xlink:href|formaction|action)\s*=\s*(["'])([\s\S]*?)\2/gi;
+const URL_ATTR_UNQUOTED = /\b(href|src|srcset|xlink:href|formaction|action)\s*=\s*([^\s"'=<>`]+)/gi;
+
+function normalizeForSchemeCheck(raw: string): string {
+  // Decode minimal numeric entities & strip whitespace/control chars before scheme checking
+  return raw
+    .replace(/&#x([0-9a-f]+);?/gi, (_m, hex: string) => {
+      const code = Number.parseInt(hex, 16);
+      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&#(\d+);?/g, (_m, dec: string) => {
+      const code = Number.parseInt(dec, 10);
+      return code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+    })
+    .replace(/[\u0000-\u0020\u007F]/g, '');
+}
 
 export function sanitizeHref(raw: string): string {
   const trimmed = (raw || '').trim();
   if (!trimmed) return '#';
-  // Reject control chars or protocol-relative URLs while allowing safe absolute/relative links
-  if (/[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.startsWith('//')) return '#';
-  return SAFE_HREF_SCHEME.test(trimmed) ? trimmed : '#';
+  const normalized = normalizeForSchemeCheck(trimmed);
+  if (!normalized || normalized.startsWith('//')) return '#';
+  return SAFE_HREF_SCHEME.test(normalized) ? trimmed : '#';
 }
 
 export function sanitizeImgSrc(raw: string): string {
   const trimmed = (raw || '').trim();
   if (!trimmed) return '';
-  if (/[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.startsWith('//')) return '';
-  return SAFE_IMG_SCHEME.test(trimmed) ? trimmed : '';
+  const normalized = normalizeForSchemeCheck(trimmed);
+  if (!normalized || normalized.startsWith('//')) return '';
+  return SAFE_IMG_SCHEME.test(normalized) ? trimmed : '';
+}
+
+function sanitizeSrcset(raw: string): string {
+  return raw
+    .split(',')
+    .map((entry) => {
+      const parts = entry.trim().split(/\s+/);
+      const url = sanitizeImgSrc(parts[0] || '');
+      if (!url) return '';
+      return parts.slice(1).length > 0 ? `${url} ${parts.slice(1).join(' ')}` : url;
+    })
+    .filter(Boolean)
+    .join(', ');
+}
+
+function sanitizeUrlAttrValue(attr: string, val: string): string {
+  const lower = attr.toLowerCase();
+  if (lower === 'src') return sanitizeImgSrc(val);
+  if (lower === 'srcset') return sanitizeSrcset(val);
+  return sanitizeHref(val);
 }
 
 export function sanitizeBlogHtml(raw: string): string {
   if (!raw || typeof raw !== 'string') return '';
-  return raw
-    .replace(FORBIDDEN_TAG_BLOCK, '')
-    .replace(FORBIDDEN_TAG_SINGLE, '')
-    // Strip inline event handlers (onclick=, onerror=, onload=, etc.)
-    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    // Neutralize unsafe href / src / srcset values
-    .replace(/\b(href|src)\s*=\s*(["'])([\s\S]*?)\2/gi, (_match, attr: string, quote: string, val: string) => {
-      const safe = attr.toLowerCase() === 'href' ? sanitizeHref(val) : sanitizeImgSrc(val);
-      return `${attr}=${quote}${safe}${quote}`;
+  let current = raw;
+  // Loop tag removal until stable so nested fragments like <scr<script></script>ipt> cannot reassemble.
+  for (let pass = 0; pass < 5; pass++) {
+    const next = current.replace(FORBIDDEN_TAG_BLOCK, '').replace(FORBIDDEN_TAG_SINGLE, '');
+    if (next === current) break;
+    current = next;
+  }
+
+  return current
+    .replace(INLINE_HANDLER_ATTR, '')
+    .replace(URL_ATTR_QUOTED, (_m, attr: string, quote: string, val: string) => {
+      return `${attr}=${quote}${sanitizeUrlAttrValue(attr, val)}${quote}`;
+    })
+    .replace(URL_ATTR_UNQUOTED, (_m, attr: string, val: string) => {
+      return `${attr}="${sanitizeUrlAttrValue(attr, val)}"`;
     });
 }
 
@@ -75,7 +122,6 @@ export function extractTopLevelDivs(str: string): { text: string; blocks: string
       }
 
       if (!closed) {
-        // Keep the unclosed fragment safe and preserve all trailing content
         result += sanitizeBlogHtml(str.slice(start, start + 4));
         i = start + 4;
       }

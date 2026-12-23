@@ -55,19 +55,21 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedPosts = await getRelatedPosts(post.slug, 4);
 
   const formatInlineMarkdown = (raw: string, codeClass = 'bg-slate-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded text-red-600 dark:text-red-400 text-xs font-mono') =>
-    raw
-      .replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, src: string) => {
-        const safeSrc = sanitizeImgSrc(src);
-        if (!safeSrc) return '';
-        return `<img src="${safeSrc}" alt="${alt.replace(/"/g, '&quot;')}" width="1200" height="630" loading="lazy" decoding="async" class="rounded-2xl my-6 w-full max-h-[440px] object-cover border border-slate-200 dark:border-white/[0.08] block shadow-lg" />`;
-      })
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-950 dark:text-white font-bold">$1</strong>')
-      .replace(/\*([^*\n]+)\*/g, '<em class="italic">$1</em>')
-      .replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, href: string) => {
-        const safeHref = sanitizeHref(href);
-        return `<a href="${safeHref}" class="text-red-600 dark:text-red-400 font-semibold hover:underline">${label}</a>`;
-      })
-      .replace(/`(.*?)`/g, `<code class="${codeClass}">$1</code>`);
+    sanitizeBlogHtml(
+      raw
+        .replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, src: string) => {
+          const safeSrc = sanitizeImgSrc(src);
+          if (!safeSrc) return '';
+          return `<img src="${safeSrc}" alt="${alt.replace(/"/g, '&quot;')}" width="1200" height="630" loading="lazy" decoding="async" class="rounded-2xl my-6 w-full max-h-[440px] object-cover border border-slate-200 dark:border-white/[0.08] block shadow-lg" />`;
+        })
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-950 dark:text-white font-bold">$1</strong>')
+        .replace(/\*([^*\n]+)\*/g, '<em class="italic">$1</em>')
+        .replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, href: string) => {
+          const safeHref = sanitizeHref(href);
+          return `<a href="${safeHref}" class="text-red-600 dark:text-red-400 font-semibold hover:underline">${label}</a>`;
+        })
+        .replace(/`(.*?)`/g, `<code class="${codeClass}">$1</code>`)
+    );
 
   // Pixel-perfect markdown-to-HTML parser with full table, alert callout, and divider support
   const renderContent = (content: string) => {
@@ -230,7 +232,8 @@ export default async function BlogPostPage({ params }: Props) {
         const match = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
         if (match) {
           const alt = match[1];
-          const src = match[2];
+          const src = sanitizeImgSrc(match[2]);
+          if (!src) return null;
           return (
             <figure key={i} className="my-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}

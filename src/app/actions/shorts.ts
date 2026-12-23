@@ -12,8 +12,8 @@ You engineer Shorts scripts specifically to achieve 100%+ Average Percentage Vie
 </role>
 ${niche ? `Niche Focus: "${niche}". Tailor language, pacing, and creator vibe to the ${niche} community.` : ''}`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate 5 viral YouTube Shorts concepts for topic: "${topic}"
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Generate 5 viral YouTube Shorts concepts for topic: "${sanitizedTopic}"
 </instruction>
 
 <shorts_framework>
@@ -35,17 +35,19 @@ For each of the 5 concepts, supply:
   }
 ]
 ${excludes.length > 0 ? `- DO NOT repeat previous ideas: ${JSON.stringify(excludes)}` : ''}
-</strict_rules>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</strict_rules>`,
     options: { temperature: 0.85, maxTokens: 900 },
     parseResponse: (text) => {
       const parsed = safeParseShortsIdeas(text);
-      return parsed.map((item) => ({
-        title: item.title.replace(/^["'“”]+|["'“”]+$/g, '').trim(),
-        hook: item.hook.replace(/^["'“”\[\]]+|["'“”\[\]]+$/g, '').replace(/\[VISUAL:.*?\]/gi, '').trim(),
-        visuals: item.visuals.replace(/^["'“”]+|["'“”]+$/g, '').trim(),
-        audio: item.audio.replace(/^["'“”]+|["'“”]+$/g, '').trim(),
-      }));
+      return parsed
+        .filter((item) => item && typeof item === 'object')
+        .map((item) => ({
+          title: String(item.title ?? '').replace(/^["'“”]+|["'“”]+$/g, '').trim(),
+          hook: String(item.hook ?? '').replace(/^["'“”\[\]]+|["'“”\[\]]+$/g, '').replace(/\[VISUAL:.*?\]/gi, '').trim(),
+          visuals: String(item.visuals ?? '').replace(/^["'“”]+|["'“”]+$/g, '').trim(),
+          audio: String(item.audio ?? '').replace(/^["'“”]+|["'“”]+$/g, '').trim(),
+        }))
+        .filter((item) => item.title || item.hook || item.audio);
     },
   });
 

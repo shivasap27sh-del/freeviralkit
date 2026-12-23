@@ -36,16 +36,17 @@ export const groqProvider: AIProvider = {
     const startIndex = globalGroqIndex % groqClients.length;
     globalGroqIndex++;
 
-    const tryClient = async (clientIndex: number): Promise<string> => {
+    const tryClient = async (clientIndex: number, extraSignal?: AbortSignal): Promise<string> => {
       const client = groqClients[clientIndex];
       const models = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
       let lastErr = '';
 
       for (const model of models) {
-        if (signal?.aborted) break;
+        if (signal?.aborted || extraSignal?.aborted) break;
         try {
           const timeoutSignal = AbortSignal.timeout(4500);
-          const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+          const signals = [timeoutSignal, ...(signal ? [signal] : []), ...(extraSignal ? [extraSignal] : [])];
+          const requestSignal = AbortSignal.any(signals);
           const completion = await client.chat.completions.create(
             {
               messages,
@@ -64,14 +65,15 @@ export const groqProvider: AIProvider = {
       throw new Error(lastErr || `Groq key #${clientIndex} all models failed`);
     };
 
-    // Hedged Request: launch backup key once after 1500ms or immediately on primary failure
+    // Hedged Request: launch backup key once after 1500ms or on primary failure; abort losing hedge immediately
     if (groqClients.length > 1) {
       const primaryIndex = startIndex;
       const secondaryIndex = (startIndex + 1) % groqClients.length;
+      const hedgeController = new AbortController();
       const primaryPromise = tryClient(primaryIndex);
       let backupPromise: Promise<string> | null = null;
       const launchBackup = () => {
-        if (!backupPromise) backupPromise = tryClient(secondaryIndex);
+        if (!backupPromise) backupPromise = tryClient(secondaryIndex, hedgeController.signal);
         return backupPromise;
       };
 
@@ -83,6 +85,7 @@ export const groqProvider: AIProvider = {
         primaryPromise
           .then((res) => {
             clearTimeout(timer);
+            hedgeController.abort();
             resolve(res);
           })
           .catch(() => {

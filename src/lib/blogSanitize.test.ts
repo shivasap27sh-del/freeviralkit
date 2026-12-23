@@ -36,6 +36,16 @@ describe('blogSanitize P1 security guards', () => {
     expect(clean).toContain('Safe');
   });
 
+  it('blocks nested tags, unquoted javascript hrefs, slash-separated svg onload, and entity-encoded schemes', () => {
+    expect(sanitizeBlogHtml('<scr<script></script>ipt>alert(1)</script>')).not.toMatch(/<script/i);
+    expect(sanitizeBlogHtml('<a href=javascript:alert(1)>x</a>')).not.toMatch(/javascript:/i);
+    expect(sanitizeBlogHtml('<svg/onload=alert(1)>')).not.toMatch(/onload|<svg/i);
+    expect(sanitizeBlogHtml('<img srcset="javascript:alert(1)">')).not.toMatch(/javascript:/i);
+    expect(sanitizeHref('&#106;avascript:alert(1)')).toBe('#');
+    expect(sanitizeHref('&#x6a;avascript:alert(1)')).toBe('#');
+    expect(sanitizeImgSrc('//evil.test/x.png')).toBe('');
+  });
+
   it('preserves trailing content when a DB blog post has an unclosed <div>', () => {
     const raw = 'Before\n\n<div class="box">Unclosed text\n\nAfter paragraph';
     const { text } = extractTopLevelDivs(raw);

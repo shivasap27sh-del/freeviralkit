@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import DescriptionGeneratorClient from '@/components/tools/DescriptionGeneratorClient';
@@ -183,6 +184,7 @@ export default function TechDescriptionLandingPage() {
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"YouTube Description Generator for Tech","path":"/tools/youtube-description-generator-for-tech"}])) }} />
         <ToolPageHeader
           title="YouTube Description Generator for"
           highlight="Tech"

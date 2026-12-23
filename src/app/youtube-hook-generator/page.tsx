@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import HookGeneratorClient from '@/components/tools/HookGeneratorClient';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
 import { CheckCircle2 } from 'lucide-react';
@@ -92,6 +93,7 @@ export default function HookGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"Free YouTube Hook Generator - AI Hooks","path":"/youtube-hook-generator"}])) }} />
         <ToolPageHeader
           title="YouTube"
           highlight="Hook Generator"

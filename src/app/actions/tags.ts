@@ -100,8 +100,7 @@ ${excludes.length > 0 ? `- DO NOT repeat any of these existing tags: ${JSON.stri
 <output_format>
 Return ONLY a valid JSON array of strings.
 ["tag one", "tag two", "how to do something"]
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.75, maxTokens: 600 },
     parseResponse: safeParseJsonArray,
   });

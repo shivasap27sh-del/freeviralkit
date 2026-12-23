@@ -10,6 +10,7 @@ export interface Chapter {
 export async function generateChapters(script: string) {
   const result = await executeAIGeneration({
     topic: script,
+    maxTopicLength: 5000,
     excludeItems: [],
     systemPrompt: () => `<role>
 You are an expert YouTube metadata specialist who structures video timestamps for maximum retention and Google "Key Moments" video search indexing.

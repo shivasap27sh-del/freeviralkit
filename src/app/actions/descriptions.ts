@@ -26,8 +26,8 @@ ${niche ? `Niche Focus: "${niche}". Speak with the authentic voice, slang, and p
 ${(webContext ?? context) ? `Current Real-World Facts & News:\n${webContext ?? context}` : ''}
 </context>`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Write a complete, high-converting YouTube Studio-ready description for: "${topic}"
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Write a complete, high-converting YouTube Studio-ready description for: "${sanitizedTopic}"
 </instruction>
 
 <required_structure>
@@ -64,9 +64,7 @@ Place exactly 3-5 relevant niche hashtags at the bottom (e.g. #YouTubeSEO #Creat
 - Sound like a genuine, passionate creator having a real conversation with their community.
 - Keep total length between 180 and 280 words for optimal readability.
 ${excludes.length > 0 ? `- Write a COMPLETELY different angle and structure compared to: "${excludes[0].slice(0, 200)}..."` : ''}
-</strict_rules>
-
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</strict_rules>`,
     options: { temperature: 0.8, maxTokens: 800 },
     parseResponse: (text) => text.replace(/\*\*/g, '').trim(),
   });

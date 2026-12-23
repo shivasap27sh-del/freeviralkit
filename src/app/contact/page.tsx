@@ -130,7 +130,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-0.5">Support Hours</h3>
-                  <p className="text-slate-600 dark:text-zinc-400 text-sm">Mon-Fri, 9am - 6pm EST</p>
+                  <p className="text-slate-600 dark:text-zinc-400 text-sm">Mon-Fri, 9am - 6pm IST (UTC+5:30)</p>
                 </div>
               </div>
             </div>

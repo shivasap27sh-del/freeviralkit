@@ -89,11 +89,10 @@ function mapRowToBlogPost(row: Record<string, unknown>): BlogPost {
 
 const staticPostsBySlug = new Map<string, BlogPost>(STATIC_BLOG_POSTS.map((post) => [post.slug, post]));
 
-// When a bundled static masterclass is expanded beyond the DB row, serve the richer version immediately.
-function pickAuthoritativePost(dbPost: BlogPost): BlogPost {
-  const staticMatch = staticPostsBySlug.get(dbPost.slug);
-  if (!staticMatch) return dbPost;
-  return staticMatch.content.length > dbPost.content.length ? staticMatch : dbPost;
+// Git-tracked static guides are authoritative so fixes to images, categories, readTime, or shorter copy are never masked by stale DB rows.
+// Neon DB remains additive for future DB-only posts not yet bundled in src/data/blogPosts.ts.
+export function pickAuthoritativePost(dbPost: BlogPost): BlogPost {
+  return staticPostsBySlug.get(dbPost.slug) ?? dbPost;
 }
 
 const _getPublishedPosts = async (): Promise<BlogPost[]> => {
@@ -120,7 +119,7 @@ const _getPublishedPosts = async (): Promise<BlogPost[]> => {
 
 export const getPublishedPosts = unstable_cache(
   _getPublishedPosts,
-  ['blog-published-posts-v15'],
+  ['blog-published-posts-v16'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -147,7 +146,7 @@ const _getPublishedPostBySlug = async (rawSlug: string): Promise<BlogPost | unde
 
 export const getPublishedPostBySlug = unstable_cache(
   _getPublishedPostBySlug,
-  ['blog-published-post-by-slug-v15'],
+  ['blog-published-post-by-slug-v16'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -167,7 +166,7 @@ const _getPostBySlug = async (rawSlug: string): Promise<BlogPost | undefined> =>
 
 export const getPostBySlug = unstable_cache(
   _getPostBySlug,
-  ['blog-post-by-slug-v15'],
+  ['blog-post-by-slug-v16'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -187,7 +186,7 @@ const _getAllSlugs = async (): Promise<string[]> => {
 
 export const getAllSlugs = unstable_cache(
   _getAllSlugs,
-  ['blog-all-slugs-v15'],
+  ['blog-all-slugs-v16'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 
@@ -211,7 +210,7 @@ const _getPublishedSlugs = async (): Promise<string[]> => {
 
 export const getPublishedSlugs = unstable_cache(
   _getPublishedSlugs,
-  ['blog-published-slugs-v15'],
+  ['blog-published-slugs-v16'],
   { tags: ['blog-posts'], revalidate: process.env.NODE_ENV === 'development' ? 1 : 3600 }
 );
 

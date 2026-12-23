@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import Link from 'next/link';
 import { buildAbsoluteUrl } from '@/lib/site';
 import TagsGeneratorClient from '@/components/tools/TagsGeneratorClient';
@@ -179,6 +180,7 @@ export default function GamingTagsLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-6 pb-16 max-w-4xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"YouTube Tags Generator for Gaming","path":"/tools/youtube-tags-generator-for-gaming"}])) }} />
         <ToolPageHeader
           title="YouTube Tags Generator for"
           highlight="Gaming"

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 
 import SEOGraderClient from '@/components/tools/SEOGraderClient';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
@@ -92,6 +93,7 @@ export default function SEOGraderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"Free YouTube SEO Checker & Grader","path":"/youtube-seo-grader"}])) }} />
         <ToolPageHeader
           title="YouTube"
           highlight="SEO Grader"

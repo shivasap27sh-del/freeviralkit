@@ -28,8 +28,8 @@ You understand channel name psychology: names must be easy to spell, under 15 ch
 </role>
 ${niche ? `Niche Focus: "${niche}". Incorporate genuine culture and terminology from the ${niche} community.` : ''}`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate 15 standout YouTube channel names for the keyword/niche: "${keyword}".
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Generate 15 standout YouTube channel names for the keyword/niche: "${sanitizedTopic}".
 Style Directive: ${styleInstruction}
 </instruction>
 
@@ -53,8 +53,7 @@ Group the names into exactly 4 categories:
   "shorts": ["Name 1", "Name 2", "Name 3"]
 }
 ${excludes.length > 0 ? `- DO NOT repeat previous names: ${JSON.stringify(excludes)}` : ''}
-</strict_rules>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</strict_rules>`,
     options: { temperature: 0.85, maxTokens: 500 },
     parseResponse: safeParseChannelNames,
   });

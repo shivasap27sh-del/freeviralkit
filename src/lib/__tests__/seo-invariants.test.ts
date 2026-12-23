@@ -115,4 +115,54 @@ describe('FreeViralKit SEO & Content Invariants', () => {
 
     expect(offenders).toEqual([]);
   });
+
+  it('keeps blog posts free of escaped backticks, dead Unsplash 404s, missing local images, and excessive category sprawl', () => {
+    const escapedBackticks: string[] = [];
+    const deadUnsplash: string[] = [];
+    const missingLocalImgs: string[] = [];
+    const categories = new Set<string>();
+    const deadIds = ['photo-1614680376593-902f74fa0d41', 'photo-1542744094-3a31f103e35f', 'photo-1536240478700-b869070f9279'];
+
+    for (const post of STATIC_BLOG_POSTS) {
+      categories.add(post.category);
+      if (post.content.includes('\\`')) escapedBackticks.push(post.slug);
+      for (const id of deadIds) {
+        if (post.content.includes(id)) deadUnsplash.push(`${post.slug}:${id}`);
+      }
+      const imgRe = /!\[[^\]]*\]\((\/(?:blog|images)\/[^)]+)\)/g;
+      let match: RegExpExecArray | null;
+      while ((match = imgRe.exec(post.content)) !== null) {
+        const localPath = path.join(repoRoot, 'public', match[1].replace(/^\//, ''));
+        if (!fs.existsSync(localPath)) missingLocalImgs.push(`${post.slug}:${match[1]}`);
+      }
+    }
+
+    expect(escapedBackticks).toEqual([]);
+    expect(deadUnsplash).toEqual([]);
+    expect(missingLocalImgs).toEqual([]);
+    expect(categories.size).toBeLessThanOrEqual(8);
+  });
+
+  it('includes BreadcrumbList JSON-LD on every content and tool route', () => {
+    const skip = new Set([
+      'src/app/page.tsx',
+      'src/app/privacy-policy/page.tsx',
+      'src/app/terms/page.tsx',
+      'src/app/disclaimer/page.tsx',
+    ]);
+    const pages = walkFiles(path.join(repoRoot, 'src/app'), (f) => f.endsWith('page.tsx'));
+    const missing: string[] = [];
+
+    for (const file of pages) {
+      const rel = path.relative(repoRoot, file).replace(/\\/g, '/');
+      if (skip.has(rel)) continue;
+      const txt = fs.readFileSync(file, 'utf8');
+      if (txt.includes('permanentRedirect(') || txt.includes('redirect(')) continue;
+      if (!txt.includes('BreadcrumbList') && !txt.includes('buildBreadcrumbJsonLd')) {
+        missing.push(rel);
+      }
+    }
+
+    expect(missing).toEqual([]);
+  });
 });

@@ -1,6 +1,6 @@
 'use server';
 
-import { executeAIGeneration, safeParseJsonObject, sanitizeInput } from './core';
+import { checkRateLimit, executeAIGeneration, safeParseJsonObject, sanitizeInput } from './core';
 import {
   fetchYouTubeAutocomplete,
   fetchYouTubeCompetitorSERP,
@@ -36,6 +36,14 @@ export async function researchTopic(niche: string): Promise<ResearchTopicResult>
     };
   }
 
+  const rateLimit = await checkRateLimit(10, 60 * 1000, 'research');
+  if (!rateLimit.allowed) {
+    return {
+      success: false,
+      error: `Rate limit reached. Please wait ${rateLimit.retryAfter} seconds.`,
+    };
+  }
+
   const currentYear = new Date().getFullYear();
   const [suggestOutcome, serpOutcome] = await Promise.allSettled([
     fetchYouTubeAutocomplete(cleanNiche),
@@ -62,6 +70,7 @@ export async function researchTopic(niche: string): Promise<ResearchTopicResult>
   const result = await executeAIGeneration<ResearchCoreData | null>({
     topic: cleanNiche,
     overrideWebContext: liveIntelContext,
+    skipRateLimit: true,
     systemPrompt: (context) => `<role>
 You are an expert YouTube market analyst and niche monetization strategist.
 You identify high-opportunity search vacuums where audience demand is surging but high-quality creator supply is low.
@@ -97,8 +106,7 @@ Return ONLY a valid JSON object:
     }
   ]
 }
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.8, maxTokens: 800 },
     parseResponse: (text) => safeParseJsonObject<ResearchCoreData>(text),
   });

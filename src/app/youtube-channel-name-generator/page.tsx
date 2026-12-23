@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ChannelNameGeneratorClient from '@/components/tools/ChannelNameGeneratorClient';
 import { ToolPageHeader } from '@/components/tools/ToolPageHeader';
@@ -121,6 +122,7 @@ export default function ChannelNameGeneratorPage() {
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"Free YouTube Channel Name Generator","path":"/youtube-channel-name-generator"}])) }} />
         <ToolPageHeader
           title="YouTube"
           highlight="Channel Name Generator"

@@ -60,6 +60,7 @@ export interface ExecuteAIOptions<T> {
   skipRateLimit?: boolean;
   bypassCache?: boolean;
   rateLimitBucket?: string;
+  maxTopicLength?: number;
 }
 
 export type ExecuteAIResult<T> =
@@ -79,14 +80,15 @@ export async function executeAIGeneration<T>({
   parseResponse,
   overrideWebContext,
   skipRateLimit = false,
-  bypassCache = false,
+  bypassCache,
   rateLimitBucket = 'default',
+  maxTopicLength = 250,
 }: ExecuteAIOptions<T>): Promise<ExecuteAIResult<T>> {
   const startTime = Date.now();
 
   try {
     // 1. Validate and sanitize input
-    const sanitizedTopic = sanitizeAndValidateInput(topic, 250, 'Topic');
+    const sanitizedTopic = sanitizeAndValidateInput(topic, maxTopicLength, 'Topic');
     const sanitizedExcludes = sanitizeStringArray(excludeItems, 50, 150);
 
     // 2. Distributed Sliding-Window Rate Limit Check (skipped only for internal sub-calls already gated by a parent action)
@@ -110,8 +112,8 @@ export async function executeAIGeneration<T>({
         ? userPrompt(webContext, sanitizedExcludes, sanitizedTopic)
         : userPrompt;
 
-    // 4. Multi-Tier Semantic Cache Check (bypassed on explicit regeneration/excludes so users get fresh results)
-    const shouldBypassCache = bypassCache || sanitizedExcludes.length > 0;
+    // 4. Multi-Tier Semantic Cache Check (callers passing explicit bypassCache: false keep caching even with autocomplete dedupe excludes)
+    const shouldBypassCache = bypassCache ?? sanitizedExcludes.length > 0;
     const cacheKey = generateSemanticCacheKey(finalSystemPrompt, finalUserPrompt, sanitizedTopic);
     const cachedResponse = shouldBypassCache ? null : await getCachedAIResponse(cacheKey);
 

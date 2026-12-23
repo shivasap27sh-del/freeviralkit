@@ -202,8 +202,8 @@ ${strategy.archetypes.map((a, i) => `${i + 1}. ${a}`).join('\n')}
 
 ${webContext ? `<real_world_context>\n${webContext}\n</real_world_context>` : ''}`,
 
-    userPrompt: (context, excludes) => `<instruction>
-Generate exactly 10 high-CTR YouTube video titles for the topic: "${topic}"
+    userPrompt: (_context, excludes, sanitizedTopic) => `<instruction>
+Generate exactly 10 high-CTR YouTube video titles for the topic: "${sanitizedTopic}"
 ${niche ? `Niche Audience: "${niche}"` : ''}
 </instruction>
 
@@ -232,7 +232,7 @@ ${strategy.rules.map((r) => `- ${r}`).join('\n')}
   * "You Are Wrong"
   * "They Hate This"
 - TONE: Sound like a world-class creator with strong opinions, empirical data, and concrete nouns - NEVER a corporate AI bot.
-- HASHTAGS: Attach 1-2 clean hashtags to 4-5 titles only (e.g. #Shorts, #${niche?.split(' ')[0] || 'YouTube'}). Keep remaining titles clean.
+- HASHTAGS: Attach 1-2 clean hashtags to 4-5 titles only (e.g. #Shorts, #${(niche?.split(/[\s/]+/)[0] || 'YouTube').replace(/[^a-zA-Z0-9]/g, '') || 'YouTube'}). Keep remaining titles clean.
 ${excludes.length > 0 ? `- DO NOT repeat previous titles: ${JSON.stringify(excludes)}` : ''}
 </strict_rules>
 
@@ -243,8 +243,7 @@ Return ONLY a valid JSON array of 10 title strings.
   "${strategy.examples[1]}",
   "${strategy.examples[2]}"
 ]
-</output_format>
-[Variation Seed: ${Math.random().toString(36).substring(2, 10)}]`,
+</output_format>`,
     options: { temperature: 0.85, maxTokens: 800 },
     parseResponse: safeParseJsonArray,
   });

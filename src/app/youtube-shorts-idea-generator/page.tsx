@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import Image from 'next/image';
 import { buildAbsoluteUrl } from '@/lib/site';
 import ShortsIdeaGeneratorPageClient from '@/components/tools/ShortsIdeaGeneratorPageClient';
@@ -122,6 +123,7 @@ export default function ShortsIdeaGeneratorPage() {
       />
 
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"Tools","path":"/tools"},{"name":"Free YouTube Shorts Idea Generator","path":"/youtube-shorts-idea-generator"}])) }} />
         <ToolPageHeader
           title="YouTube"
           highlight="Shorts Idea Generator"

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { buildBreadcrumbJsonLd, safeJsonLd } from '@/lib/jsonLd';
 import { buildAbsoluteUrl } from '@/lib/site';
 import { gearCategories, gearFaqs } from '@/data/creatorGearData';
 import { GearCategoryCard } from '@/components/gear/GearCategoryCard';
@@ -59,6 +60,7 @@ export default function CreatorGearPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replace(/</g, '\\u003c') }}
       />
       <main id="main-content" className="container mx-auto px-4 sm:px-6 pt-8 pb-16 max-w-5xl relative z-10 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildBreadcrumbJsonLd([{"name":"Home","path":"/"},{"name":"YouTube Creator Gear & Setup Guide","path":"/creator-gear"}])) }} />
         <ToolPageHeader
           title="YouTube Creator"
           highlight="Equipment Guide"
