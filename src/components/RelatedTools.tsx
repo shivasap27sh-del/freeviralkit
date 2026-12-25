@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { coreTools, nicheTools } from '@/data/toolsCatalog';
+import UrlTopicSync from '@/components/tools/UrlTopicSync';
 
 const TOTAL_TOOLS_COUNT = coreTools.length + nicheTools.length;
 
@@ -12,6 +14,8 @@ export interface RelatedToolsProps {
 }
 
 export default function RelatedTools({ currentToolPath, topic }: RelatedToolsProps) {
+  const [urlTopic, setUrlTopic] = useState('');
+  const effectiveTopic = topic || urlTopic;
   const tools = [
     { href: '/', label: 'Full SEO Optimizer' },
     { href: '/youtube-thumbnail-downloader', label: 'Thumbnail Downloader' },
@@ -36,13 +40,14 @@ export default function RelatedTools({ currentToolPath, topic }: RelatedToolsPro
   const filteredTools = tools.filter(t => t.href !== currentToolPath).slice(0, 5);
 
   const getToolHref = (href: string) => {
-    if (!topic || !topic.trim()) return href;
+    if (!effectiveTopic || !effectiveTopic.trim()) return href;
     const separator = href.includes('?') ? '&' : '?';
-    return `${href}${separator}topic=${encodeURIComponent(topic.trim())}`;
+    return `${href}${separator}topic=${encodeURIComponent(effectiveTopic.trim())}`;
   };
 
   return (
     <div className="glass-card rounded-2xl p-6 md:p-8 text-center mt-12 mb-8">
+      <UrlTopicSync onTopic={setUrlTopic} />
       <h2 className="font-display text-2xl font-bold mb-3 text-slate-900 dark:text-white">
         Explore More Free YouTube Tools
       </h2>

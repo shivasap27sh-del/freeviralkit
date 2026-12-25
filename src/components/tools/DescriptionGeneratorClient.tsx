@@ -22,6 +22,7 @@ import ErrorBanner from '@/components/ErrorBanner';
 import { useToast } from '@/components/ToastProvider';
 import { CharacterLimitGauge } from './CharacterLimitGauge';
 import CreatorPipelineBar from './CreatorPipelineBar';
+import UrlTopicSync from './UrlTopicSync';
 
 interface DescriptionGeneratorClientProps {
   niche?: string;
@@ -142,6 +143,7 @@ export default function DescriptionGeneratorClient({ niche, initialTopic }: Desc
 
   return (
     <div className="w-full space-y-6">
+      <UrlTopicSync onTopic={setTopic} />
       {/* Main Generator Input Card */}
       <form
         onSubmit={(e) => {

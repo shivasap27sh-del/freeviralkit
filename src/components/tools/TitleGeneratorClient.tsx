@@ -24,6 +24,7 @@ import Link from 'next/link';
 import ErrorBanner from '@/components/ErrorBanner';
 import { useToast } from '@/components/ToastProvider';
 import CreatorPipelineBar from './CreatorPipelineBar';
+import UrlTopicSync from './UrlTopicSync';
 
 interface TitleGeneratorClientProps {
   niche?: string;
@@ -224,6 +225,7 @@ export default function TitleGeneratorClient({ niche, initialTopic }: TitleGener
 
   return (
     <div className="w-full space-y-8">
+      <UrlTopicSync onTopic={setTopic} />
       {/* 1. Generator Input Cockpit Card */}
       <form
         onSubmit={(e) => {

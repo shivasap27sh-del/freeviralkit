@@ -8,7 +8,7 @@ import { ConsentProvider } from '@/components/ConsentProvider';
 import ConsentGatedScripts from '@/components/ConsentGatedScripts';
 import { buildAbsoluteUrl, getBaseUrl, siteConfig } from '@/lib/site';
 import { ToastProvider } from '@/components/ToastProvider';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const geistSans = Geist({

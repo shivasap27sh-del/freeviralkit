@@ -7,7 +7,8 @@ export const size = {
   height: 630,
 };
 export const contentType = 'image/png';
-export const revalidate = 3600;
+// Cache generated PNGs at the edge for 7 days instead of prerendering 96+ images during Hobby builds.
+export const revalidate = 604800;
 
 function truncate(text: string, maxLength: number): string {
   const clean = text.trim();

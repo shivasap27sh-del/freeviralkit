@@ -20,6 +20,7 @@ import {
 import ErrorBanner from '@/components/ErrorBanner';
 import { useToast } from '@/components/ToastProvider';
 import CreatorPipelineBar from './CreatorPipelineBar';
+import UrlTopicSync from './UrlTopicSync';
 
 interface TagsGeneratorClientProps {
   niche?: string;
@@ -208,6 +209,7 @@ export default function TagsGeneratorClient({ niche, initialTopic }: TagsGenerat
 
   return (
     <div className="w-full space-y-6">
+      <UrlTopicSync onTopic={setTopic} />
       {/* Main Generator Input Card */}
       <form
         onSubmit={(e) => {

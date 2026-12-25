@@ -7,19 +7,21 @@ import Link from 'next/link';
 import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
 
+export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR background revalidation
+
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
+    title: 'YouTube Tags Generator: 20+ SEO Tags (500-Char Fit)',
     description:
       'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
+  title: 'YouTube Tags Generator: 20+ SEO Tags (500-Char Fit)',
   description:
     'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
   openGraph: {
-    title: 'YouTube Tags Generator — 20+ SEO Tags (500-Char Fit)',
+    title: 'YouTube Tags Generator: 20+ SEO Tags (500-Char Fit)',
     description:
       'Generate 20+ YouTube SEO tags ordered from exact-match phrases to broad discovery terms, auto-fitted under the 500-char Studio limit. Free copy-paste tool.',
     url: buildAbsoluteUrl('/youtube-tags-generator'),
@@ -119,14 +121,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-interface PageProps {
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-export default async function TagsGeneratorPage({ searchParams }: PageProps) {
-  const resolvedParams = await searchParams;
-  const rawTopic = resolvedParams?.topic;
-  const topic = typeof rawTopic === 'string' ? rawTopic : Array.isArray(rawTopic) ? rawTopic[0] : undefined;
+export default function TagsGeneratorPage() {
 
   return (
     <>
@@ -151,7 +146,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
           kicker="500-Character Studio Engine"
         />
 
-        <TagsGeneratorClient initialTopic={topic} />
+        <TagsGeneratorClient />
 
         {/* Educational Content */}
         <section className="mt-16 space-y-12">
@@ -358,7 +353,7 @@ export default async function TagsGeneratorPage({ searchParams }: PageProps) {
           </div>
 
           <LatestBlogPosts />
-          <RelatedTools currentToolPath="/youtube-tags-generator" topic={topic} />
+          <RelatedTools currentToolPath="/youtube-tags-generator" />
         </section>
       </main>
     </>

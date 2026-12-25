@@ -7,6 +7,8 @@ import RelatedTools from '@/components/RelatedTools';
 import LatestBlogPosts from '@/components/LatestBlogPosts';
 
 
+export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR background revalidation
+
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
@@ -125,14 +127,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-interface PageProps {
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-export default async function HashtagGeneratorPage({ searchParams }: PageProps) {
-  const resolvedParams = await searchParams;
-  const rawTopic = resolvedParams?.topic;
-  const topic = typeof rawTopic === 'string' ? rawTopic : Array.isArray(rawTopic) ? rawTopic[0] : undefined;
+export default function HashtagGeneratorPage() {
 
   return (
     <>
@@ -157,7 +152,7 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
           kicker="Top-3 Title Placement Engine"
         />
 
-        <HashtagGeneratorClient initialTopic={topic} />
+        <HashtagGeneratorClient />
 
         {/* Educational Content */}
         <section className="mt-16 space-y-12">
@@ -357,7 +352,7 @@ export default async function HashtagGeneratorPage({ searchParams }: PageProps) 
 
 
           <LatestBlogPosts />
-          <RelatedTools currentToolPath="/youtube-hashtag-generator" topic={topic} />
+          <RelatedTools currentToolPath="/youtube-hashtag-generator" />
         </section>
       </main>
     </>

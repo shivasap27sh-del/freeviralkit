@@ -12,18 +12,18 @@ export const revalidate = 3600; // Cache on Vercel Edge CDN for 1 hour with SWR 
 export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
+    title: 'YouTube Title Generator: High-CTR Mobile-Safe Titles',
     description:
-      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
+      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free, no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
+  title: 'YouTube Title Generator: High-CTR Mobile-Safe Titles',
   description:
-    'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
+    'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free, no signup.',
   openGraph: {
-    title: 'YouTube Title Generator — High-CTR Mobile-Safe Titles',
+    title: 'YouTube Title Generator: High-CTR Mobile-Safe Titles',
     description:
-      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free—no signup.',
+      'Generate 10 high-CTR YouTube titles tuned for Browse, Search, and mobile safe zones (45–65 chars). Stop title truncation and boost clicks free, no signup.',
     url: buildAbsoluteUrl('/youtube-title-generator'),
     type: 'website',
     images: [
@@ -127,14 +127,7 @@ const breadcrumbJsonLd = {
   ],
 };
 
-interface PageProps {
-  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
-}
-
-export default async function TitleGeneratorPage({ searchParams }: PageProps) {
-  const resolvedParams = await searchParams;
-  const rawTopic = resolvedParams?.topic;
-  const topic = typeof rawTopic === 'string' ? rawTopic : Array.isArray(rawTopic) ? rawTopic[0] : undefined;
+export default function TitleGeneratorPage() {
 
   return (
     <>
@@ -158,7 +151,7 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
           description="Generate 10 CTR-calibrated video titles engineered for Browse, Search, and Suggested Feeds with safe mobile length checks."
           kicker="YouTube Studio CTR Engine"
         />
-        <TitleGeneratorClient initialTopic={topic} />
+        <TitleGeneratorClient />
 
         {/* Educational Content */}
         <section className="mt-16 space-y-10">
@@ -331,7 +324,7 @@ export default async function TitleGeneratorPage({ searchParams }: PageProps) {
 
 
           <LatestBlogPosts />
-          <RelatedTools currentToolPath="/youtube-title-generator" topic={topic} />
+          <RelatedTools currentToolPath="/youtube-title-generator" />
         </section>
       </main>
     </>
