@@ -36,7 +36,7 @@ export async function GET(request: Request) {
     if (response.ok || response.status === 202) {
       return NextResponse.json({
         success: true,
-        message: `✅ Submitted ${urls.length} URLs to Bing IndexNow`,
+        message: `Submitted ${urls.length} URLs to Bing IndexNow`,
         urls: urls,
         status: response.status,
       });

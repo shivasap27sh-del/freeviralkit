@@ -4,6 +4,7 @@ import path from 'node:path';
 import { STATIC_BLOG_POSTS } from '@/data/blogPosts';
 import { coreTools, nicheTools } from '@/data/toolsCatalog';
 import { aboutStats } from '@/data/aboutData';
+import { SLUG_ALIASES } from '@/app/blog/data';
 
 const repoRoot = path.resolve(__dirname, '../../..');
 
@@ -164,5 +165,84 @@ describe('FreeViralKit SEO & Content Invariants', () => {
     }
 
     expect(missing).toEqual([]);
+  });
+
+  it('has zero broken or redirected JSX/TS internal links, zero non-canonical host URLs, and full sitemap/llms.txt coverage', () => {
+    const validSlugs = new Set(STATIC_BLOG_POSTS.map((p) => p.slug));
+    const aliasKeys = new Set(Object.keys(SLUG_ALIASES));
+    const staticRoutes = new Set<string>(['/']);
+
+    for (const file of walkFiles(path.join(repoRoot, 'src/app'), (f) => f.endsWith('page.tsx'))) {
+      const relDir = path.relative(path.join(repoRoot, 'src/app'), path.dirname(file)).replace(/\\/g, '/');
+      if (relDir && !relDir.includes('[')) staticRoutes.add(`/${relDir}`);
+    }
+
+    const broken: string[] = [];
+    const aliased: string[] = [];
+    const nonCanonical: string[] = [];
+
+    for (const file of walkFiles(
+      path.join(repoRoot, 'src'),
+      (f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts') && !f.endsWith('blogPosts.ts')
+    )) {
+      const txt = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(repoRoot, file).replace(/\\/g, '/');
+      if (/https?:\/\/www\.freeviralkit\.com|http:\/\/freeviralkit\.com/.test(txt)) nonCanonical.push(rel);
+
+      for (const m of txt.matchAll(/(?:href|path)\s*[:=]\s*["'](\/[^"'#?]+)/g)) {
+        const href = m[1];
+        if (href.startsWith('/blog/')) {
+          const slug = href.slice(6).replace(/\/$/, '');
+          if (slug.startsWith('page/') || slug.includes('${')) continue;
+          if (aliasKeys.has(slug)) aliased.push(`${rel} -> ${href}`);
+          else if (!validSlugs.has(slug)) broken.push(`${rel} -> ${href}`);
+        } else if (!href.startsWith('/api/') && !href.startsWith('/_next') && !href.includes('.')) {
+          const clean = href.replace(/\/$/, '') || '/';
+          if (!staticRoutes.has(clean)) broken.push(`${rel} -> ${href}`);
+        }
+      }
+    }
+
+    const sitemapSrc = fs.readFileSync(path.join(repoRoot, 'src/app/sitemap.ts'), 'utf8');
+    const missingFromSitemap = [...staticRoutes].filter(
+      (r) => r !== '/blog/page' && !sitemapSrc.includes(`path: '${r}'`)
+    );
+    expect(sitemapSrc).toContain('SLUG_ALIASES');
+
+    const blogSlugPage = fs.readFileSync(path.join(repoRoot, 'src/app/blog/[slug]/page.tsx'), 'utf8');
+    expect(blogSlugPage).toContain('image: [buildAbsoluteUrl(');
+
+    const llmsTxt = fs.readFileSync(path.join(repoRoot, 'public/llms.txt'), 'utf8');
+    const missingFromLlms = [...coreTools, ...nicheTools]
+      .filter((t) => !llmsTxt.includes(`https://freeviralkit.com${t.href}`))
+      .map((t) => t.href);
+
+    expect(broken).toEqual([]);
+    expect(aliased).toEqual([]);
+    expect(nonCanonical).toEqual([]);
+    expect(missingFromSitemap).toEqual([]);
+    expect(missingFromLlms).toEqual([]);
+  });
+
+  it('keeps blog post titles and descriptions unique with zero SLUG_ALIASES collisions', () => {
+    const seenTitles = new Set<string>();
+    const seenDescs = new Set<string>();
+    const dupTitles: string[] = [];
+    const dupDescs: string[] = [];
+    const aliasedLive: string[] = [];
+
+    for (const post of STATIC_BLOG_POSTS) {
+      if (post.slug in SLUG_ALIASES) aliasedLive.push(post.slug);
+      const nt = post.title.toLowerCase().trim();
+      const nd = post.description.toLowerCase().trim();
+      if (seenTitles.has(nt)) dupTitles.push(post.slug);
+      else seenTitles.add(nt);
+      if (seenDescs.has(nd)) dupDescs.push(post.slug);
+      else seenDescs.add(nd);
+    }
+
+    expect(aliasedLive).toEqual([]);
+    expect(dupTitles).toEqual([]);
+    expect(dupDescs).toEqual([]);
   });
 });

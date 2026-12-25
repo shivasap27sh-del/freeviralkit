@@ -387,7 +387,7 @@ export default function FitnessTitleLandingPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Link
-                href="/blog/youtube-titles-that-get-clicks"
+                href="/blog/how-to-write-youtube-titles-that-get-clicks"
                 className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
                 <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Titles</span>

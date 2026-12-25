@@ -13,21 +13,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
+    title: 'YouTube Title Generator for Gaming: High-CTR Ideas',
     description:
-      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
+      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search, free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
+  title: 'YouTube Title Generator for Gaming: High-CTR Ideas',
   description:
-    'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
+    'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search, free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-gaming'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Gaming — High-CTR Ideas',
+    title: 'YouTube Title Generator for Gaming: High-CTR Ideas',
     description:
-      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search—free.',
+      'Generate viral gaming YouTube titles for challenges, ranked clips, Minecraft, GTA & walkthroughs. Mobile-safe hooks tuned for Browse and Search, free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-gaming'),
     images: [
@@ -353,18 +353,18 @@ export default function GamingTitleLandingPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
-                href="/tools/youtube-title-generator-for-vlogs"
+                href="/tools/youtube-tags-generator-for-gaming"
                 className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Title Generator for Vlogs</span>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">Create relatable vlog titles for daily routines, travel, and lifestyle content.</p>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Tags Generator for Gaming</span>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">Generate 500-char YouTube Studio tags tuned for gameplay, FPS, RPG, and streaming videos.</p>
               </Link>
               <Link
-                href="/tools/youtube-description-generator-for-education"
+                href="/tools/youtube-channel-name-generator-for-gaming"
                 className="block p-5 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 hover:shadow-md transition-all"
               >
-                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Description Generator for Education</span>
-                <p className="text-slate-600 dark:text-slate-400 text-sm">Write structured educational descriptions with learning outcomes and CTAs.</p>
+                <span className="font-semibold text-slate-900 dark:text-slate-50 text-lg mb-1 block">Channel Name Generator for Gaming</span>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">Brainstorm memorable, brandable gaming channel names built for discovery and identity.</p>
               </Link>
               <Link
                 href="/youtube-tags-generator"
@@ -399,7 +399,7 @@ export default function GamingTitleLandingPage() {
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Discover the most effective tagging strategies specifically for Let&apos;s Plays, tutorials, and streams.</p>
               </Link>
               <Link
-                href="/blog/youtube-titles-that-get-clicks"
+                href="/blog/how-to-write-youtube-titles-that-get-clicks"
                 className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
                 <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Titles</span>

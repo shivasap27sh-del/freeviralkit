@@ -140,12 +140,38 @@ interface BlogToolLauncherProps {
   category: string;
   title: string;
   slug: string;
+  variant?: 'banner' | 'inline';
 }
 
-export default function BlogToolLauncher({ category, title, slug }: BlogToolLauncherProps) {
+export default function BlogToolLauncher({
+  category,
+  title,
+  slug,
+  variant = 'banner',
+}: BlogToolLauncherProps) {
   const router = useRouter();
   const [topic, setTopic] = useState('');
   const { primary, secondary } = selectToolsForPost(category, slug);
+
+  if (variant === 'inline') {
+    return (
+      <div className="pt-2 flex flex-wrap items-center gap-3">
+        <Link
+          href={primary.href}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold transition-colors shadow-xs"
+        >
+          <span>Try Free: {primary.label}</span>
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </Link>
+        <Link
+          href={secondary.href}
+          className="text-xs font-mono font-semibold text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+        >
+          or {secondary.label}
+        </Link>
+      </div>
+    );
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -189,7 +215,7 @@ export default function BlogToolLauncher({ category, title, slug }: BlogToolLaun
               maxLength={200}
               placeholder={primary.placeholder}
               aria-label="Enter your video topic"
-              className="flex-1 min-h-[44px] px-4 rounded-xl bg-zinc-900 border border-white/[0.12] text-white placeholder:text-zinc-500 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
+              className="flex-1 min-h-[44px] px-4 rounded-xl bg-zinc-900 border border-white/[0.12] text-white placeholder:text-zinc-500 text-sm focus-visible:outline-2 focus-visible:outline-red-500 focus-visible:outline-offset-2 focus:border-red-500"
             />
           )}
 

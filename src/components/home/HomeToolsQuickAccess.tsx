@@ -201,6 +201,33 @@ export function HomeToolsQuickAccess() {
           </div>
         </Link>
       </div>
+
+      {/* High-Intent Tools & Top Niche Studios Strip */}
+      <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-medium">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mr-1">
+          Popular Studios:
+        </span>
+        {[
+          { href: '/youtube-money-calculator', label: 'Money & RPM Calculator' },
+          { href: '/youtube-thumbnail-downloader', label: '4K Thumbnail Downloader' },
+          { href: '/youtube-script-generator', label: 'Script Generator' },
+          { href: '/youtube-seo-grader', label: 'SEO Score Grader' },
+          { href: '/youtube-chapter-generator', label: 'Chapter Generator' },
+          { href: '/tools/youtube-title-generator-for-gaming', label: 'Gaming Titles' },
+          { href: '/tools/youtube-tags-generator-for-gaming', label: 'Gaming Tags' },
+          { href: '/tools/youtube-hashtag-generator-for-shorts', label: 'Shorts Hashtags' },
+          { href: '/tools/youtube-title-generator-for-finance', label: 'Finance Titles' },
+          { href: '/tools/youtube-title-generator-for-faceless-channels', label: 'Faceless Titles' },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="px-3 py-1.5 rounded-lg bg-slate-100/90 dark:bg-zinc-900 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-zinc-300 hover:border-red-500/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

@@ -58,6 +58,7 @@ const nextConfig: NextConfig = {
       { source: '/blog/freeviralkit-vs-tubebuddy', destination: '/blog/freeviralkit-vs-vidiq-tubebuddy', permanent: true },
       { source: '/blog/freeviralkit-vs-vidiq-vs-tubebuddy', destination: '/blog/freeviralkit-vs-vidiq-tubebuddy', permanent: true },
       { source: '/blog/freeviralkit-vs-chatgpt', destination: '/blog/freeviralkit-vs-chatgpt-youtube-seo', permanent: true },
+      { source: '/blog/youtube-title-strategies', destination: '/blog/how-to-write-youtube-titles-that-get-clicks', permanent: true },
       { source: '/blog/page/:page', destination: '/blog', permanent: true },
     ];
   },

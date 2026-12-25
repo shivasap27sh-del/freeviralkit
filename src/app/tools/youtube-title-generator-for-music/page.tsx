@@ -15,19 +15,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for Music, Covers & Beats',
     description:
-      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
+      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile, 100% free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for Music, Covers & Beats',
   description:
-    'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
+    'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile, 100% free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-music'),
   },
   openGraph: {
     title: 'YouTube Title Generator for Music, Covers & Beats',
     description:
-      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile—100% free.',
+      'Generate high-CTR YouTube titles for song covers, Type Beats, music production tutorials & reactions. Format artist keywords cleanly for mobile, 100% free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-music'),
     images: [
@@ -378,7 +378,7 @@ export default function MusicTitleLandingPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
-              href="/blog/youtube-titles-that-get-clicks"
+              href="/blog/how-to-write-youtube-titles-that-get-clicks"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>

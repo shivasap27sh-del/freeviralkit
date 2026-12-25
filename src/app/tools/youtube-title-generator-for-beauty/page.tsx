@@ -362,7 +362,7 @@ export default function BeautyTitleLandingPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
-              href="/blog/youtube-titles-that-get-clicks"
+              href="/blog/how-to-write-youtube-titles-that-get-clicks"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>
@@ -371,12 +371,12 @@ export default function BeautyTitleLandingPage() {
               </h3>
             </Link>
             <Link
-              href="/blog/youtube-ctr-secrets"
+              href="/blog/youtube-beauty-channel-seo"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
-              <span className="text-xs text-red-600 dark:text-red-400 font-medium">CTR</span>
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Beauty SEO</span>
               <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-                YouTube CTR Secrets: How to Get More Clicks on Every Video
+                YouTube Beauty Channel SEO Strategies 2026
               </h3>
             </Link>
           </div>

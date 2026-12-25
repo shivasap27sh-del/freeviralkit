@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getPublishedPosts } from './blog/data';
+import { getPublishedPosts, SLUG_ALIASES } from './blog/data';
 import { buildAbsoluteUrl } from '@/lib/site';
 import { getSourceLastModifiedDates } from '@/lib/source-history';
 
@@ -74,7 +74,9 @@ function getLatestSourceDate(sourceFiles: readonly string[], sourceDates: Readon
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const publishedPosts = await getPublishedPosts();
   
-  const blogEntries = publishedPosts.map((post) => ({
+  const blogEntries = publishedPosts
+    .filter((post) => !(post.slug in SLUG_ALIASES))
+    .map((post) => ({
     path: `/blog/${post.slug}`,
     sourceFiles: [], // No longer rely on local files for blog posts
     changeFrequency: 'monthly' as const,

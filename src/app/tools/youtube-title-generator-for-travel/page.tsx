@@ -15,19 +15,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for Travel Vlogs & Guides',
     description:
-      'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR—free.',
+      'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR, free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for Travel Vlogs & Guides',
   description:
-    'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR—free.',
+    'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR, free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-travel'),
   },
   openGraph: {
     title: 'YouTube Title Generator for Travel Vlogs & Guides',
     description:
-      'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR—free.',
+      'Generate clickable travel YouTube titles for destination guides, budgets, solo trips & itineraries. Front-load locations for search and mobile CTR, free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-travel'),
     images: [
@@ -386,7 +386,7 @@ export default function TravelTitleLandingPage() {
               </h3>
             </Link>
             <Link
-              href="/blog/youtube-titles-that-get-clicks"
+              href="/blog/how-to-write-youtube-titles-that-get-clicks"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>

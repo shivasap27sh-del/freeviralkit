@@ -399,7 +399,7 @@ export default function VlogTitleLandingPage() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
-              href="/blog/youtube-titles-that-get-clicks"
+              href="/blog/how-to-write-youtube-titles-that-get-clicks"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Titles</span>

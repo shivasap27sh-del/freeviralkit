@@ -26,7 +26,9 @@ export const SLUG_ALIASES: Record<string, string> = {
   'how-to-add-youtube-chapters': 'youtube-description-optimization',
   'freeviralkit-vs-vidiq': 'freeviralkit-vs-vidiq-tubebuddy',
   'freeviralkit-vs-tubebuddy': 'freeviralkit-vs-vidiq-tubebuddy',
+  'freeviralkit-vs-vidiq-vs-tubebuddy': 'freeviralkit-vs-vidiq-tubebuddy',
   'freeviralkit-vs-chatgpt': 'freeviralkit-vs-chatgpt-youtube-seo',
+  'youtube-title-strategies': 'how-to-write-youtube-titles-that-get-clicks',
 };
 
 // --- Database Connection Pool ---
@@ -104,7 +106,10 @@ const _getPublishedPosts = async (): Promise<BlogPost[]> => {
       ORDER BY date DESC 
       LIMIT 1000;
     `);
-    const dbPosts = rows.map((row) => pickAuthoritativePost(mapRowToBlogPost(row)));
+    const aliasSet = new Set(Object.keys(SLUG_ALIASES));
+    const dbPosts = rows
+      .filter((row) => !aliasSet.has(String(row.slug || '')))
+      .map((row) => pickAuthoritativePost(mapRowToBlogPost(row)));
     if (dbPosts.length === 0) return STATIC_BLOG_POSTS;
     
     // Merge DB posts with any static posts not yet in DB to guarantee maximum rich content

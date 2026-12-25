@@ -25,8 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug(slug);
   if (!post) return {};
 
+  // Avoid forcing "+15 char | FreeViralKit" onto long article titles so Google doesn't truncate SERP headlines.
+  const seoTitle = post.title.length > 46 ? { absolute: post.title } : post.title;
+
   return {
-    title: post.title,
+    title: seoTitle,
     description: post.description,
     keywords: post.tags.join(', '),
     openGraph: {
@@ -276,6 +279,7 @@ export default async function BlogPostPage({ params }: Props) {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    image: [buildAbsoluteUrl(`/blog/${post.slug}/opengraph-image`)],
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.date).toISOString(),
     author: {
@@ -365,6 +369,8 @@ export default async function BlogPostPage({ params }: Props) {
           <p className="text-slate-600 dark:text-zinc-300 text-lg md:text-xl leading-relaxed max-w-[65ch]">
             {post.description}
           </p>
+
+          <BlogToolLauncher category={post.category} title={post.title} slug={post.slug} variant="inline" />
         </header>
 
         {/* Blog Article Body */}
