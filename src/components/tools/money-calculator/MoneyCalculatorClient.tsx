@@ -107,7 +107,7 @@ export function MoneyCalculatorClient() {
           ) : shareStatus === 'error' ? (
             <>
               <Link2 className="w-3.5 h-3.5 shrink-0" />
-              <span>URL Updated — Copy Address Bar</span>
+              <span>URL Updated (Copy Address Bar)</span>
             </>
           ) : (
             <>

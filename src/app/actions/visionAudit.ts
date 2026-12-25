@@ -69,7 +69,7 @@ export async function auditThumbnailAndTitleAction(
       `<video_title>${cleanTitle}</video_title>`,
       cleanThumbText
         ? `<thumbnail_overlay_text>${cleanThumbText}</thumbnail_overlay_text>`
-        : '<thumbnail_overlay_text>(none provided — inspect text visible in the image itself)</thumbnail_overlay_text>',
+        : '<thumbnail_overlay_text>(none provided; inspect text visible in the image itself)</thumbnail_overlay_text>',
       '',
       'Return ONLY a valid JSON object with these exact keys (no markdown commentary):',
       '{',

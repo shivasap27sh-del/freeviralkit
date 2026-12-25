@@ -13,19 +13,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for Finance & Investing',
     description:
-      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
+      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks, free with no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for Finance & Investing',
   description:
-    'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
+    'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks, free with no signup.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-finance'),
   },
   openGraph: {
     title: 'YouTube Title Generator for Finance & Investing',
     description:
-      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks—free, no signup.',
+      'Generate high-RPM YouTube titles for finance, investing, crypto & real estate. Built for $15–$50+ CPM intent with mobile safe-zone checks, free with no signup.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-finance'),
     images: [

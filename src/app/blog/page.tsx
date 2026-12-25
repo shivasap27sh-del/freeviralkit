@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'YouTube SEO Field Guides & Growth Library',
-    description: 'Browse every FreeViralKit YouTube growth guide organized by topic — zero pagination walls.',
+    description: 'Browse every FreeViralKit YouTube growth guide organized by topic with zero pagination walls.',
     type: 'website',
     url: buildAbsoluteUrl('/blog'),
     images: [
@@ -83,7 +83,7 @@ export default async function BlogPage() {
       <ToolPageHeader
         title="YouTube SEO"
         highlight="Field Guides"
-        description={`Browse all ${publishedPosts.length} research-backed guides on algorithm discovery, CTR packaging, Shorts pacing, tags, and RPM monetization — every guide linked directly from this library.`}
+        description={`Browse all ${publishedPosts.length} research-backed guides on algorithm discovery, CTR packaging, Shorts pacing, tags, and RPM monetization, every guide linked directly from this library.`}
         kicker={`${publishedPosts.length} Guides · ${grouped.length} Topics`}
         backHref="/"
         backLabel="Back to Studio"
@@ -150,7 +150,7 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* Full Index Grouped by Category — Crawl Depth 1 for Every Single Post */}
+      {/* Full Index Grouped by Category (Crawl Depth 1 for Every Single Post) */}
       <div className="space-y-12">
         {grouped.map((group) => (
           <section key={group.id} id={group.id} className="scroll-mt-24 border-t border-slate-200 dark:border-white/[0.08] pt-8 space-y-5">

@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Thumbnail Text Generator & CTR Concepts',
     description:
-      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
+      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title, free with no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Thumbnail Text Generator & CTR Concepts',
   description:
-    'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
+    'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title, free with no signup.',
   openGraph: {
     title: 'YouTube Thumbnail Text Generator & CTR Concepts',
     description:
-      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title—free, no signup.',
+      'Free YouTube thumbnail text generator & CTR concept builder. Get bold 2–4 word overlays and mobile-safe hooks that complement your title, free with no signup.',
     type: 'website',
     url: buildAbsoluteUrl('/youtube-thumbnail-generator'),
     images: [

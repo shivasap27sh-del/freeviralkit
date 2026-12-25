@@ -13,19 +13,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for AI & Tech Channels',
     description:
-      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
+      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview, free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for AI & Tech Channels',
   description:
-    'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
+    'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview, free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-ai-and-tech'),
   },
   openGraph: {
     title: 'YouTube Title Generator for AI & Tech Channels',
     description:
-      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview—free.',
+      'Create zero-fluff, high-CTR YouTube titles for AI agents, coding workflows, LLM benchmarks, and software reviews. Live mobile truncation preview, free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-ai-and-tech'),
     images: [

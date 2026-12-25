@@ -122,7 +122,7 @@ describe('creator-vault', () => {
     expect(saveCreatorVaultPatch({ activeTopic: 'Safe' }, broken)).toBeNull();
     expect(() => clearCreatorVault(broken)).not.toThrow();
 
-    // Node environment has no window object — verifies SSR safety directly
+    // Node environment has no window object; verifies SSR safety directly
     expect(typeof window).toBe('undefined');
     expect(loadCreatorVault()).toBeNull();
     expect(saveCreatorVaultPatch({ activeTopic: 'SSR Safe' })).toBeNull();

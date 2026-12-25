@@ -14,21 +14,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Title Generator for Anime — High-CTR Ideas',
+    title: 'YouTube Title Generator for Anime: High-CTR Ideas',
     description:
-      'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones—100% free, no signup.',
+      'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones, 100% free with no signup.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Title Generator for Anime — High-CTR Ideas',
+  title: 'YouTube Title Generator for Anime: High-CTR Ideas',
   description:
-    'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones—100% free, no signup.',
+    'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones, 100% free with no signup.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-anime'),
   },
   openGraph: {
-    title: 'YouTube Title Generator for Anime — High-CTR Ideas',
+    title: 'YouTube Title Generator for Anime: High-CTR Ideas',
     description:
-      'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones—100% free, no signup.',
+      'Create high-CTR anime YouTube titles for episode breakdowns, manga theories, power scaling & tier lists. Tested for mobile safe zones, 100% free with no signup.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-anime'),
     images: [

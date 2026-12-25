@@ -16,19 +16,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for Faceless Channels',
     description:
-      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
+      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait, free.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for Faceless Channels',
   description:
-    'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
+    'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait, free.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-faceless-channels'),
   },
   openGraph: {
     title: 'YouTube Title Generator for Faceless Channels',
     description:
-      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait—free.',
+      'Generate high-RPM faceless YouTube titles for documentaries, business exposés, true crime & video essays. Built for mobile CTR without clickbait, free.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-faceless-channels'),
     images: [

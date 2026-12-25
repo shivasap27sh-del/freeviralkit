@@ -33,6 +33,59 @@ const footerLinks = {
   ],
 };
 
+function DirectoryBadge({
+  href,
+  src,
+  alt,
+  label,
+  width,
+  height,
+  rel = 'noopener noreferrer',
+  title,
+  dataLaunchafBadge,
+}: {
+  href: string;
+  src: string;
+  alt: string;
+  label: string;
+  width: number;
+  height: number;
+  rel?: string;
+  title?: string;
+  dataLaunchafBadge?: boolean;
+}) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel={rel}
+      title={title}
+      {...(dataLaunchafBadge ? { 'data-launchaf-badge': 'true' } : {})}
+      className="hover:opacity-90 transition-opacity shrink-0 inline-flex items-center"
+    >
+      {imgError ? (
+        <span className="inline-flex items-center rounded-lg px-2.5 py-1 bg-slate-100 dark:bg-zinc-950 border border-slate-300 dark:border-zinc-700 text-xs font-mono text-slate-800 dark:text-zinc-200">
+          {label}
+        </span>
+      ) : (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImgError(true)}
+          className="h-6 w-auto"
+        />
+      )}
+    </a>
+  );
+}
+
 export default function Footer() {
   const [currentTheme, setCurrentTheme] = useState<'light' | 'dark'>('light');
 
@@ -132,42 +185,82 @@ export default function Footer() {
             Listed &amp; verified across creator tool directories
           </p>
           <div className="flex flex-row flex-wrap justify-center items-center gap-3.5 opacity-80 hover:opacity-100 transition-opacity duration-300">
-            <a href="https://www.producthunt.com/products/freeviralkit?utm_source=badge-follow&utm_medium=badge&utm_campaign=badge-freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1223625&theme=${currentTheme}&size=small`} alt="Product Hunt" width="86" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://codetrendy.com/listing/freeviralkit?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://codetrendy.com/api/badge?style=classic" alt="CodeTrendy" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://sitepatent.com/?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://sitepatent.com/api/badge?style=classic" alt="SitePatent" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://mediapronet.com/?utm_source=freeviralkit.com&utm_medium=badge" target="_blank" rel="nofollow noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://mediapronet.com/api/badge?style=classic" alt="MediaProNet" width="80" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://twelve.tools" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://twelve.tools/badge0-white.svg" alt="Twelve Tools" width="120" height="28" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://tools.launchllama.co/products/freeviralkit?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://tools.launchllama.co/featured-badge.png?v=2" alt="Featured on Launch Llama Tools" width="200" height="52" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://racoondr.com/freeviralkit.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://racoondr.com/badge/freeviralkit.com?style=default&theme=dark&shape=rounded" alt="Domain Rating of freeviralkit.com" width="185" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://www.directree.io" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://www.directree.io/badge/directree-badge-lightmode.svg" alt="Verified on directree" width="200" height="37" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://toolroots.com/p/freeviralkit" target="_blank" rel="noopener noreferrer" title="Featured on ToolRoots" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://toolroots.com/badge.svg" alt="Featured on ToolRoots" width="181" height="32" loading="lazy" className="h-6 w-auto" />
-            </a>
+            <DirectoryBadge
+              href="https://www.producthunt.com/products/freeviralkit?utm_source=badge-follow&utm_medium=badge&utm_campaign=badge-freeviralkit"
+              src={`https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1223625&theme=${currentTheme}&size=small`}
+              alt="Product Hunt"
+              label="Product Hunt"
+              width={86}
+              height={28}
+            />
+            <DirectoryBadge
+              href="https://codetrendy.com/listing/freeviralkit?utm_source=freeviralkit.com&utm_medium=badge"
+              src="https://codetrendy.com/api/badge?style=classic"
+              alt="CodeTrendy"
+              label="CodeTrendy"
+              width={80}
+              height={28}
+              rel="nofollow noopener noreferrer"
+            />
+            <DirectoryBadge
+              href="https://sitepatent.com/?utm_source=freeviralkit.com&utm_medium=badge"
+              src="https://sitepatent.com/api/badge?style=classic"
+              alt="SitePatent"
+              label="SitePatent"
+              width={80}
+              height={28}
+              rel="nofollow noopener noreferrer"
+            />
+            <DirectoryBadge
+              href="https://mediapronet.com/?utm_source=freeviralkit.com&utm_medium=badge"
+              src="https://mediapronet.com/api/badge?style=classic"
+              alt="MediaProNet"
+              label="MediaProNet"
+              width={80}
+              height={28}
+              rel="nofollow noopener noreferrer"
+            />
+            <DirectoryBadge
+              href="https://twelve.tools"
+              src="https://twelve.tools/badge0-white.svg"
+              alt="Twelve Tools"
+              label="Twelve Tools"
+              width={120}
+              height={28}
+            />
+            <DirectoryBadge
+              href="https://tools.launchllama.co/products/freeviralkit?utm_source=badge&utm_medium=referral"
+              src="https://tools.launchllama.co/featured-badge.png?v=2"
+              alt="Featured on Launch Llama Tools"
+              label="Launch Llama Tools"
+              width={200}
+              height={52}
+            />
+            <DirectoryBadge
+              href="https://racoondr.com/freeviralkit.com"
+              src="https://racoondr.com/badge/freeviralkit.com?style=default&theme=dark&shape=rounded"
+              alt="Domain Rating of freeviralkit.com"
+              label="RacoonDR"
+              width={185}
+              height={44}
+            />
+            <DirectoryBadge
+              href="https://www.directree.io"
+              src="https://www.directree.io/badge/directree-badge-lightmode.svg"
+              alt="Verified on directree"
+              label="DirecTree"
+              width={200}
+              height={37}
+            />
+            <DirectoryBadge
+              href="https://toolroots.com/p/freeviralkit"
+              src="https://toolroots.com/badge.svg"
+              alt="Featured on ToolRoots"
+              label="ToolRoots"
+              width={181}
+              height={32}
+              title="Featured on ToolRoots"
+            />
             <a
               href="https://launched.tools/tools/freeviralkit"
               target="_blank"
@@ -176,37 +269,66 @@ export default function Footer() {
             >
               <span>launched.tools</span>
             </a>
-            <a href="https://launchator.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://launchator.com/badge/light" alt="Featured on Launchator" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
+            <DirectoryBadge
+              href="https://launchator.com"
+              src="https://launchator.com/badge/light"
+              alt="Featured on Launchator"
+              label="Launchator"
+              width={200}
+              height={54}
+            />
             <a href="https://www.tinystartups.com/startup/freeviralkit" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 transition-colors">
               Tiny Startups
             </a>
-            <a href="https://launchaf.com/" target="_blank" rel="noopener noreferrer" data-launchaf-badge="true" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2" alt="Featured on LaunchAF" width="200" height="56" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://prodlaunchpad.com/product/freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://prodlaunchpad.com/badges/prodlaunchpad-badge-dark.svg" alt="Featured on ProdLaunchPad" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://dodolaunch.com/p/freeviralkit?ref=badge" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://dodolaunch.com/badge/freeviralkit?theme=light" alt="Freeviralkit on DodoLaunch" width="200" height="54" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://askaiforit.com/tools/freeviralkit" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://askaiforit.com/badges/badge-3-dark.svg" alt="Listed on Ask AI For It" width="150" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://supalaun.ch/projects/freeviralkit?utm_source=badge" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://supalaun.ch/supalaunch/images/badges/featured-on-light.svg" alt="Featured on Supa Launch" width="160" height="44" loading="lazy" className="h-6 w-auto" />
-            </a>
-            <a href="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat" target="_blank" rel="noopener noreferrer" className="hover:opacity-90 transition-opacity">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat/badge.svg?theme=dark" alt="Free AI YouTube SEO and Title Generator on Bunny Directory" width="200" height="50" loading="lazy" className="h-6 w-auto" />
-            </a>
+            <DirectoryBadge
+              href="https://launchaf.com/"
+              src="https://launchaf.com/api/badge/light?v=launchaf-blue-2026-2"
+              alt="Featured on LaunchAF"
+              label="LaunchAF"
+              width={200}
+              height={56}
+              dataLaunchafBadge
+            />
+            <DirectoryBadge
+              href="https://prodlaunchpad.com/product/freeviralkit"
+              src="https://prodlaunchpad.com/badges/prodlaunchpad-badge-dark.svg"
+              alt="Featured on ProdLaunchPad"
+              label="ProdLaunchPad"
+              width={200}
+              height={54}
+            />
+            <DirectoryBadge
+              href="https://dodolaunch.com/p/freeviralkit?ref=badge"
+              src="https://dodolaunch.com/badge/freeviralkit?theme=light"
+              alt="Freeviralkit on DodoLaunch"
+              label="DodoLaunch"
+              width={200}
+              height={54}
+            />
+            <DirectoryBadge
+              href="https://askaiforit.com/tools/freeviralkit"
+              src="https://askaiforit.com/badges/badge-3-dark.svg"
+              alt="Listed on Ask AI For It"
+              label="Ask AI For It"
+              width={150}
+              height={44}
+            />
+            <DirectoryBadge
+              href="https://supalaun.ch/projects/freeviralkit?utm_source=badge"
+              src="https://supalaun.ch/supalaunch/images/badges/featured-on-light.svg"
+              alt="Featured on Supa Launch"
+              label="Supa Launch"
+              width={160}
+              height={44}
+            />
+            <DirectoryBadge
+              href="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat"
+              src="https://bunny.directory/product/free-ai-youtube-seo-and-title-generat/badge.svg?theme=dark"
+              alt="Free AI YouTube SEO and Title Generator on Bunny Directory"
+              label="Bunny Directory"
+              width={200}
+              height={50}
+            />
             <Link
               href="/about"
               className="text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"

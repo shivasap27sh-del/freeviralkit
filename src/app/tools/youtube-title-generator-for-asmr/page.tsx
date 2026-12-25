@@ -16,19 +16,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Title Generator for ASMR & Sleep Triggers',
     description:
-      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
+      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free, no signup needed.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
   title: 'YouTube Title Generator for ASMR & Sleep Triggers',
   description:
-    'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
+    'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free, no signup needed.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-title-generator-for-asmr'),
   },
   openGraph: {
     title: 'YouTube Title Generator for ASMR & Sleep Triggers',
     description:
-      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free—no signup needed.',
+      'Generate soothing, high-retention ASMR YouTube titles with [No Talking], binaural mic specs, whispering & deep sleep triggers. 100% free, no signup needed.',
     type: 'website',
     url: buildAbsoluteUrl('/tools/youtube-title-generator-for-asmr'),
     images: [
