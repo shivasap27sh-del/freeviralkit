@@ -14,18 +14,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Tags Generator for Gaming',
+    title: 'YouTube Tags Generator for Gaming: Free 500-Char Packs',
     description: 'Free AI YouTube tags generator for gaming. Optimized tags for FPS, RPG, Minecraft, GTA, Fortnite, and more. Boost discoverability.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Tags Generator for Gaming',
+  title: 'YouTube Tags Generator for Gaming: Free 500-Char Packs',
   description:
     'Free AI YouTube tags generator for gaming. Optimized tags for FPS, RPG, Minecraft, GTA, Fortnite, and more. Boost discoverability.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-tags-generator-for-gaming'),
   },
   openGraph: {
-    title: 'YouTube Tags Generator for Gaming',
+    title: 'YouTube Tags Generator for Gaming: Free 500-Char Packs',
     description:
       'Generate gaming-specific YouTube tags that improve search rankings and discoverability. Free AI tool for gaming creators.',
     type: 'website',
@@ -341,6 +341,13 @@ export default function GamingTagsLandingPage() {
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create click-worthy titles for gameplay walkthroughs, challenges, and reviews.</p>
             </Link>
             <Link
+              href="/tools/youtube-channel-name-generator-for-gaming"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
+            >
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Channel Name Generator for Gaming</span>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Brainstorm unique, brandable gamer tags, clan names, and streamer handles.</p>
+            </Link>
+            <Link
               href="/youtube-tags-generator"
               className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
@@ -368,7 +375,7 @@ export default function GamingTagsLandingPage() {
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Gaming</span>
               <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-                Best YouTube Tags for Gaming Videos in 2026
+                Best YouTube Tags for Gaming (Copy-Paste Packs Under 500 Chars)
               </h3>
             </Link>
             <Link
@@ -377,7 +384,7 @@ export default function GamingTagsLandingPage() {
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Growth</span>
               <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-                YouTube Gaming Channel Growth Guide - From Zero to Thousands
+                How to Grow a Gaming Channel: Escaping the &apos;Part 1&apos; Let&apos;s Play Trap
               </h3>
             </Link>
           </div>

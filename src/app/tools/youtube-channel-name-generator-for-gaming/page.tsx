@@ -14,18 +14,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Channel Name Generator for Gaming',
+    title: 'YouTube Channel Name Generator for Gaming: Unique Ideas',
     description: 'Free AI gaming channel name generator. Get unique, brandable name ideas - clan-style, streamer names, funny gamer tags, and more.',
     images: [buildAbsoluteUrl('/banner.png')],
   },
-  title: 'YouTube Channel Name Generator for Gaming',
+  title: 'YouTube Channel Name Generator for Gaming: Unique Ideas',
   description:
     'Free AI gaming channel name generator. Get unique, brandable name ideas - clan-style, streamer names, funny gamer tags, and more.',
   alternates: {
     canonical: buildAbsoluteUrl('/tools/youtube-channel-name-generator-for-gaming'),
   },
   openGraph: {
-    title: 'YouTube Channel Name Generator for Gaming',
+    title: 'YouTube Channel Name Generator for Gaming: Unique Ideas',
     description:
       'Generate unique gaming YouTube channel names instantly. Clan-style, streamer, brand, and funny name ideas - all free.',
     type: 'website',
@@ -342,6 +342,13 @@ export default function GamingChannelNameLandingPage() {
               <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Create click-worthy gaming video titles for walkthroughs, challenges, and reviews.</p>
             </Link>
             <Link
+              href="/tools/youtube-tags-generator-for-gaming"
+              className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
+            >
+              <span className="font-semibold text-slate-900 dark:text-slate-50">Tags Generator for Gaming</span>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mt-1">Generate 500-char YouTube Studio tags tuned for gameplay, FPS, RPG, and mobile games.</p>
+            </Link>
+            <Link
               href="/youtube-tags-generator"
               className="block p-4 rounded-xl bg-white dark:bg-[#121216] border border-slate-200 dark:border-white/[0.08] hover:border-red-500/30 transition-all"
             >
@@ -362,14 +369,14 @@ export default function GamingChannelNameLandingPage() {
           <h2 className="font-display text-xl font-semibold mb-4">
             Learn More About Gaming Channel Growth
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link
               href="/blog/youtube-gaming-channel-growth-guide"
               className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Gaming</span>
               <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-                YouTube Gaming Channel Growth Guide: From Zero to Monetization
+                How to Grow a Gaming Channel: Escaping the &apos;Part 1&apos; Let&apos;s Play Trap
               </h3>
             </Link>
             <Link
@@ -378,7 +385,16 @@ export default function GamingChannelNameLandingPage() {
             >
               <span className="text-xs text-red-600 dark:text-red-400 font-medium">Channel Names</span>
               <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
-                How to Pick the Perfect YouTube Channel Name
+                How to Pick a YouTube Channel Name: @Handle Rules &amp; Brand Psychology
+              </h3>
+            </Link>
+            <Link
+              href="/blog/best-youtube-tags-for-gaming"
+              className="glass-card rounded-xl p-5 group hover:border-red-500/30 transition-all"
+            >
+              <span className="text-xs text-red-600 dark:text-red-400 font-medium">Gaming SEO</span>
+              <h3 className="font-display text-sm font-bold mt-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug">
+                Best YouTube Tags for Gaming (Copy-Paste Packs Under 500 Chars)
               </h3>
             </Link>
           </div>

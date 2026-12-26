@@ -93,6 +93,20 @@ const TOOLS = {
     description: 'Plan high-contrast thumbnail concepts and visual hooks tailored to your video title.',
     placeholder: 'e.g. solo travel Tokyo on $50/day',
   },
+  gamingTags: {
+    href: '/tools/youtube-tags-generator-for-gaming',
+    label: 'Gaming Tags Generator',
+    cta: 'Generate Gaming Tags',
+    description: 'Build copy-ready gaming tags packed under YouTube Studio’s 500-character budget.',
+    placeholder: 'e.g. valorant ranked ascendant guide',
+  },
+  gamingTitle: {
+    href: '/tools/youtube-title-generator-for-gaming',
+    label: 'Gaming Title Generator',
+    cta: 'Generate Gaming Titles',
+    description: 'Draft high-CTR gaming titles for challenges, ranked clips, guides, and walkthroughs.',
+    placeholder: 'e.g. surviving 100 days in hardcore minecraft',
+  },
   grader: {
     href: '/youtube-seo-grader',
     label: 'SEO Score Grader',
@@ -113,6 +127,12 @@ function selectToolsForPost(category: string, slug: string): { primary: ToolConf
   }
   if (/hashtag/.test(key)) {
     return { primary: TOOLS.hashtags, secondary: TOOLS.tags };
+  }
+  if (/gaming/.test(key) && /tag/.test(key)) {
+    return { primary: TOOLS.gamingTags, secondary: TOOLS.gamingTitle };
+  }
+  if (/gaming/.test(key)) {
+    return { primary: TOOLS.gamingTitle, secondary: TOOLS.gamingTags };
   }
   if (/tag/.test(key)) {
     return { primary: TOOLS.tags, secondary: TOOLS.title };

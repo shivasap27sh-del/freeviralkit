@@ -387,23 +387,33 @@ export default function GamingTitleLandingPage() {
             <h2 className="font-display text-2xl font-semibold mb-6">
               Learn More About Gaming SEO
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Link
                 href="/blog/best-youtube-tags-for-gaming"
                 className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
-                <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Gaming</span>
-                <h3 className="font-display text-xl font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
-                  Best YouTube Tags for Gaming Videos in 2026
+                <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Gaming SEO</span>
+                <h3 className="font-display text-lg font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
+                  Best YouTube Tags for Gaming (Copy-Paste Packs Under 500 Chars)
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Discover the most effective tagging strategies specifically for Let&apos;s Plays, tutorials, and streams.</p>
+              </Link>
+              <Link
+                href="/blog/youtube-gaming-channel-growth-guide"
+                className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
+              >
+                <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Growth</span>
+                <h3 className="font-display text-lg font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
+                  How to Grow a Gaming Channel: Escaping the &apos;Part 1&apos; Let&apos;s Play Trap
+                </h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm">Replace episodic titles with self-contained story concepts, challenge packaging, and high-AVD editing.</p>
               </Link>
               <Link
                 href="/blog/how-to-write-youtube-titles-that-get-clicks"
                 className="glass-card rounded-2xl p-6 group hover:border-red-500/30 transition-all hover:shadow-lg"
               >
                 <span className="inline-block px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-bold mb-3">Titles</span>
-                <h3 className="font-display text-xl font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
+                <h3 className="font-display text-lg font-bold group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors leading-snug mb-2">
                   How to Write YouTube Titles That Actually Get Clicks
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm">Master the psychology of curiosity and constraint to make your thumbnails and titles irresistible.</p>
